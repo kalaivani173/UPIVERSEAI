@@ -18,6 +18,7 @@ import FeatureDashboard from './components/dashboard/FeatureDashboard';
 import { featureApi, featuresApi } from './services/api';
 import { fireConfetti, fireCelebration } from './components/ui/ConfettiCannon';
 import { Brain, LayoutDashboard, RefreshCw, MessageSquare } from 'lucide-react';
+import ChangeExecutor from './components/execution/ChangeExecutor';
 
 /* ─── Builder Page (parallel pipeline) ─────────────────── */
 function BuilderPage() {
@@ -425,6 +426,7 @@ function BuilderPage() {
 function AppRoot() {
   const {
     currentView, setCurrentView,
+    executionCR, setExecutionCR,
     setCurrentStep, setSelectedStep, setStatus,
     setFeatureName, setFeatureDescription,
     setResearchReport, setCanvas, setComms,
@@ -471,6 +473,15 @@ function AppRoot() {
     setSelectedStep(1);
     setCurrentView('builder');
   };
+
+  if (currentView === 'executor' && executionCR) {
+    return (
+      <ChangeExecutor
+        cr={executionCR}
+        onBack={() => setCurrentView('builder')}
+      />
+    );
+  }
 
   if (currentView === 'builder') {
     return <BuilderPage />;

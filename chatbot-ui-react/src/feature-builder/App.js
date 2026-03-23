@@ -13,6 +13,7 @@ import PrototypeStep from './components/steps/PrototypeStep';
 import RBIGuidelines from './components/steps/RBIGuidelines';
 import TechDeployment from './components/steps/TechDeployment';
 import ProductKit from './components/steps/ProductKit';
+import ExecutionEngine from './components/steps/ExecutionEngine';
 import FeatureDashboard from './components/dashboard/FeatureDashboard';
 import { featureApi, featuresApi } from './services/api';
 import { fireConfetti, fireCelebration } from './components/ui/ConfettiCannon';
@@ -43,6 +44,7 @@ function BuilderPage() {
   const deployStream   = useSSEStream();
 
   const [showContextManager, setShowContextManager] = useState(false);
+  const [activeCR, setActiveCR] = useState(null);  // CR data for execution engine
 
   const canvasStartedRef   = useRef(false);
   const phase3StartedRef   = useRef(false);
@@ -285,7 +287,24 @@ function BuilderPage() {
           />
         );
       case 8:
-        return <ProductKit featureName={featureName} />;
+        return (
+          <ProductKit
+            featureName={featureName}
+            onProceedToDev={(crPayload) => {
+              setActiveCR(crPayload);
+              setStatus(9, 'loading');
+              setSelectedStep(9);
+            }}
+          />
+        );
+      case 9:
+        return (
+          <ExecutionEngine
+            crData={activeCR}
+            featureName={featureName}
+            onDone={() => setSelectedStep(8)}
+          />
+        );
       default:
         return null;
     }

@@ -466,8 +466,18 @@ export default function ProductKit({ featureName }) {
       };
       const res = await featureApi.exportToAgent(payload);
       if (res.data.success) {
-        setCRId(res.data.changeRequestId);
+        const crId = res.data.changeRequestId;
+        setCRId(crId);
         setExportStatus('success');
+        FB.setExecutionCR({
+          changeRequestId:    crId,
+          featureName:        FB.featureName,
+          featureDescription: FB.featureDescription,
+          xsdSchema:          xsdContent       || '',
+          apiSpecs:           FB.apiSpecs      || '',
+          canvas:             FB.canvas        || {},
+        });
+        setTimeout(() => FB.setCurrentView('executor'), 800);
       }
     } catch (err) {
       setExportStatus('error');

@@ -354,7 +354,7 @@ function CRPromptModal({ featureName, onConfirm, onDismiss }) {
 }
 
 /* ─── Main Component ───────────────────────────────── */
-export default function ProductKit({ featureName }) {
+export default function ProductKit({ featureName, onProceedToDev }) {
   const FB = useAppContext();
 
   const [activeTab, setActiveTab]         = useState('circular');
@@ -491,23 +491,36 @@ export default function ProductKit({ featureName }) {
     setExportError(null);
     try {
       const payload = {
-        featureName:        FB.featureName,
-        featureDescription: FB.featureDescription,
-        canvas:             FB.canvas      || {},
-        researchReport:     FB.researchReport || '',
-        comms:              FB.comms       || {},
-        guidelines:         FB.guidelines  || '',
-        deployment:         FB.deployment  || '',
-        apiSpecs:           FB.apiSpecs    || '',
-        messageDumps:       FB.messageDumps || '',
-        xsdSchema:          xsdContent,
-        certification:      testCasesContent,
-        exportMode:         'auto',
+        featureName:        FB.featureName        || featureName || '',
+        featureDescription: FB.featureDescription || '',
+        canvas:             FB.canvas             || {},
+        researchReport:     FB.researchReport     || '',
+        comms:              FB.comms              || {},
+        guidelines:         FB.guidelines         || '',
+        deployment:         FB.deployment         || '',
+        apiSpecs:           FB.apiSpecs           || '',
+        messageDumps:       FB.messageDumps       || '',
+        xsdSchema:          xsdContent            || '',
+        exportMode:         'automatic',
       };
       const res = await featureApi.exportToAgent(payload);
       if (res.data.success) {
-        setCRId(res.data.changeRequestId);
+        const crId = res.data.changeRequestId;
+        setCRId(crId);
         setExportStatus('success');
+        // Build execution engine payload and navigate to Step 9
+        const crPayload = {
+          changeRequestId:    crId,
+          featureName:        payload.featureName,
+          featureDescription: payload.featureDescription,
+          xsdSchema:          payload.xsdSchema,
+          canvas:             payload.canvas,
+          apiSpecs:           payload.apiSpecs,
+          messageDumps:       payload.messageDumps,
+        };
+        if (onProceedToDev) {
+          setTimeout(() => onProceedToDev(crPayload), 800);
+        }
       }
     } catch (err) {
       setExportStatus('error');

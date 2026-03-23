@@ -180,8 +180,19 @@ export default function TechDeployment({
       };
       const res = await featureApi.exportToAgent(payload);
       if (res.data.success) {
-        setChangeRequestId(res.data.changeRequestId);
+        const crId = res.data.changeRequestId;
+        setChangeRequestId(crId);
         setExportStatus('success');
+        // Navigate to Change Executor with full CR data
+        FB.setExecutionCR({
+          changeRequestId:    crId,
+          featureName:        FB.featureName,
+          featureDescription: FB.featureDescription,
+          xsdSchema:          FB.xsdSchema      || '',
+          apiSpecs:           FB.apiSpecs       || '',
+          canvas:             FB.canvas         || {},
+        });
+        setTimeout(() => FB.setCurrentView('executor'), 800);
       }
     } catch (err) {
       setExportStatus('error');

@@ -29,6 +29,7 @@ export function AppProvider({ children }) {
   const [apiSpecs, setApiSpecs]                     = useState('');
 
   const [currentView, setCurrentView]               = useState('dashboard');
+  const [executionCR, setExecutionCR]               = useState(null);
 
   // Helper to update a single step's status
   const setStatus = (step, status) =>
@@ -66,6 +67,7 @@ export function AppProvider({ children }) {
       xsdSchema,     setXsdSchema,
       apiSpecs,      setApiSpecs,
       currentView, setCurrentView,
+      executionCR, setExecutionCR,
       resetBuilder,
     }}>
       {children}

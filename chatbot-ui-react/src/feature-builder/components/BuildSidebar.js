@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Lightbulb, LayoutGrid, Globe, Shield, Rocket, Package, Loader2, CheckCircle2, Circle, Zap
+  Lightbulb, LayoutGrid, Globe, Shield, Rocket, Package, Cpu, Loader2, CheckCircle2, Circle, Zap
 } from 'lucide-react';
 
 // Visible steps only — Deep Research (2) and Product Comms (5) run silently in background
@@ -11,6 +11,7 @@ const STEPS = [
   { id: 6, label: 'RBI Compliance',   sub: 'Regulatory check',           icon: Shield     },
   { id: 7, label: 'Tech Plan',        sub: 'APIs, XSD & deployment',     icon: Rocket     },
   { id: 8, label: 'Product Kit',      sub: 'Docs, tests, XSD & more',    icon: Package    },
+  { id: 9, label: 'Dev Execution',    sub: 'Apply & test in UPISim',     icon: Cpu        },
 ];
 
 function StatusDot({ status }) {

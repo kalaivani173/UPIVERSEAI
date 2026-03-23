@@ -38,10 +38,30 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from openai import AsyncOpenAI
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from context_loader import load_context_files
 import feature_store
+
+# ─────────────────────────────────────────────────────────────
+# BASE MODEL — coerces null → "" for all Optional[str] fields
+# ─────────────────────────────────────────────────────────────
+class NullSafeModel(BaseModel):
+    """All request models inherit this to handle null strings from JS frontends."""
+    @model_validator(mode='before')
+    @classmethod
+    def coerce_null_strings(cls, data):
+        if not isinstance(data, dict):
+            return data
+        result = dict(data)
+        for field_name, field_info in cls.model_fields.items():
+            if result.get(field_name) is None:
+                ann = field_info.annotation
+                # Check Union args (handles Optional[str] = Union[str, None])
+                args = getattr(ann, '__args__', ())
+                if ann is str or str in args:
+                    result[field_name] = ''
+        return result
 
 # ─────────────────────────────────────────────────────────────
 # STARTUP
@@ -628,16 +648,16 @@ def sse_response(generator) -> StreamingResponse:
 # ─────────────────────────────────────────────────────────────
 # PYDANTIC REQUEST MODELS
 # ─────────────────────────────────────────────────────────────
-class ResearchRequest(BaseModel):
+class ResearchRequest(NullSafeModel):
     featureName: str
     featureDescription: str
 
-class CanvasRequest(BaseModel):
+class CanvasRequest(NullSafeModel):
     featureName: str
     featureDescription: Optional[str] = ""
     researchReport: Optional[str] = ""
 
-class SuggestRequest(BaseModel):
+class SuggestRequest(NullSafeModel):
     featureName: str
     fieldKey: Optional[str] = ""
     fieldLabel: Optional[str] = ""
@@ -645,51 +665,51 @@ class SuggestRequest(BaseModel):
     userEdit: Optional[str] = ""
     researchReport: Optional[str] = ""
 
-class PrototypeRequest(BaseModel):
+class PrototypeRequest(NullSafeModel):
     featureName: str
     featureDescription: Optional[str] = ""
     canvas: Optional[Dict[str, Any]] = {}
 
-class CommsRequest(BaseModel):
+class CommsRequest(NullSafeModel):
     featureName: str
     featureDescription: Optional[str] = ""
     canvas: Optional[Dict[str, Any]] = {}
 
-class RBIRequest(BaseModel):
+class RBIRequest(NullSafeModel):
     featureName: str
     featureDescription: Optional[str] = ""
     canvas: Optional[Dict[str, Any]] = {}
 
-class DeploymentRequest(BaseModel):
+class DeploymentRequest(NullSafeModel):
     featureName: str
     featureDescription: Optional[str] = ""
     canvas: Optional[Dict[str, Any]] = {}
     rbiGuidelines: Optional[str] = ""
 
-class CertificationRequest(BaseModel):
+class CertificationRequest(NullSafeModel):
     featureName: str
     featureDescription: Optional[str] = ""
     canvas: Optional[Dict[str, Any]] = {}
     researchReport: Optional[str] = ""
 
-class MessageDumpRequest(BaseModel):
+class MessageDumpRequest(NullSafeModel):
     featureName: str
     featureDescription: Optional[str] = ""
     canvas: Optional[Dict[str, Any]] = {}
 
-class XSDRequest(BaseModel):
+class XSDRequest(NullSafeModel):
     featureName: str
     featureDescription: Optional[str] = ""
     canvas: Optional[Dict[str, Any]] = {}
 
-class XSDRemodifyRequest(BaseModel):
+class XSDRemodifyRequest(NullSafeModel):
     featureName: str
     featureDescription: Optional[str] = ""
     canvas: Optional[Dict[str, Any]] = {}
     xsdSchema: Optional[str] = ""
     comments: str
 
-class ChatbotRequest(BaseModel):
+class ChatbotRequest(NullSafeModel):
     featureName: str
     question: str
     faqContext: Optional[str] = ""
@@ -2521,10 +2541,10 @@ Format clearly. Be specific, use realistic UPI naming conventions. Avoid generic
 # EXPORT TO NPCI AGENT (Integration Layer)
 # ─────────────────────────────────────────────────────────────
 
-class ExportRequest(BaseModel):
+class ExportRequest(NullSafeModel):
     """Feature Builder export payload → NPCI Agent Change Request"""
     featureName: str
-    featureDescription: str
+    featureDescription: Optional[str] = ""
     canvas: Optional[Dict[str, Any]] = {}
     researchReport: Optional[str] = ""
     comms: Optional[Dict[str, str]] = {}
@@ -2701,7 +2721,7 @@ async def reload_context():
 # FEATURE STORE — Dashboard Persistence (CRUD)
 # ─────────────────────────────────────────────────────────────
 
-class SaveFeatureRequest(BaseModel):
+class SaveFeatureRequest(NullSafeModel):
     featureName: str
     featureDescription: str
     currentStep: int = 1
@@ -2718,7 +2738,7 @@ class SaveFeatureRequest(BaseModel):
     status: Optional[str] = "Draft"
 
 
-class UpdateFeatureRequest(BaseModel):
+class UpdateFeatureRequest(NullSafeModel):
     featureName: Optional[str] = None
     featureDescription: Optional[str] = None
     currentStep: Optional[int] = None
@@ -2739,7 +2759,7 @@ class UpdateFeatureRequest(BaseModel):
     comment: Optional[str] = None
 
 
-class AddCommentRequest(BaseModel):
+class AddCommentRequest(NullSafeModel):
     text: str
     author: str = "PM"
 
