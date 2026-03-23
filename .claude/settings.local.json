@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E \"^\\\\..*:|^$\")",
+      "Bash(wc -l /c/Users/kalai/OneDrive/Desktop/UPIVerseAI/UPISim/src/main/java/com/npci/UPISim/*.java)",
+      "Bash(ls -la /c/Users/kalai/OneDrive/Desktop/UPIVerseAI/*/src/main/java/*/*/dto/)",
+      "Bash(npm install:*)",
+      "Bash(node -e \"require\\(''dotenv''\\).config\\(\\); console.log\\(''KEY EXISTS:'', !!process.env.ANTHROPIC_API_KEY\\); console.log\\(''KEY PREFIX:'', process.env.ANTHROPIC_API_KEY?.substring\\(0,10\\)\\);\")",
+      "WebFetch(domain:www.npci.org.in)",
+      "WebFetch(domain:www.phonepe.com)",
+      "WebFetch(domain:razorpay.com)",
+      "WebFetch(domain:mas360.moneylife.in)",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebSearch",
+      "WebFetch(domain:paytm.com)",
+      "WebFetch(domain:adityakulkarni.substack.com)",
+      "Bash(curl -s -X POST http://localhost:3001/api/context/reload)",
+      "Bash(curl -s http://localhost:3001/api/context/files)",
+      "Bash(xargs grep:*)",
+      "Bash(find /c/Users/kalai/OneDrive/Desktop/UPIVerseAI -name requirements*.txt)"
+    ]
+  }
+}

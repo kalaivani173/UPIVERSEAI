@@ -1,0 +1,556 @@
+{
+  "CR-2026-5979": {
+    "changeId": "CR-2026-5979",
+    "description": "adding new feild",
+    "productNoteSummary": "binding mode in device tag",
+    "changeType": "field-addition",
+    "apiName": "ReqPay",
+    "currentStatus": "Deployed",
+    "receivedDate": "2026-03-20T07:26:35.920Z",
+    "updatedOn": "2026-03-20T12:57:38.190401",
+    "files": [
+      {
+        "fileName": "C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\dto\\Txn.java",
+        "filePath": "C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\dto\\Txn.java",
+        "oldCode": "package com.npci.UPISim.dto;\n\nimport com.npci.UPISim.dto.Score;\nimport jakarta.xml.bind.annotation.*;\n\nimport java.util.List;\n\n@XmlAccessorType(XmlAccessType.FIELD)\n@XmlRootElement(name = \"Txn\")\npublic class Txn {\n    @XmlAttribute\n    private String custRef;\n    @XmlAttribute\n    private String id;\n    @XmlAttribute\n    private String initiationMode;\n    @XmlAttribute\n    private String note;\n    @XmlAttribute\n    private String purpose;\n    @XmlAttribute\n    private String refId;\n    @XmlAttribute\n    private String refUrl;\n    @XmlAttribute\n    private String subType;\n    @XmlAttribute\n    private String ts;\n    @XmlAttribute\n    private String type;\n    @XmlAttribute\n    private String delegate;\n    @XmlAttribute\n    private String subProduct;\n    @XmlAttribute\n    private String remarks; // Added Remarks attribute\n\n    public Txn() {\n    }\n\n    @XmlElement(name = \"RiskScores\")\n    private RiskScores riskScores;\n\n    // --- Correct getter and setter ---\n    public RiskScores getRiskScores() { return riskScores; }\n    public void setRiskScores(RiskScores riskScores) { this.riskScores = riskScores; }\n    // --- Attributes ---\n\n    public String getCustRef() {\n        return custRef;\n    }\n    public void setCustRef(String custRef) {\n        this.custRef = custRef;\n    }\n\n    public String getId() {\n        return id;\n    }\n    public void setId(String id) {\n        this.id = id;\n    }\n\n    public String getInitiationMode() {\n        return initiationMode;\n    }\n    public void setInitiationMode(String initiationMode) {\n        this.initiationMode = initiationMode;\n    }\n\n    public String getNote() {\n        return note;\n    }\n    public void setNote(String note) {\n        this.note = note;\n    }\n\n    public String getPurpose() {\n        return purpose;\n    }\n    public void setPurpose(String purpose) {\n        this.purpose = purpose;\n    }\n\n    public String getRefId() {\n        return refId;\n    }\n    public void setRefId(String refId) {\n        this.refId = refId;\n    }\n\n    public String getRefUrl() {\n        return refUrl;\n    }\n    public void setRefUrl(String refUrl) {\n        this.refUrl = refUrl;\n    }\n\n    public String getSubType() {\n        return subType;\n    }\n    public void setSubType(String subType) {\n        this.subType = subType;\n    }\n\n    public String getTs() {\n        return ts;\n    }\n    public void setTs(String ts) {\n        this.ts = ts;\n    }\n\n    public String getType() {\n        return type;\n    }\n    public void setType(String type) {\n        this.type = type;\n    }\n\n    public String getDelegate() {\n        return delegate;\n    }\n    public void setDelegate(String delegate) {\n        this.delegate = delegate;\n    }\n\n    public String getSubProduct() { // Added getter for SubProduct\n        return subProduct;\n    }\n    public void setSubProduct(String subProduct) { // Added setter for SubProduct\n        this.subProduct = subProduct;\n    }\n\n    public String getRemarks() { // Added getter for Remarks\n        return remarks;\n    }\n    public void setRemarks(String remarks) { // Added setter for Remarks\n        this.remarks = remarks;\n    }\n\n    // --- Elements ---\n\n}",
+        "newCode": "package com.npci.UPISim.dto;\n\nimport com.npci.UPISim.dto.Score;\nimport jakarta.xml.bind.annotation.*;\n\nimport java.util.List;\n\n@XmlAccessorType(XmlAccessType.FIELD)\n@XmlRootElement(name = \"Txn\")\npublic class Txn {\n    @XmlAttribute\n    private String custRef;\n    @XmlAttribute\n    private String id;\n    @XmlAttribute\n    private String initiationMode;\n    @XmlAttribute\n    private String note;\n    @XmlAttribute\n    private String purpose;\n    @XmlAttribute\n    private String refId;\n    @XmlAttribute\n    private String refUrl;\n    @XmlAttribute\n    private String subType;\n    @XmlAttribute\n    private String ts;\n    @XmlAttribute\n    private String type;\n    @XmlAttribute\n    private String delegate; // Added Delegate attribute\n    @XmlAttribute\n    private String subProduct;\n    @XmlAttribute\n    private String remarks; // Added Remarks attribute\n\n    public Txn() {\n    }\n\n    @XmlElement(name = \"RiskScores\")\n    private RiskScores riskScores;\n\n    // --- Correct getter and setter ---\n    public RiskScores getRiskScores() { return riskScores; }\n    public void setRiskScores(RiskScores riskScores) { this.riskScores = riskScores; }\n    // --- Attributes ---\n\n    public String getCustRef() {\n        return custRef;\n    }\n    public void setCustRef(String custRef) {\n        this.custRef = custRef;\n    }\n\n    public String getId() {\n        return id;\n    }\n    public void setId(String id) {\n        this.id = id;\n    }\n\n    public String getInitiationMode() {\n        return initiationMode;\n    }\n    public void setInitiationMode(String initiationMode) {\n        this.initiationMode = initiationMode;\n    }\n\n    public String getNote() {\n        return note;\n    }\n    public void setNote(String note) {\n        this.note = note;\n    }\n\n    public String getPurpose() {\n        return purpose;\n    }\n    public void setPurpose(String purpose) {\n        this.purpose = purpose;\n    }\n\n    public String getRefId() {\n        return refId;\n    }\n    public void setRefId(String refId) {\n        this.refId = refId;\n    }\n\n    public String getRefUrl() {\n        return refUrl;\n    }\n    public void setRefUrl(String refUrl) {\n        this.refUrl = refUrl;\n    }\n\n    public String getSubType() {\n        return subType;\n    }\n    public void setSubType(String subType) {\n        this.subType = subType;\n    }\n\n    public String getTs() {\n        return ts;\n    }\n    public void setTs(String ts) {\n        this.ts = ts;\n    }\n\n    public String getType() {\n        return type;\n    }\n    public void setType(String type) {\n        this.type = type;\n    }\n\n    public String getDelegate() { // Added getter for Delegate\n        return delegate;\n    }\n    public void setDelegate(String delegate) { // Added setter for Delegate\n        this.delegate = delegate;\n    }\n\n    public String getSubProduct() { // Added getter for SubProduct\n        return subProduct;\n    }\n    public void setSubProduct(String subProduct) { // Added setter for SubProduct\n        this.subProduct = subProduct;\n    }\n\n    public String getRemarks() { // Added getter for Remarks\n        return remarks;\n    }\n    public void setRemarks(String remarks) { // Added setter for Remarks\n        this.remarks = remarks;\n    }\n\n    // --- Elements ---\n\n}",
+        "diff": "--- C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\dto\\Txn.java (OLD)\n+++ C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\dto\\Txn.java (NEW)\n@@ -29,7 +29,7 @@\n     @XmlAttribute\n     private String type;\n     @XmlAttribute\n-    private String delegate;\n+    private String delegate; // Added Delegate attribute\n     @XmlAttribute\n     private String subProduct;\n     @XmlAttribute\n@@ -116,10 +116,10 @@\n         this.type = type;\n     }\n \n-    public String getDelegate() {\n+    public String getDelegate() { // Added getter for Delegate\n         return delegate;\n     }\n-    public void setDelegate(String delegate) {\n+    public void setDelegate(String delegate) { // Added setter for Delegate\n         this.delegate = delegate;\n     }\n \n"
+      },
+      {
+        "fileName": "C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\validation\\ValidationRules.java",
+        "filePath": "C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\validation\\ValidationRules.java",
+        "oldCode": "package com.npci.UPISim.validation;\n\nimport java.util.Set;\n\npublic final class ValidationRules {\n\n    private ValidationRules() {}\n\n    // From NPCI circulars / XSD\n    public static final Set<String> ALLOWED_TXN_TYPES =\n            Set.of(\"PAY\", \"COLLECT\");\n\n    public static final Set<String> ALLOWED_PURPOSE_CODES =\n            Set.of(\"00\", \"01\", \"02\", \"11\",\"20\");\n\n    public static final Set<String> ALLOWED_INITIATION_MODES =\n            Set.of(\"00\", \"01\", \"02\");\n\n    public static final Set<String> REQPAY_TXN_DELEGATE_ALLOWED_VALUES =\n            Set.of(\"Y\", \"N\");\n\n    public static final Set<String> REQPAY_TXN_ALLOWED_VALUES =\n            Set.of(\"Y\", \"N\");\n\n    public static final Set<String> REQPAY_REQPAY_TXN_DELEGATE_ALLOWED_VALUES =\n            Set.of(\"Y\", \"N\");\n\n    public static final Set<String> REQPAY_DEVICE_BINDINGMODE_ALLOWED_VALUES =\n            Set.of(\"SMS\", \"SMV\");\n\n    public static final Set<String> REQPAY_PAYER_DEVICE_BINDINGMODE_ALLOWED_VALUES =\n            Set.of(\"SMS\", \"RSMS\");\n\n    public static final Set<String> REQPAY_HEAD_NOTE_ALLOWED_VALUES =\n            Set.of(\"y\", \"n\");\n\n    public static final Set<String> REQPAY_TXN_SUBPRODUCT_ALLOWED_VALUES =\n            Set.of(\"CreditLine\");\n\n    public static final Set<String> REQPAY_TXN_REMARKS_ALLOWED_VALUES =\n            Set.of(\"any\");\n}",
+        "newCode": "package com.npci.UPISim.validation;\n\nimport java.util.Set;\n\npublic final class ValidationRules {\n\n    private ValidationRules() {}\n\n    // From NPCI circulars / XSD\n    public static final Set<String> ALLOWED_TXN_TYPES =\n            Set.of(\"PAY\", \"COLLECT\");\n\n    public static final Set<String> ALLOWED_PURPOSE_CODES =\n            Set.of(\"00\", \"01\", \"02\", \"11\",\"20\");\n\n    public static final Set<String> ALLOWED_INITIATION_MODES =\n            Set.of(\"00\", \"01\", \"02\");\n\n    public static final Set<String> REQPAY_TXN_DELEGATE_ALLOWED_VALUES =\n            Set.of(\"Y\", \"N\");\n\n    public static final Set<String> REQPAY_TXN_ALLOWED_VALUES =\n            Set.of(\"Y\", \"N\");\n\n    public static final Set<String> REQPAY_REQPAY_TXN_DELEGATE_ALLOWED_VALUES =\n            Set.of(\"Y\", \"N\");\n\n    public static final Set<String> REQPAY_DEVICE_BINDINGMODE_ALLOWED_VALUES =\n            Set.of(\"SMS\", \"SMV\");\n\n    public static final Set<String> REQPAY_PAYER_DEVICE_BINDINGMODE_ALLOWED_VALUES =\n            Set.of(\"SMS\", \"RSMS\");\n\n    public static final Set<String> REQPAY_HEAD_NOTE_ALLOWED_VALUES =\n            Set.of(\"y\", \"n\");\n\n    public static final Set<String> REQPAY_TXN_SUBPRODUCT_ALLOWED_VALUES =\n            Set.of(\"CreditLine\");\n\n    public static final Set<String> REQPAY_TXN_REMARKS_ALLOWED_VALUES =\n            Set.of(\"any\");\n\n    public static final Set<String> REQPAY_TXN_DELEGATE_ALLOWED_VALUES =\n            Set.of(\"Y\", \"N\");\n}",
+        "diff": "--- C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\validation\\ValidationRules.java (OLD)\n+++ C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\validation\\ValidationRules.java (NEW)\n@@ -39,4 +39,7 @@\n \n     public static final Set<String> REQPAY_TXN_REMARKS_ALLOWED_VALUES =\n             Set.of(\"any\");\n+\n+    public static final Set<String> REQPAY_TXN_DELEGATE_ALLOWED_VALUES =\n+            Set.of(\"Y\", \"N\");\n }"
+      },
+      {
+        "fileName": "C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\validation\\ReqPayValidator.java",
+        "filePath": "C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\validation\\ReqPayValidator.java",
+        "oldCode": "package com.npci.UPISim.validation;\n\nimport com.npci.UPISim.dto.ReqPay;\nimport com.npci.UPISim.dto.Txn;\n\npublic final class ReqPayValidator {\n\n    private ReqPayValidator() {}\n\n    // \u2705 RETURN error instead of throwing exception\n    public static String validate(ReqPay reqPay) {\n\n        if (reqPay.getHead() == null) {\n            return \"MISSING_FIELD:Head\";\n        }\n\n        Txn txn = reqPay.getTxn();\n        if (txn == null) {\n            return \"MISSING_FIELD:Txn\";\n        }\n\n        if (txn.getType() == null) {\n            return \"MISSING_FIELD:Txn.type\";\n        }\n\n        if (!ValidationRules.ALLOWED_TXN_TYPES.contains(txn.getType())) {\n            return \"INVALID_FIELD_VALUE:Txn.type=\" + txn.getType();\n        }\n\n        if (txn.getPurpose() != null &&\n                !ValidationRules.ALLOWED_PURPOSE_CODES.contains(txn.getPurpose())) {\n            return \"INVALID_FIELD_VALUE:Txn.purpose=\" + txn.getPurpose();\n        }\n\n        if (txn.getInitiationMode() != null &&\n                !ValidationRules.ALLOWED_INITIATION_MODES.contains(txn.getInitiationMode())) {\n            return \"INVALID_FIELD_VALUE:Txn.initiationMode=\" + txn.getInitiationMode();\n        }\n\n        if (txn.getDelegate() == null) {\n            return \"MISSING_FIELD:Txn.delegate\";\n        }\n\n        if (!ValidationRules.REQPAY_TXN_DELEGATE_ALLOWED_VALUES.contains(txn.getDelegate())) {\n            return \"INVALID_FIELD_VALUE:Txn.delegate=\" + txn.getDelegate();\n        }\n\n        if (reqPay.getPayer() == null) {\n            return \"MISSING_FIELD:Payer\";\n        }\n\n        if (reqPay.getPayer().getDevice() == null) {\n            return \"MISSING_FIELD:Payer.Device\";\n        }\n\n        if (reqPay.getPayer().getDevice().getBindingMode() != null &&\n                !ValidationRules.REQPAY_DEVICE_BINDINGMODE_ALLOWED_VALUES.contains(reqPay.getPayer().getDevice().getBindingMode())) {\n            return \"INVALID_FIELD_VALUE:Payer.Device.BINDINGMODE=\" + reqPay.getPayer().getDevice().getBindingMode();\n        }\n\n        if (reqPay.getPayer().getDevice().getBindingMode() == null) {\n            // Optional field, no validation needed\n        } else if (!ValidationRules.REQPAY_PAYER_DEVICE_BINDINGMODE_ALLOWED_VALUES.contains(reqPay.getPayer().getDevice().getBindingMode())) {\n            return \"INVALID_FIELD_VALUE:Payer.Device.BINDINGMODE=\" + reqPay.getPayer().getDevice().getBindingMode();\n        }\n\n        if (txn.getDelegate() != null && \n                !ValidationRules.REQPAY_TXN_DELEGATE_ALLOWED_VALUES.contains(txn.getDelegate())) {\n            return \"INVALID_FIELD_VALUE:Txn.delegate=\" + txn.getDelegate();\n        }\n\n        if (txn.getDelegate() != null &&\n                !ValidationRules.REQPAY_TXN_DELEGATE_ALLOWED_VALUES.contains(txn.getDelegate().toLowerCase())) {\n            return \"INVALID_FIELD_VALUE:Txn.delegate=\" + txn.getDelegate();\n        }\n\n        if (txn.getNote() == null) {\n            // Optional field, no validation needed\n        } else if (!ValidationRules.REQPAY_HEAD_NOTE_ALLOWED_VALUES.contains(txn.getNote())) {\n            return \"INVALID_FIELD_VALUE:Txn.note=\" + txn.getNote();\n        }\n\n        if (txn.getSubProduct() == null) {\n            // Optional field, no validation needed\n        } else if (!ValidationRules.REQPAY_TXN_SUBPRODUCT_ALLOWED_VALUES.contains(txn.getSubProduct())) {\n            return \"INVALID_FIELD_VALUE:Txn.SubProduct=\" + txn.getSubProduct();\n        }\n\n        if (txn.getRemarks() == null) {\n            // Optional field, no validation needed\n        } else if (!ValidationRules.REQPAY_TXN_REMARKS_ALLOWED_VALUES.contains(txn.getRemarks())) {\n            return \"INVALID_FIELD_VALUE:Txn.Remarks=\" + txn.getRemarks();\n        }\n\n        return null; // \u2705 VALID\n    }\n}",
+        "newCode": "package com.npci.UPISim.validation;\n\nimport com.npci.UPISim.dto.ReqPay;\nimport com.npci.UPISim.dto.Txn;\n\npublic final class ReqPayValidator {\n\n    private ReqPayValidator() {}\n\n    // \u2705 RETURN error instead of throwing exception\n    public static String validate(ReqPay reqPay) {\n\n        if (reqPay.getHead() == null) {\n            return \"MISSING_FIELD:Head\";\n        }\n\n        Txn txn = reqPay.getTxn();\n        if (txn == null) {\n            return \"MISSING_FIELD:Txn\";\n        }\n\n        if (txn.getType() == null) {\n            return \"MISSING_FIELD:Txn.type\";\n        }\n\n        if (!ValidationRules.ALLOWED_TXN_TYPES.contains(txn.getType())) {\n            return \"INVALID_FIELD_VALUE:Txn.type=\" + txn.getType();\n        }\n\n        if (txn.getPurpose() != null &&\n                !ValidationRules.ALLOWED_PURPOSE_CODES.contains(txn.getPurpose())) {\n            return \"INVALID_FIELD_VALUE:Txn.purpose=\" + txn.getPurpose();\n        }\n\n        if (txn.getInitiationMode() != null &&\n                !ValidationRules.ALLOWED_INITIATION_MODES.contains(txn.getInitiationMode())) {\n            return \"INVALID_FIELD_VALUE:Txn.initiationMode=\" + txn.getInitiationMode();\n        }\n\n        if (txn.getDelegate() == null) {\n            // Optional field, no validation needed\n        } else if (!ValidationRules.REQPAY_TXN_DELEGATE_ALLOWED_VALUES.contains(txn.getDelegate())) {\n            return \"INVALID_FIELD_VALUE:Txn.delegate=\" + txn.getDelegate();\n        }\n\n        if (reqPay.getPayer() == null) {\n            return \"MISSING_FIELD:Payer\";\n        }\n\n        if (reqPay.getPayer().getDevice() == null) {\n            return \"MISSING_FIELD:Payer.Device\";\n        }\n\n        if (reqPay.getPayer().getDevice().getBindingMode() != null &&\n                !ValidationRules.REQPAY_DEVICE_BINDINGMODE_ALLOWED_VALUES.contains(reqPay.getPayer().getDevice().getBindingMode())) {\n            return \"INVALID_FIELD_VALUE:Payer.Device.BINDINGMODE=\" + reqPay.getPayer().getDevice().getBindingMode();\n        }\n\n        if (reqPay.getPayer().getDevice().getBindingMode() == null) {\n            // Optional field, no validation needed\n        } else if (!ValidationRules.REQPAY_PAYER_DEVICE_BINDINGMODE_ALLOWED_VALUES.contains(reqPay.getPayer().getDevice().getBindingMode())) {\n            return \"INVALID_FIELD_VALUE:Payer.Device.BINDINGMODE=\" + reqPay.getPayer().getDevice().getBindingMode();\n        }\n\n        if (txn.getNote() == null) {\n            // Optional field, no validation needed\n        } else if (!ValidationRules.REQPAY_HEAD_NOTE_ALLOWED_VALUES.contains(txn.getNote())) {\n            return \"INVALID_FIELD_VALUE:Txn.note=\" + txn.getNote();\n        }\n\n        if (txn.getSubProduct() == null) {\n            // Optional field, no validation needed\n        } else if (!ValidationRules.REQPAY_TXN_SUBPRODUCT_ALLOWED_VALUES.contains(txn.getSubProduct())) {\n            return \"INVALID_FIELD_VALUE:Txn.SubProduct=\" + txn.getSubProduct();\n        }\n\n        if (txn.getRemarks() == null) {\n            // Optional field, no validation needed\n        } else if (!ValidationRules.REQPAY_TXN_REMARKS_ALLOWED_VALUES.contains(txn.getRemarks())) {\n            return \"INVALID_FIELD_VALUE:Txn.Remarks=\" + txn.getRemarks();\n        }\n\n        return null; // \u2705 VALID\n    }\n}",
+        "diff": "--- C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\validation\\ReqPayValidator.java (OLD)\n+++ C:\\Users\\localadmin\\Desktop\\Projects\\javacoderepo\\UPISim\\src\\main\\java\\com\\npci\\UPISim\\validation\\ReqPayValidator.java (NEW)\n@@ -38,10 +38,8 @@\n         }\n \n         if (txn.getDelegate() == null) {\n-            return \"MISSING_FIELD:Txn.delegate\";\n-        }\n-\n-        if (!ValidationRules.REQPAY_TXN_DELEGATE_ALLOWED_VALUES.contains(txn.getDelegate())) {\n+            // Optional field, no validation needed\n+        } else if (!ValidationRules.REQPAY_TXN_DELEGATE_ALLOWED_VALUES.contains(txn.getDelegate())) {\n             return \"INVALID_FIELD_VALUE:Txn.delegate=\" + txn.getDelegate();\n         }\n \n@@ -62,16 +60,6 @@\n             // Optional field, no validation needed\n         } else if (!ValidationRules.REQPAY_PAYER_DEVICE_BINDINGMODE_ALLOWED_VALUES.contains(reqPay.getPayer().getDevice().getBindingMode())) {\n             return \"INVALID_FIELD_VALUE:Payer.Device.BINDINGMODE=\" + reqPay.getPayer().getDevice().getBindingMode();\n-        }\n-\n-        if (txn.getDelegate() != null && \n-                !ValidationRules.REQPAY_TXN_DELEGATE_ALLOWED_VALUES.contains(txn.getDelegate())) {\n-            return \"INVALID_FIELD_VALUE:Txn.delegate=\" + txn.getDelegate();\n-        }\n-\n-        if (txn.getDelegate() != null &&\n-                !ValidationRules.REQPAY_TXN_DELEGATE_ALLOWED_VALUES.contains(txn.getDelegate().toLowerCase())) {\n-            return \"INVALID_FIELD_VALUE:Txn.delegate=\" + txn.getDelegate();\n         }\n \n         if (txn.getNote() == null) {\n"
+      }
+    ]
+  },
+  "CR-20260321-0001": {
+    "changeId": "CR-20260321-0001",
+    "featureName": "TestFeature",
+    "featureDescription": "A test UPI feature",
+    "canvas": {},
+    "apiSpecs": "",
+    "messageDumps": "",
+    "xsdSchema": "",
+    "deployment": "",
+    "currentStatus": "PENDING",
+    "createdAt": "2026-03-21T09:27:11.886120",
+    "source": "feature-builder",
+    "exportMode": "manual"
+  },
+  "CR-20260321-0002": {
+    "changeId": "CR-20260321-0002",
+    "featureName": "UPI Insights Dashboard",
+    "featureDescription": "Real-time payment analytics for merchants",
+    "canvas": {
+      "problemStatement": "Merchants lack visibility into UPI transaction trends",
+      "targetUsers": "SME merchants"
+    },
+    "apiSpecs": "GET /api/v1/insights - Returns transaction analytics",
+    "messageDumps": "<ReqPay xmlns=\"upi\"><txnId>TEST001</txnId></ReqPay>",
+    "xsdSchema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"ReqPay\"/></xs:schema>",
+    "deployment": "Deploy on NPCI cloud infrastructure",
+    "currentStatus": "PENDING",
+    "createdAt": "2026-03-21T09:30:43.236804",
+    "source": "feature-builder",
+    "exportMode": "manual"
+  },
+  "CR-20260321-0003": {
+    "changeId": "CR-20260321-0003",
+    "featureName": "UPI AutoPay Enhancement",
+    "featureDescription": "Automated recurring payment scheduling",
+    "canvas": {},
+    "apiSpecs": "",
+    "messageDumps": "",
+    "xsdSchema": "",
+    "deployment": "",
+    "currentStatus": "APPROVED",
+    "createdAt": "2026-03-21T09:31:07.548127",
+    "source": "feature-builder",
+    "exportMode": "automatic",
+    "autoApprovedAt": "2026-03-21T09:31:07.549642"
+  },
+  "CR-20260321-0004": {
+    "changeId": "CR-20260321-0004",
+    "featureName": "UPI Tap & Pay",
+    "featureDescription": "NFC-based contactless UPI payment feature for merchants",
+    "kitId": "d6487301-dff7-4436-bd2c-dbb243525c01",
+    "canvas": {
+      "feature": "NFC-based contactless UPI payment feature for merchants",
+      "actors": [
+        "Merchant",
+        "Customer"
+      ],
+      "constraints": [
+        "RBI NFC guidelines"
+      ],
+      "impacted_flows": [
+        "ReqPay",
+        "RespPay"
+      ],
+      "regulatory_notes": ""
+    },
+    "productKit": {
+      "circular": "Circular No: NPCI/UPI/2023/001\nDate: 2023-10-01\nSubject: Introduction of UPI Tap & Pay Feature\nBackground: The UPI Tap & Pay feature enables merchants to accept payments via NFC-based contactless transactions, enhancing the UPI ecosystem. This feature aligns with the RBI's guidelines on NFC technology in payments.\nObjective: To facilitate seamless, contactless payments for customers and merchants, promoting digital transactions.\nScope: This circular applies to all UPI-enabled merchants and payment service providers.\nApplicability: All UPI transactions involving NFC-based payments.\nImplementation Guidelines: Merchants must ensure their POS terminals are NFC-enabled and compliant with RBI guidelines. Customers must have UPI apps that support Tap & Pay functionality.\nCompliance: All participating entities must adhere to the standard UPI regulatory framework and RBI guidelines for NFC transactions.\nEffective Date: 2023-11-01",
+      "product_note": "Executive Summary: The UPI Tap & Pay feature allows customers to make contactless payments at merchant locations using NFC technology. This feature aims to enhance user experience and promote digital payments.\nBusiness Objective: To increase the adoption of digital payments through a convenient and fast payment mechanism for consumers and merchants.\nKey Benefits: 1. Faster transaction times; 2. Enhanced customer experience; 3. Increased transaction security; 4. Lower operational costs for merchants.\nActors & Roles: Merchant - Accepts payments; Customer - Initiates payments using UPI app.\nBusiness Flow: Customers tap their NFC-enabled devices on the merchant's POS terminal, which triggers a UPI payment request. The customer authorizes the transaction through their UPI app.\nConstraints & Limitations: Must comply with RBI NFC guidelines; requires NFC-enabled devices.\nRegulatory Compliance: All transactions must comply with the UPI regulatory framework and RBI guidelines.",
+      "technical_specifications": {
+        "api_name": "UPI Tap & Pay API",
+        "version": "1.0",
+        "base_url": "https://api.npci.org.in/v1/upitapandpay",
+        "endpoints": [
+          {
+            "method": "POST",
+            "path": "/transaction/initiate",
+            "description": "Initiates a UPI Tap & Pay transaction",
+            "request": {
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer {token}"
+              },
+              "body": {
+                "merchant_id": "string",
+                "amount": "decimal",
+                "currency": "string",
+                "transaction_id": "string"
+              }
+            },
+            "response": {
+              "success": {
+                "transaction_status": "string",
+                "transaction_id": "string",
+                "message": "string"
+              },
+              "error": {
+                "code": "string",
+                "message": "string"
+              }
+            },
+            "error_codes": [
+              {
+                "code": "INVALID_AMOUNT",
+                "message": "Amount must be greater than zero",
+                "http_status": 400
+              },
+              {
+                "code": "MERCHANT_NOT_FOUND",
+                "message": "Merchant ID not recognized",
+                "http_status": 404
+              }
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/transaction/status/{transaction_id}",
+            "description": "Fetches the status of a UPI Tap & Pay transaction",
+            "request": {
+              "headers": {
+                "Authorization": "Bearer {token}"
+              },
+              "body": {}
+            },
+            "response": {
+              "success": {
+                "transaction_status": "string",
+                "transaction_id": "string",
+                "message": "string"
+              },
+              "error": {
+                "code": "string",
+                "message": "string"
+              }
+            },
+            "error_codes": [
+              {
+                "code": "TRANSACTION_NOT_FOUND",
+                "message": "Transaction ID not found",
+                "http_status": 404
+              }
+            ]
+          },
+          {
+            "method": "POST",
+            "path": "/transaction/cancel",
+            "description": "Cancels a UPI Tap & Pay transaction",
+            "request": {
+              "headers": {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer {token}"
+              },
+              "body": {
+                "transaction_id": "string"
+              }
+            },
+            "response": {
+              "success": {
+                "message": "Transaction cancelled successfully"
+              },
+              "error": {
+                "code": "CANCEL_FAILED",
+                "message": "Failed to cancel the transaction"
+              }
+            },
+            "error_codes": [
+              {
+                "code": "TRANSACTION_NOT_FOUND",
+                "message": "Transaction ID not found",
+                "http_status": 404
+              }
+            ]
+          }
+        ],
+        "field_definitions": [
+          {
+            "field": "merchant_id",
+            "type": "string",
+            "mandatory": true,
+            "description": "Unique identifier for the merchant",
+            "validation": "Must exist in the merchant database"
+          },
+          {
+            "field": "amount",
+            "type": "decimal",
+            "mandatory": true,
+            "description": "Transaction amount",
+            "validation": "Must be greater than zero"
+          },
+          {
+            "field": "currency",
+            "type": "string",
+            "mandatory": true,
+            "description": "Currency code for the transaction",
+            "validation": "Must be 'INR'"
+          },
+          {
+            "field": "transaction_id",
+            "type": "string",
+            "mandatory": true,
+            "description": "Unique identifier for the transaction",
+            "validation": "Must be unique for each transaction"
+          },
+          {
+            "field": "transaction_status",
+            "type": "string",
+            "mandatory": true,
+            "description": "Current status of the transaction",
+            "validation": "Must be one of 'PENDING', 'SUCCESS', 'FAILED'"
+          },
+          {
+            "field": "message",
+            "type": "string",
+            "mandatory": false,
+            "description": "Status message for the transaction",
+            "validation": "Free text"
+          },
+          {
+            "field": "error_code",
+            "type": "string",
+            "mandatory": false,
+            "description": "Error code if the transaction fails",
+            "validation": "Must match defined error codes"
+          },
+          {
+            "field": "error_message",
+            "type": "string",
+            "mandatory": false,
+            "description": "Detailed error message",
+            "validation": "Free text"
+          }
+        ],
+        "flow_description": "The customer initiates a payment by tapping their NFC-enabled device on the merchant's POS terminal. The terminal sends a request to the UPI Tap & Pay API to initiate the transaction. The customer authorizes the payment through their UPI app, which communicates the result back to the API."
+      },
+      "test_cases": [
+        {
+          "tc_id": "TC-001",
+          "category": "Positive",
+          "title": "Successful UPI Tap & Pay Transaction",
+          "preconditions": "Merchant is registered and NFC-enabled",
+          "input": {
+            "merchant_id": "M12345",
+            "amount": 100.0,
+            "currency": "INR",
+            "transaction_id": "TXN001"
+          },
+          "expected_output": {
+            "transaction_status": "SUCCESS",
+            "transaction_id": "TXN001",
+            "message": "Transaction completed successfully"
+          },
+          "validation_points": [
+            "Transaction status should be SUCCESS",
+            "Transaction ID should match input"
+          ]
+        },
+        {
+          "tc_id": "TC-002",
+          "category": "Negative",
+          "title": "Transaction with Invalid Amount",
+          "preconditions": "Merchant is registered and NFC-enabled",
+          "input": {
+            "merchant_id": "M12345",
+            "amount": 0.0,
+            "currency": "INR",
+            "transaction_id": "TXN002"
+          },
+          "expected_output": {
+            "error": {
+              "code": "INVALID_AMOUNT",
+              "message": "Amount must be greater than zero"
+            }
+          },
+          "validation_points": [
+            "Error code should be INVALID_AMOUNT",
+            "Error message should indicate invalid amount"
+          ]
+        },
+        {
+          "tc_id": "TC-003",
+          "category": "Negative",
+          "title": "Transaction with Non-existent Merchant",
+          "preconditions": "Merchant is not registered",
+          "input": {
+            "merchant_id": "M99999",
+            "amount": 50.0,
+            "currency": "INR",
+            "transaction_id": "TXN003"
+          },
+          "expected_output": {
+            "error": {
+              "code": "MERCHANT_NOT_FOUND",
+              "message": "Merchant ID not recognized"
+            }
+          },
+          "validation_points": [
+            "Error code should be MERCHANT_NOT_FOUND",
+            "Error message should indicate merchant not found"
+          ]
+        },
+        {
+          "tc_id": "TC-004",
+          "category": "Edge",
+          "title": "Check Transaction Status for Valid Transaction",
+          "preconditions": "Transaction TXN001 exists",
+          "input": {
+            "transaction_id": "TXN001"
+          },
+          "expected_output": {
+            "transaction_status": "SUCCESS",
+            "transaction_id": "TXN001",
+            "message": "Transaction completed successfully"
+          },
+          "validation_points": [
+            "Transaction status should be SUCCESS",
+            "Transaction ID should match input"
+          ]
+        },
+        {
+          "tc_id": "TC-005",
+          "category": "Negative",
+          "title": "Check Transaction Status for Non-existent Transaction",
+          "preconditions": "Transaction TXN999 does not exist",
+          "input": {
+            "transaction_id": "TXN999"
+          },
+          "expected_output": {
+            "error": {
+              "code": "TRANSACTION_NOT_FOUND",
+              "message": "Transaction ID not found"
+            }
+          },
+          "validation_points": [
+            "Error code should be TRANSACTION_NOT_FOUND",
+            "Error message should indicate transaction not found"
+          ]
+        },
+        {
+          "tc_id": "TC-006",
+          "category": "Positive",
+          "title": "Cancel Existing Transaction",
+          "preconditions": "Transaction TXN001 exists",
+          "input": {
+            "transaction_id": "TXN001"
+          },
+          "expected_output": {
+            "message": "Transaction cancelled successfully"
+          },
+          "validation_points": [
+            "Cancellation message should confirm successful cancellation"
+          ]
+        }
+      ],
+      "xsd": "<?xml version='1.0' encoding='UTF-8'?><xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'><xs:element name='Transaction'><xs:complexType><xs:sequence><xs:element name='merchant_id' type='xs:string'/><xs:element name='amount' type='xs:decimal'/><xs:element name='currency' type='xs:string'/><xs:element name='transaction_id' type='xs:string'/><xs:element name='transaction_status' type='xs:string'/><xs:element name='message' type='xs:string'/><xs:element name='error_code' type='xs:string' minOccurs='0'/><xs:element name='error_message' type='xs:string' minOccurs='0'/></xs:sequence></xs:complexType></xs:element></xs:schema>",
+      "sample_payloads": {
+        "success_request": {
+          "merchant_id": "M12345",
+          "amount": 100.0,
+          "currency": "INR",
+          "transaction_id": "TXN001"
+        },
+        "success_response": {
+          "transaction_status": "SUCCESS",
+          "transaction_id": "TXN001",
+          "message": "Transaction completed successfully"
+        },
+        "error_request": {
+          "merchant_id": "M99999",
+          "amount": 50.0,
+          "currency": "INR",
+          "transaction_id": "TXN003"
+        },
+        "error_response": {
+          "error": {
+            "code": "MERCHANT_NOT_FOUND",
+            "message": "Merchant ID not recognized"
+          }
+        }
+      }
+    },
+    "currentStatus": "PENDING",
+    "createdAt": "2026-03-21T09:57:07.019018",
+    "updatedAt": "2026-03-21T09:57:07.019018",
+    "source": "product-kit",
+    "exportMode": "approved"
+  },
+  "CR-20260323-0005": {
+    "changeId": "CR-20260323-0005",
+    "featureName": "Test Feature",
+    "featureDescription": "Test",
+    "canvas": {},
+    "apiSpecs": "",
+    "messageDumps": "",
+    "xsdSchema": "",
+    "deployment": "",
+    "currentStatus": "APPROVED",
+    "createdAt": "2026-03-23T06:00:01.198890",
+    "source": "feature-builder",
+    "exportMode": "automatic",
+    "autoApprovedAt": "2026-03-23T06:00:01.198890"
+  },
+  "CR-20260323-0006": {
+    "changeId": "CR-20260323-0006",
+    "featureName": "Test",
+    "featureDescription": "Test desc",
+    "canvas": {},
+    "apiSpecs": "",
+    "messageDumps": "",
+    "xsdSchema": "",
+    "deployment": "",
+    "currentStatus": "PENDING",
+    "createdAt": "2026-03-23T06:01:13.498295",
+    "source": "feature-builder",
+    "exportMode": "manual"
+  },
+  "CR-20260323-0007": {
+    "changeId": "CR-20260323-0007",
+    "featureName": "test",
+    "featureDescription": "test",
+    "canvas": {},
+    "apiSpecs": "",
+    "messageDumps": "",
+    "xsdSchema": "",
+    "deployment": "",
+    "currentStatus": "PENDING",
+    "createdAt": "2026-03-23T07:11:28.227598",
+    "source": "feature-builder",
+    "exportMode": "manual"
+  },
+  "CR-20260323-0008": {
+    "changeId": "CR-20260323-0008",
+    "featureName": "UPI Lite Auto Top-Up",
+    "description": "UPI Lite Auto Top-Up",
+    "apiName": "ReqAutoTopUp",
+    "changeType": "ADD_NEW_API",
+    "currentStatus": "Approved",
+    "receivedDate": "2026-03-23T07:24:19.359674",
+    "updatedOn": "2026-03-23T07:24:19.359674",
+    "source": "feature-builder-xsd-kickstart",
+    "createdBy": "kalai"
+  },
+  "CR-20260323-0009": {
+    "changeId": "CR-20260323-0009",
+    "featureName": "UPI Lite Auto Top-Up",
+    "description": "Automatic top-up for UPI Lite wallet",
+    "apiName": "ReqAutoTopUp",
+    "changeType": "ADD_NEW_API",
+    "currentStatus": "Approved",
+    "receivedDate": "2026-03-23T07:24:49.489246",
+    "updatedOn": "2026-03-23T07:24:49.489246",
+    "source": "feature-builder-xsd-kickstart",
+    "createdBy": "kalai",
+    "files": [
+      {
+        "fileName": "ReqAutoTopUp.java",
+        "filePath": "ReqAutoTopUp.java",
+        "type": "NEW_FILE",
+        "oldCode": "",
+        "newCode": "package com.npci.upi.dto;\n\nimport jakarta.xml.bind.annotation.*;\n\n@XmlRootElement(name = \"ReqAutoTopUp\")\n@XmlAccessorType(XmlAccessType.FIELD)\npublic class ReqAutoTopUp {\n\n    @XmlElement(name = \"Head\")\n    private Head head;\n\n    @XmlElement(name = \"Txn\")\n    private Txn txn;\n\n\n    public Head getHead() {\n        return head;\n    }\n\n    public void setHead(Head head) {\n        this.head = head;\n    }\n\n\n    public Txn getTxn() {\n        return txn;\n    }\n\n    public void setTxn(Txn txn) {\n        this.txn = txn;\n    }\n\n}\n",
+        "diff": "--- ReqAutoTopUp.java (OLD)\n+++ ReqAutoTopUp.java (NEW)\n@@ -0,0 +1,33 @@\n+package com.npci.upi.dto;\n+\n+import jakarta.xml.bind.annotation.*;\n+\n+@XmlRootElement(name = \"ReqAutoTopUp\")\n+@XmlAccessorType(XmlAccessType.FIELD)\n+public class ReqAutoTopUp {\n+\n+    @XmlElement(name = \"Head\")\n+    private Head head;\n+\n+    @XmlElement(name = \"Txn\")\n+    private Txn txn;\n+\n+\n+    public Head getHead() {\n+        return head;\n+    }\n+\n+    public void setHead(Head head) {\n+        this.head = head;\n+    }\n+\n+\n+    public Txn getTxn() {\n+        return txn;\n+    }\n+\n+    public void setTxn(Txn txn) {\n+        this.txn = txn;\n+    }\n+\n+}\n"
+      },
+      {
+        "fileName": "AutoTopUpController.java",
+        "filePath": "AutoTopUpController.java",
+        "type": "NEW_FILE",
+        "oldCode": "",
+        "newCode": "package com.npci.upi.controller;\n\nimport com.npci.upi.dto.*;\nimport com.npci.upi.service.AutoTopUpService;\nimport org.springframework.web.bind.annotation.*;\n\n@RestController\n@RequestMapping(\"/upi/AutoTopUp\")\npublic class AutoTopUpController {\n\n    private final AutoTopUpService service;\n\n    public AutoTopUpController(AutoTopUpService service) {\n        this.service = service;\n    }\n\n    @PostMapping\n    public RespAutoTopUp handle(@RequestBody ReqAutoTopUp request) {\n        return service.process(request);\n    }\n}\n",
+        "diff": "--- AutoTopUpController.java (OLD)\n+++ AutoTopUpController.java (NEW)\n@@ -0,0 +1,21 @@\n+package com.npci.upi.controller;\n+\n+import com.npci.upi.dto.*;\n+import com.npci.upi.service.AutoTopUpService;\n+import org.springframework.web.bind.annotation.*;\n+\n+@RestController\n+@RequestMapping(\"/upi/AutoTopUp\")\n+public class AutoTopUpController {\n+\n+    private final AutoTopUpService service;\n+\n+    public AutoTopUpController(AutoTopUpService service) {\n+        this.service = service;\n+    }\n+\n+    @PostMapping\n+    public RespAutoTopUp handle(@RequestBody ReqAutoTopUp request) {\n+        return service.process(request);\n+    }\n+}\n"
+      },
+      {
+        "fileName": "AutoTopUpService.java",
+        "filePath": "AutoTopUpService.java",
+        "type": "NEW_FILE",
+        "oldCode": "",
+        "newCode": "package com.npci.upi.service;\n\nimport com.npci.upi.dto.*;\nimport org.springframework.stereotype.Service;\n\n@Service\npublic class AutoTopUpService {\n\n    public RespAutoTopUp process(ReqAutoTopUp request) {\n        return new RespAutoTopUp();\n    }\n}\n",
+        "diff": "--- AutoTopUpService.java (OLD)\n+++ AutoTopUpService.java (NEW)\n@@ -0,0 +1,12 @@\n+package com.npci.upi.service;\n+\n+import com.npci.upi.dto.*;\n+import org.springframework.stereotype.Service;\n+\n+@Service\n+public class AutoTopUpService {\n+\n+    public RespAutoTopUp process(ReqAutoTopUp request) {\n+        return new RespAutoTopUp();\n+    }\n+}\n"
+      }
+    ]
+  },
+  "CR-20260323-0010": {
+    "changeId": "CR-20260323-0010",
+    "featureName": "UPI Credit Line",
+    "featureDescription": "Enable pre-approved credit line access via UPI interface, allowing users to pay from a credit facility at point of sale or checkout, with EMI conversion options.",
+    "canvas": {
+      "feature_summary": "The UPI Credit Line feature allows users to access pre-approved credit for payments directly through UPI, enabling them to make purchases and convert them into easy EMIs at checkout. This means consumers can buy higher-value items without worrying about immediate cash flow constraints.",
+      "need_why": "Building this feature now caters to the rapidly growing demand for digital credit solutions among UPI users, particularly the tech-savvy millennials who prefer flexibility in payment options. It positions NPCI and PSPs as leaders in the evolving fintech landscape.",
+      "need_differentiation": "This feature represents an exponential leap in user experience by seamlessly integrating credit access into the existing UPI framework, differentiating it from competitors who offer fragmented or cumbersome credit services.",
+      "need_delta_ux": "The introduction of pre-approved credit lines via UPI can enhance the user experience by providing instant credit decisions at checkout, potentially improving transaction completion rates by up to 30% for higher-value purchases.",
+      "need_cannibalize": "This feature may compete with existing UPI payment methods that are cash-based, as well as separate credit offerings from traditional banks or digital wallets that do not integrate directly with UPI.",
+      "need_if_not_built": "If this feature is not built, there is a risk of losing the competitive edge in the digital payments landscape, resulting in user churn, decreased market share, and lost revenue opportunities as consumers migrate to platforms that offer credit options.",
+      "market_ecosystem_response": "Most PSP banks are likely to adopt this feature readily as it can enhance customer engagement and transaction volumes. However, some merchants may initially resist due to training needs or system upgrades to accommodate credit processing.",
+      "market_ecosystem_efforts": "Ecosystem participants will need to invest in updating their transaction processing systems, integrating credit scoring algorithms, and training for customer service to support the new feature, which could require significant resources.",
+      "market_regulatory": "The anticipated regulatory stance from RBI and NPCI may be supportive as they aim to promote digital payments and financial inclusion, but specific circulars may be needed to clarify credit risk management guidelines.",
+      "scalability_anchors": "Demand-side anchors include rapid adoption among young professionals seeking convenience; supply-side anchors encompass existing PSPs willing to integrate credit systems into their UPI applications.",
+      "scalability_impact": "Year 1 addressable user base could be around 20 million with a conservative estimate of 3-5 transactions per user annually, translating to significant uplifts in revenue as each transaction can average beyond the current transaction values.",
+      "comms_tagline": "Empower Your Purchases with Instant UPI Credit!",
+      "comms_value_prop": "The UPI Credit Line solves the problem of payment flexibility, allowing consumers to shop confidently without immediate cash on hand, making it ideal for essential and high-value purchases.",
+      "comms_audience": "The primary target audience is young tech-savvy professionals aged 25-40, with a secondary audience of merchants and retailers looking to increase transaction values.",
+      "validation_hypothesis": "Users will adopt the UPI Credit Line feature if it provides easy access to credit with instant approvals at the point of sale, enhancing their purchasing power and experience.",
+      "validation_metrics": "1. Adoption rate of credit line usage among target users; 2. Average transaction value compared to non-credit transactions; 3. Default rate on repayments within the first three months.",
+      "validation_pilot": "Start with PhonePe and Google Pay as PSPs in metropolitan cities like Bangalore and Mumbai, targeting tech-savvy individuals aged 25-40.",
+      "operations_risks": "\u2022 Fraud risk management; \u2022 Information security vulnerabilities; \u2022 Compliance with legal and data privacy regulations; \u2022 Potential adverse second-order effects on user debt levels.",
+      "operations_constraints": "\u2022 Regulatory approval required from RBI; \u2022 Technology limitations in existing UPI infrastructure; \u2022 Cost of implementing credit risk assessment models.",
+      "operations_dependencies": "\u2022 Development of new APIs for credit line functionality; \u2022 Coordination with internal risk and compliance teams; \u2022 Partnerships with financial institutions for credit underwriting.",
+      "technical_apis": "Need to develop new APIs for credit line management, possibly extend existing UPI APIs for credit features, and integrate with partner banks' systems.",
+      "technical_architecture": "New component integrated into the existing UPI architecture to handle credit transactions and approvals without disrupting current flows.",
+      "technical_effort": "M/L size with an estimated build timeline of 6-9 months.",
+      "timeline_phases": "\u2022 Discovery (2 months) \u2192 Build (4-6 months) \u2192 Pilot (2 months) \u2192 Scale (ongoing) with a total timeline of around 10 months.",
+      "timeline_go_live": "Target go-live is Q3 2025.",
+      "success_kpis": "\u2022 Increase in credit line transaction volume by 30%; \u2022 Reduction in average time for credit approvals to under 2 seconds; \u2022 Customer satisfaction score above 80% among users of the credit feature.",
+      "success_review_period": "First post-launch review to be conducted 3 months after go-live, focused on user adoption rates and financial performance metrics, to decide on scaling and further enhancements."
+    },
+    "apiSpecs": "",
+    "messageDumps": "",
+    "xsdSchema": "",
+    "deployment": "# Technical Deployment Plan for UPI Feature: **UPI Credit Line**\n\n---\n\n## 1. ARCHITECTURE OVERVIEW\n\n### System Architecture\n\nThe new UPI Credit Line feature integrates into the existing UPISim 5-microservice architecture. It introduces a credit management component that interacts with existing services.\n\n- **UPISim Service (Port 8081)**: The central hub. It will need modifications to handle new credit transactions and approvals.\n- **PayerPSP (Port 8080)**: Will initiate credit line usage requests.\n- **RemitterBank (Port 8083)**: Incharge of managing debit activities.\n- **BeneficiaryBank (Port 8084)**: Handles credit requests to merchants from the credit line.\n- **PayeePSP (Port 8082)**: May require minor updates to handle new message types for credit line reconciliation.\n\n### Data Flow\n\n1. **Credit Line Initialization**: User accesses pre-approved credit via PayerPSP.\n2. **Validation**: UPISim verifies the credit line with RemitterBank.\n3. **Approval**: On successful validation, funds flow from BeneficiaryBank to merchant accounts.\n4. **EMI Conversion**: EMI details are sent back to the user via PayerPSP.\n\n---\n\n## 2. API SPECIFICATIONS\n\n### 2a. Feasibility Analysis\n\n- **NPCI API Fit**: Partial. New APIs proposed for credit line management. Existing APIs like `ReqPay`, `ReqMandate`, and `ReqAuthDetails` can be extended with new types.\n- **UPISim Fit**: Extend `ReqPayController` and `ReqMandateController` to support credit line operations.\n- **TransactionCoordinator Impact**: Requires a new state addition after `ReqAuthDetails`, before the `ReqPayDebitService`.\n\n### 2b. API Strategy\n\n- **EXTEND** existing UPISim endpoints (`ReqPay`, `RespPay`) with new XML attributes for credit operations.\n- **NEW** Credit Management API to handle account status, EMI calculations, and open credit lines.\n\n### 2c. API Design\n\n#### New API for Credit Line Management\n- **API Name**: `ReqCreditLine`\n- **Service**: UPISim (Port 8081)\n- **HTTP Method**: POST\n- **Endpoint URL**: `/upi/ReqCreditLine/1.0/urn:txnid:{txnId}`\n- **Txn.type**: CREDITLINE\n\n**Request**:\n```xml\n<upi:ReqCreditLine xmlns:upi=\"http://npci.org/upi/schema/\">\n  <Head ver=\"1.0\" ts=\"[ISODateTime]\" orgId=\"[orgId]\" msgId=\"[msgId]\"/>\n  <Txn id=\"[UUID]\" ts=\"[ISODateTime]\" type=\"CREDITLINE\">\n    <Payer addr=\"[VPA]\" name=\"[PayerName]\" seqNum=\"1\" type=\"PERSON\">\n      <Amount value=\"[amount]\" curr=\"INR\"/>\n    </Payer>\n    <CreditLineDetails creditId=\"[CreditID]\" limit=\"[Limit]\"/>\n  </Txn>\n</upi:ReqCreditLine>\n```\n\n**Response**:\n- **Success**: `00`\n- **Errors**: `Z9`, `ZM`, `Z8`, `YF`\n\n**Ack**:\n```xml\n<upi:Ack xmlns:upi=\"http://npci.org/upi/schema/\" api=\"ReqCreditLine\" reqMsgId=\"[msgId]\" err=\"\" ts=\"[ISODateTime]\"/>\n```\n\n### 2d. XML Schema Sample\n\n```xml\n<upi:ReqCreditLine xmlns:upi=\"http://npci.org/upi/schema/\">\n  <Head ver=\"1.0\" ts=\"[ISODateTime]\" orgId=\"[orgId]\" msgId=\"[msgId]\"/>\n  <Txn id=\"[UUID]\" ts=\"[ISODateTime]\" type=\"CREDITLINE\">\n    <Payer addr=\"[VPA]\" name=\"[PayerName]\" seqNum=\"1\" type=\"PERSON\">\n      <Amount value=\"[amount]\" curr=\"INR\"/>\n    </Payer>\n    <CreditLineDetails creditId=\"[CreditID]\" limit=\"[Limit]\"/>\n  </Txn>\n</upi:ReqCreditLine>\n```\n\n### 2e. New Attribute/Element Definitions\n\n- **Element**: `CreditLineDetails`\n  - **Parent**: `Txn`\n  - **Attributes**:\n    - **creditId**: Alphanumeric, 1-35, M, Unique credit identity\n    - **limit**: Numeric, min=0, max=15, M, Credit limit value\n\n### 2f. End-to-End API Flow\n\n1. **Step 1**: [PayerPSP:8080] \u2192 `ReqCreditLine` \u2192 [UPISim:8081] | Endpoint: `/upi/ReqCreditLine/1.0/urn:txnid:{txnId}`\n2. **Step 2**: [UPISim:8081] \u2192 `ReqPay (CREDIT)` \u2192 [RemitterBank:8083] | Endpoint: `/upi/ReqPay/2.0/urn:txnid:{txnId}`\n3. **Step 3**: [RemitterBank:8083] \u2192 `RespPay (DEBIT)` \u2192 [UPISim:8081]\n4. **Step 4**: [UPISim:8081] \u2192 `ReqPay (CREDIT)` \u2192 [BeneficiaryBank:8084] | Endpoint: `/upi/ReqPay/2.0/urn:txnid:{txnId}`\n5. **Step 5**: [BeneficiaryBank:8084] \u2192 `RespPay (CREDIT)` \u2192 [UPISim:8081]\n6. **Step 6**: [UPISim:8081] \u2192 `FinalRespPayService` \u2192 [PayerPSP:8080] | Endpoint: `/upi/RespPay/2.0/urn:txnid:{txnId}`\n\n### 2g. Backward Compatibility\n\n- **Impact**: Minimal changes required with backward compatibility by making new XML attributes optional.\n- **Versioning Strategy**: Existing Spring Boot services will manage versioning through API paths (e.g., `/2.0/`).\n\n---\n\n## 3. DATABASE CHANGES\n\n### New Tables\n- **credit_line**: Track credit limits per user\n  - Fields: id, user_id, credit_id, limit, used, created_at, updated_at\n\n### Migration Plan\n- Use Flyway or Liquibase for schema versioning and migrations without affecting downtime.\n\n---\n\n## 4. INTEGRATION REQUIREMENTS\n\n- **PSP Banks**: Update to support `ReqCreditLine` for initiating and managing credit lines.\n- **Remitter/Beneficiary Banks**: Integration of credit line verification before transaction approval.\n\n---\n\n## 5. DEPLOYMENT PHASES\n\n### Phase 1: Development\n- Timeline: 3 months, Team size: 8, Key Deliverables: API, DB Schema, Service Implementation\n\n### Phase 2: Testing\n- UAT Plan with banking partners, Load Testing: Target TPS = 200\n\n### Phase 3: Pilot\n- Duration: 4 weeks, Cohort: Select small user base, Success Criteria: 95% transaction completion\n\n### Phase 4: Full Launch\n- National Rollout, Readiness: Updated resources and communication\n\n---\n\n## 6. GO-LIVE CHECKLIST\n\n- Complete Feature Testing\n- Verify Database Schema\n- Update Partner Banks\n- API Endpoint Testing\n- Load Balancer Configuration\n- Security Audit\n- Final UAT Sign-Off\n- Backup Strategy in Place\n- Alert System Setup\n- Documentation Finalized\n- Payment Validation Checks\n- EMI Options Configured\n- Credit Line Limits Set\n- Compliance Checks\n- Downtime Announcement\n- Monitor Rollout\n- Partner Communication\n- Version Tags Publicized\n- SLA Agreements Updated\n- Issue Tracking Activated\n\n---\n\n## 7. MONITORING & ALERTING\n\n### Metrics\n- TPS > 100\n- Response Time < 200 ms\n- Error Rate < 0.5%\n\n### Alerts\n- Credit Line Overuse\n- Unresponsive Service\n- Authentication Failures\n\n### Dashboard Panels\n- Real-time TPS\n- Success vs. Failures\n- Average Response Time\n\n---\n\n## 8. ROLLBACK PLAN\n\n### Triggers\n- High Error Rates\n- Unable to Establish Credit Lines\n- User Complaints (> 50)\n\n### Procedure\n1. Disable New Credit Line Features\n2. Notify Stakeholders\n3. Rollback Database to Prior Version\n4. Revert API Endpoints\n5. Monitor Systems for Normalcy\n\n### Communication\n- Subject: Immediate Rollback\n- Body: Details of Issues and Remediation Timeline\n- Contacts: Team Leads, Bank Partners, Support",
+    "currentStatus": "PENDING",
+    "createdAt": "2026-03-23T11:35:45.022612",
+    "source": "feature-builder",
+    "exportMode": "manual"
+  }
+}

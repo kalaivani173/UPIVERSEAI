@@ -1,0 +1,839 @@
+
+> feature-module-frontend@1.0.0 start
+> react-scripts start
+
+(node:21960) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: 'onAfterSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:21960) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: 'onBeforeSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+Starting the development server...
+
+Failed to compile.
+
+Attempted import error: 'AppContext' is not exported from '../../context/AppContext' (imported as 'AppContext').
+[1m[31mERROR[39m[22m in [1m./src/components/steps/TechDeployment.js[39m[22m [1m[32m357:24-34[39m[22m
+[1mexport 'AppContext' (imported as 'AppContext') was [1m[31mnot found[39m[22m[1m in '../../context/AppContext' (possible exports: [1m[32mAppProvider, useAppContext[39m[22m[1m)[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 177:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 185:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 177:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 185:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 177:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 185:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 177:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 185:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 177:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 185:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 177:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 185:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 177:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 185:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 177:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 185:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 158:10:  'showCRPrompt' is assigned a value but never used  no-unused-vars
+  Line 190:17:  'msgRes' is assigned a value but never used        no-unused-vars
+  Line 198:17:  'xsdRes' is assigned a value but never used        no-unused-vars
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 158:10:  'showCRPrompt' is assigned a value but never used  no-unused-vars
+  Line 190:17:  'msgRes' is assigned a value but never used        no-unused-vars
+  Line 198:17:  'xsdRes' is assigned a value but never used        no-unused-vars
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 158:10:  'showCRPrompt' is assigned a value but never used  no-unused-vars
+  Line 191:17:  'msgRes' is assigned a value but never used        no-unused-vars
+  Line 199:17:  'xsdRes' is assigned a value but never used        no-unused-vars
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 158:10:  'showCRPrompt' is assigned a value but never used  no-unused-vars
+  Line 191:17:  'msgRes' is assigned a value but never used        no-unused-vars
+  Line 199:17:  'xsdRes' is assigned a value but never used        no-unused-vars
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 158:10:  'showCRPrompt' is assigned a value but never used  no-unused-vars
+  Line 191:17:  'msgRes' is assigned a value but never used        no-unused-vars
+  Line 199:17:  'xsdRes' is assigned a value but never used        no-unused-vars
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 158:10:  'showCRPrompt' is assigned a value but never used  no-unused-vars
+  Line 191:17:  'msgRes' is assigned a value but never used        no-unused-vars
+  Line 199:17:  'xsdRes' is assigned a value but never used        no-unused-vars
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 191:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 199:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 191:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 199:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 163:5:   'setShowCRPrompt' is not defined     no-undef
+  Line 164:5:   'setExportStatus' is not defined     no-undef
+  Line 165:5:   'setExportError' is not defined      no-undef
+  Line 209:9:   'setChangeRequestId' is not defined  no-undef
+  Line 210:9:   'setExportStatus' is not defined     no-undef
+  Line 213:7:   'setExportStatus' is not defined     no-undef
+  Line 215:7:   'setExportError' is not defined      no-undef
+  Line 295:8:   'showCRPrompt' is not defined        no-undef
+  Line 321:32:  'setShowCRPrompt' is not defined     no-undef
+  Line 333:8:   'exportStatus' is not defined        no-undef
+  Line 333:38:  'changeRequestId' is not defined     no-undef
+  Line 338:69:  'changeRequestId' is not defined     no-undef
+  Line 341:49:  'changeRequestId' is not defined     no-undef
+  Line 351:8:   'exportStatus' is not defined        no-undef
+  Line 351:36:  'exportError' is not defined         no-undef
+  Line 354:80:  'exportError' is not defined         no-undef
+  Line 379:23:  'exportStatus' is not defined        no-undef
+  Line 379:53:  'exportStatus' is not defined        no-undef
+  Line 381:15:  'exportStatus' is not defined        no-undef
+  Line 382:15:  'exportStatus' is not defined        no-undef
+  Line 385:14:  'exportStatus' is not defined        no-undef
+  Line 390:17:  'exportStatus' is not defined        no-undef
+  Line 441:8:   'exportStatus' is not defined        no-undef
+  Line 450:41:  'changeRequestId' is not defined     no-undef
+  Line 453:51:  'changeRequestId' is not defined     no-undef
+  Line 462:30:  'setExportStatus' is not defined     no-undef
+  Line 471:8:   'exportStatus' is not defined        no-undef
+  Line 479:57:  'exportError' is not defined         no-undef
+  Line 488:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 175:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 183:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 163:5:   'setShowCRPrompt' is not defined     no-undef
+  Line 164:5:   'setExportStatus' is not defined     no-undef
+  Line 165:5:   'setExportError' is not defined      no-undef
+  Line 209:9:   'setChangeRequestId' is not defined  no-undef
+  Line 210:9:   'setExportStatus' is not defined     no-undef
+  Line 213:7:   'setExportStatus' is not defined     no-undef
+  Line 215:7:   'setExportError' is not defined      no-undef
+  Line 295:8:   'showCRPrompt' is not defined        no-undef
+  Line 321:32:  'setShowCRPrompt' is not defined     no-undef
+  Line 333:8:   'exportStatus' is not defined        no-undef
+  Line 333:38:  'changeRequestId' is not defined     no-undef
+  Line 338:69:  'changeRequestId' is not defined     no-undef
+  Line 341:49:  'changeRequestId' is not defined     no-undef
+  Line 351:8:   'exportStatus' is not defined        no-undef
+  Line 351:36:  'exportError' is not defined         no-undef
+  Line 354:80:  'exportError' is not defined         no-undef
+  Line 379:23:  'exportStatus' is not defined        no-undef
+  Line 379:53:  'exportStatus' is not defined        no-undef
+  Line 381:15:  'exportStatus' is not defined        no-undef
+  Line 382:15:  'exportStatus' is not defined        no-undef
+  Line 385:14:  'exportStatus' is not defined        no-undef
+  Line 390:17:  'exportStatus' is not defined        no-undef
+  Line 441:8:   'exportStatus' is not defined        no-undef
+  Line 450:41:  'changeRequestId' is not defined     no-undef
+  Line 453:51:  'changeRequestId' is not defined     no-undef
+  Line 462:30:  'setExportStatus' is not defined     no-undef
+  Line 471:8:   'exportStatus' is not defined        no-undef
+  Line 479:57:  'exportError' is not defined         no-undef
+  Line 488:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 292:8:   'showCRPrompt' is not defined        no-undef
+  Line 318:32:  'setShowCRPrompt' is not defined     no-undef
+  Line 330:8:   'exportStatus' is not defined        no-undef
+  Line 330:38:  'changeRequestId' is not defined     no-undef
+  Line 335:69:  'changeRequestId' is not defined     no-undef
+  Line 338:49:  'changeRequestId' is not defined     no-undef
+  Line 348:8:   'exportStatus' is not defined        no-undef
+  Line 348:36:  'exportError' is not defined         no-undef
+  Line 351:80:  'exportError' is not defined         no-undef
+  Line 376:23:  'exportStatus' is not defined        no-undef
+  Line 376:53:  'exportStatus' is not defined        no-undef
+  Line 378:15:  'exportStatus' is not defined        no-undef
+  Line 379:15:  'exportStatus' is not defined        no-undef
+  Line 382:14:  'exportStatus' is not defined        no-undef
+  Line 387:17:  'exportStatus' is not defined        no-undef
+  Line 438:8:   'exportStatus' is not defined        no-undef
+  Line 447:41:  'changeRequestId' is not defined     no-undef
+  Line 450:51:  'changeRequestId' is not defined     no-undef
+  Line 459:30:  'setExportStatus' is not defined     no-undef
+  Line 468:8:   'exportStatus' is not defined        no-undef
+  Line 476:57:  'exportError' is not defined         no-undef
+  Line 485:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 292:8:   'showCRPrompt' is not defined        no-undef
+  Line 318:32:  'setShowCRPrompt' is not defined     no-undef
+  Line 330:8:   'exportStatus' is not defined        no-undef
+  Line 330:38:  'changeRequestId' is not defined     no-undef
+  Line 335:69:  'changeRequestId' is not defined     no-undef
+  Line 338:49:  'changeRequestId' is not defined     no-undef
+  Line 348:8:   'exportStatus' is not defined        no-undef
+  Line 348:36:  'exportError' is not defined         no-undef
+  Line 351:80:  'exportError' is not defined         no-undef
+  Line 376:23:  'exportStatus' is not defined        no-undef
+  Line 376:53:  'exportStatus' is not defined        no-undef
+  Line 378:15:  'exportStatus' is not defined        no-undef
+  Line 379:15:  'exportStatus' is not defined        no-undef
+  Line 382:14:  'exportStatus' is not defined        no-undef
+  Line 387:17:  'exportStatus' is not defined        no-undef
+  Line 438:8:   'exportStatus' is not defined        no-undef
+  Line 447:41:  'changeRequestId' is not defined     no-undef
+  Line 450:51:  'changeRequestId' is not defined     no-undef
+  Line 459:30:  'setExportStatus' is not defined     no-undef
+  Line 468:8:   'exportStatus' is not defined        no-undef
+  Line 476:57:  'exportError' is not defined         no-undef
+  Line 485:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 312:23:  'exportStatus' is not defined        no-undef
+  Line 312:53:  'exportStatus' is not defined        no-undef
+  Line 314:15:  'exportStatus' is not defined        no-undef
+  Line 315:15:  'exportStatus' is not defined        no-undef
+  Line 318:14:  'exportStatus' is not defined        no-undef
+  Line 323:17:  'exportStatus' is not defined        no-undef
+  Line 374:8:   'exportStatus' is not defined        no-undef
+  Line 383:41:  'changeRequestId' is not defined     no-undef
+  Line 386:51:  'changeRequestId' is not defined     no-undef
+  Line 395:30:  'setExportStatus' is not defined     no-undef
+  Line 404:8:   'exportStatus' is not defined        no-undef
+  Line 412:57:  'exportError' is not defined         no-undef
+  Line 421:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 312:23:  'exportStatus' is not defined        no-undef
+  Line 312:53:  'exportStatus' is not defined        no-undef
+  Line 314:15:  'exportStatus' is not defined        no-undef
+  Line 315:15:  'exportStatus' is not defined        no-undef
+  Line 318:14:  'exportStatus' is not defined        no-undef
+  Line 323:17:  'exportStatus' is not defined        no-undef
+  Line 374:8:   'exportStatus' is not defined        no-undef
+  Line 383:41:  'changeRequestId' is not defined     no-undef
+  Line 386:51:  'changeRequestId' is not defined     no-undef
+  Line 395:30:  'setExportStatus' is not defined     no-undef
+  Line 404:8:   'exportStatus' is not defined        no-undef
+  Line 412:57:  'exportError' is not defined         no-undef
+  Line 421:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+src\context\AppContext.js
+  Line 23:10:  'certification' is assigned a value but never used     no-unused-vars
+  Line 23:25:  'setCertification' is assigned a value but never used  no-unused-vars
+  Line 24:10:  'messageDumps' is assigned a value but never used      no-unused-vars
+  Line 24:24:  'setMessageDumps' is assigned a value but never used   no-unused-vars
+  Line 25:10:  'xsdSchema' is assigned a value but never used         no-unused-vars
+  Line 25:21:  'setXsdSchema' is assigned a value but never used      no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\App.js
+  Line 16:8:   'ProductKit' is defined but never used       no-unused-vars
+  Line 20:38:  'LayoutDashboard' is defined but never used  no-unused-vars
+
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\App.js
+  Line 16:8:   'ProductKit' is defined but never used                        no-unused-vars
+  Line 20:38:  'LayoutDashboard' is defined but never used                   no-unused-vars
+  Line 230:9:  'handleDeploymentProceed' is assigned a value but never used  no-unused-vars
+
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\App.js
+  Line 20:38:  'LayoutDashboard' is defined but never used  no-unused-vars
+
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 310:28:  'onProceed' is not defined           no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each error.
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\App.js
+  Line 20:38:  'LayoutDashboard' is defined but never used  no-unused-vars
+
+src\components\steps\TechDeployment.js
+  Line 172:17:  'msgRes' is assigned a value but never used  no-unused-vars
+  Line 180:17:  'xsdRes' is assigned a value but never used  no-unused-vars
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\steps\TechDeployment.js
+  Line 206:9:   'setChangeRequestId' is not defined  no-undef
+  Line 207:9:   'setExportStatus' is not defined     no-undef
+  Line 210:7:   'setExportStatus' is not defined     no-undef
+  Line 212:7:   'setExportError' is not defined      no-undef
+  Line 354:8:   'exportStatus' is not defined        no-undef
+  Line 363:41:  'changeRequestId' is not defined     no-undef
+  Line 366:51:  'changeRequestId' is not defined     no-undef
+  Line 375:30:  'setExportStatus' is not defined     no-undef
+  Line 384:8:   'exportStatus' is not defined        no-undef
+  Line 392:57:  'exportError' is not defined         no-undef
+  Line 401:30:  'setExportStatus' is not defined     no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m1 error[39m[22m and [1m[33m1 warning[39m[22m

@@ -1,0 +1,2560 @@
+=== PAGE 1 of 74 ===
+5.1 API Protocol
+All APIs are exposed as stateless service over HTTPS. PSP should ensure idempodent
+behaviour for all APIs. Usage of open data format in XML and widely used protocol such as
+HTTP allows easy adoption by the members.
+API input data should be sent to the following URL as XML document using Content-Type
+https://<host>/upi/<api>/<ver>/urn:txnid:<txnId> host API server address
+(Actual production server address will be provided to members at the time of rollout
+and all API clients should ensure that actual URL is configurable).
+upi static value denoting the root of all API URL paths under the Unified Payment
+Interface.
+api name of the API URL endpoint.
+ver version of the API. Multiple versions of the same API may be available for
+supporting gradual migration. As of this specification, default version is "1.0".
+txnId Transaction id which will be used for load balancing purpose at UPI end
+All APIs have same ack response as given below:
+<upi:Ack xmlns:upi="" api="" reqMsgId="" err="" ts=""/>
+Ack root element name of the acknowledgement message.
+api name of the API for which acknowledgement is given out.
+reqMsgId - message ID of the input for which the acknowledgement is given out.
+err - this denotes any error in receiving the original request message.
+ts - the timestamp at which the receiver sends the acknowledgement.
+=== PAGE 2 of 74 ===
+The below are the list of APIs defined in the UPI system.
+Sno# API NAME API Description
+1 ReqPay
+2 RespPay
+3 ReqAuthDetails
+4 RespAuthDetails
+5 List PSP
+6 List Account Providers
+7 List Keys
+8 List Account
+9 List Verified Address Entries
+10 Manage Verified Address Entries
+11 Validate Address
+=== PAGE 3 of 74 ===
+12 Set Credentials
+13 Reg Mob
+14 Check Txn Status
+15 OTP-Request
+16 Balance-Enquiry
+17 HeartBeat Messages
+18 Request Pending Messages
+19 Request Txn Confirmation
+5.2 ReqPay
+Complete (not all elements/attributes are required for all transactions) XML input message
+structure for ReqPay API is given below.
+<upi:ReqPay xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Meta>
+<Tag name="PAYREQSTART" value=""/>
+<Tag name="PAYREQEND" value=""/>
+</Meta>
+<Txn id="" note="" custRef="" refId="" refUrl="" ts=""
+type="PAY|COLLECT|DEBIT|CREDIT|REVERSAL|REFUND" orgTxnId="" orgRespCode="">
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="npci" type="TXNRISK" value=""/>
+</RiskScores>
+<Rules>
+<Rule name="EXPIREAFTER" value="1 miniute to max 64800 minitues"/>
+<! If EXPIREAFTER is not provided default will be 30 minutes-->
+<Rule name="MINAMOUNT" value=""/>
+</Rules>
+</Txn>
+<Payer addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+=== PAGE 4 of 74 ===
+<Info>
+<Identity type="PAN|AADHAAR|ACCOUNT" verifiedName="" />
+<Rating VerifiedAddress="TRUE|FALSE"/>
+</Info>
+<Device>
+<Tag name="MOBILE" value=""/>
+<Tag name="GEOCODE" value=""/>
+<Tag name="LOCATION" value="" />
+<Tag name="IP" value=""/>
+<Tag name="TYPE" value=""/>
+<Tag name="ID" value=""/>
+<Tag name="OS" value=""/>
+<Tag name="APP" value=""/>
+<Tag name="CAPABILITY" value=""/>
+</Device>
+<Ac addrType ="AADHAAR">
+<Detail name="IIN" value=""/>
+<Detail name="UIDNUM" value=""/>
+</Ac>
+<Ac addrType="ACCOUNT">
+<Detail name="IFSC" value=""/>
+<Detail name="ACTYPE" value="SAVINGS|CURRENT|DEFAULT"/>
+<Detail name="ACNUM" value=""/>
+</Ac>
+<Ac addrType ="MOBILE">
+<Detail name="MMID" value=""/>
+<Detail name="MOBNUM" value=""/>
+</Ac>
+<Ac addrType ="CARD">
+<Detail name="ACTYPE" value="SAVINGS|CURRENT"/>
+<Detail name="CARDNUM" value=""/>
+</Ac>
+<Creds>
+<Cred type="AADHAAR" subType="IIR|FMR|FIR|OTP">
+<Data code="" type="" ki=""> base-64 encoded/encrypted authentication
+data</Data>
+<Skey Ki=""></Skey>
+<Hmac></Hmac>
+</Cred>
+<Cred type="OTP" subType="SMS|EMAIL|HOTP|TOTP">
+<Data code="" ki=""> base-64 encoded/encrypted authentication
+data</Data>
+<Cred type="PIN" subType="MPIN">
+<Data code="" ki=""> base-64 encoded/encrypted authentication
+data</Data>
+</Cred>
+<Cred type="CARD" subType="CVV1|CVV2|EMV">
+<Data code="" ki=""> base-64 encoded/encrypted authentication
+data</Data>
+</Cred>
+<Cred type="PreApproved" subType="NA">
+<Data> base-64 encoded</Data> #data includes respCode and approvalRef
+RES|A12345 ,"|" to be used as delimiter
+</Cred>
+</Creds>
+<Amount value="" curr="INR">
+<Split name="PURCHASE|CASHBACK" value=""/>
+</Amount>
+</Payer>
+=== PAGE 5 of 74 ===
+<Payees>
+<Payee addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Info>
+<Identity type="PAN|AADHAAR|ACCOUNT" verifiedName="" />
+<Rating VerifiedAddress="TRUE|FALSE"/>
+</Info>
+<Device>
+<Tag name="MOBILE" value="+91.99999.99999"/>
+<Tag name="GEOCODE" value="12.9667,77.5667"/>
+<Tag name="LOCATION" value="Sarjapur Road, Bangalore, KA, IN" />
+<Tag name="IP" value="123.456.123.123"/>
+<Tag name="TYPE" value=""/>
+<Tag name="ID" value="123456789"/>
+<Tag name="OS" value="Android 4.4"/>
+<Tag name="APP" value="CC 1.0"/>
+<Tag name="CAPABILITY" value="011001"/>
+</Device>
+<Ac addrType ="AADHAAR">
+<Detail name="IIN" value=""/>
+<Detail name="UIDNUM" value=""/>
+</Ac>
+<Amount value="" curr="INR">
+<Split name="PURCHASE|CASHBACK" value=""/>
+</Amount>
+</Payee>
+</Payees>
+</upi:ReqPay>
+Index Message Item <XML Tag> Occurrence
+<upi>
+xmlns
+<Head>
+ver
+ts
+orgId
+msgId
+<Meta>
+<Meta.Tag>
+name
+value
+<Txn>
+id
+note
+refId
+refUrl
+=== PAGE 6 of 74 ===
+Index Message Item <XML Tag> Occurrence
+ts
+type
+orgTxnId
+custRef
+orgRespCode
+<Txn.RiskScores>
+<Txn.RiskScores.Score>
+provider
+type
+value
+<Txn.Rules>
+<Txn.Rules.Rule>
+name
+value
+<Payer>
+addr
+name
+seqNum
+type
+code
+<Payer.Info>
+<Payer.Info.Identity>
+type
+verifiedName
+<Payer.Info.Rating>
+whiteListed
+<Payer.Device>
+<Payer.Device.Tag>
+name
+value
+<Payer.Ac>
+addrType
+<Payer.Ac.Detail>
+name
+value
+<Payer.Creds>
+<Payer.Creds.Cred>
+=== PAGE 7 of 74 ===
+Index Message Item <XML Tag> Occurrence
+type
+<Payer.Creds.Cred.Data>
+<Payer.Amount>
+value
+curr
+<Payer.Amount.Split>
+name
+value
+<Payer.PreApproved>
+respCode
+approvalRef
+<Payees>
+<Payee>
+addr
+name
+seqNum
+type
+code
+<Payee.Info>
+<Payee.Info.Identity>
+type
+verifiedName
+<Payee.Info.Rating>
+whiteListed
+<Payee.Device>
+<Payee.Device.Tag>
+name
+value
+<Payee.Ac>
+addrType
+<Payee.Ac.Detail>
+name
+value
+<Payee.Amount>
+value
+curr
+<Payee.Amount.Split>
+name
+value
+=== PAGE 8 of 74 ===
+5.3 RespPay
+Complete XML structure for response API (RespPay) is given below.
+<upi:RespPay xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" custRef="" refUrl="" ts=""
+type="PAY|COLLECT|DEBIT|CREDIT|REVERSAL|REFUND" orgTxnId="">
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="npci" type="TXNRISK" value=""/>
+</RiskScores>
+<Resp reqMsgId="" result="SUCCESS|FAILURE|PARTIAL|DEEMED" errCode="">
+<Ref type="PAYER" seqNum="" addr="" regName="" settAmount="" orgAmount=""
+settCurrency="" acNum ="" approvalNum="" respCode="" reversalRespCode=""/>
+<Ref type="PAYEE" seqNum="" addr="" settAmount="" orgAmount="" settCurrency=""
+acNum ="" regName="" approvalNum="" respCode="" reversalRespCode="" />
+</Resp>
+</upi:RespPay>
+Index Message Item <XML Tag> Occurrence
+<RespPay>
+Xmlns
+<Head>
+Ver
+Ts
+orgId
+msgId
+<Txn>
+Id
+note
+refId
+refUrl
+Ts
+type
+orgTxnId
+<Resp>
+reqMsgId
+result
+=== PAGE 9 of 74 ===
+Index Message Item <XML Tag> Occurrence
+errCode
+<Ref>
+type
+seqNum
+addr
+settAmount
+acNum
+settCurrency
+approvalNum
+respCode
+reversalRespCode
+orgAmount
+regName
+5.4 ReqAuthDetails
+Input message XML for ReqAuthDetails API.
+<upi:ReqAuthDetails xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="NPCI" msgId=""/>
+<Txn id="" note="" refId="" custRef="" refUrl="" ts="" type="PAY">
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="NPCI" type="TXNRISK" value=""/>
+</RiskScores>
+</Txn>
+<Payer addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Info>
+<Identity type="PAN|AADHAAR|ACCOUNT" verifiedName="" />
+<Rating VerifiedAddress="TRUE|FALSE"/>
+</Info>
+<Amount value="" curr="INR">
+<Split name="PURCHASE|CASHBACK" value=""/>
+</Amount>
+</Payer>
+<Payees>
+<Payee seqNum="" addr="" name="">
+<Info>
+<Identity type="PAN|AADHAAR|ACCOUNT" verifiedName=""/>
+<Rating VerifiedAddress="TRUE|FALSE"/>
+</Info>
+<Amount value="" curr="INR">
+<Split name="PURCHASE|CASHBACK" value=""/>
+</Amount>
+</Payee>
+</Payees>
+</upi:ReqAuthDetails>
+=== PAGE 10 of 74 ===
+Index Message Item <XML Tag> Occurrence
+<ReqAuthDetails>
+xmlns
+<Head>
+Ver
+Ts
+orgId
+msgId
+<Txn>
+Id
+note
+Ref
+Ts
+type
+<Txn.RiskScores>
+<Txn.RiskScores.Score>
+provider
+type
+value
+<Txn.Rules>
+<Txn.Rules.Rule>
+name
+value
+<Payer>
+addr
+name
+seqNum
+type
+code
+<Payer.Info>
+<Payer.Info.Identity>
+type
+verifiedName
+=== PAGE 11 of 74 ===
+Index Message Item <XML Tag> Occurrence
+<Payer.Info.Rating>
+whiteListed
+<Payer.Amount>
+value
+curr
+<Payer.Amount.Split>
+name
+value
+<Payees>
+<Payee>
+addr
+name
+seqNum
+type
+code
+<Payee.Info>
+<Payee.Info.Identity>
+type
+verifiedName
+<Payee.Info.Rating>
+whiteListed
+<Payee.Ac>
+addrType
+<Payee.Ac.Detail>
+name
+value
+<Payee.Amount>
+value
+curr
+<Payee.Amount.Split>
+name
+value
+5.5 RespAuthDetails
+Following is the XML data format for RespAuthDetails API.
+<upi:RespAuthDetails xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+=== PAGE 12 of 74 ===
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode=""/>
+<Txn id="" note="" refId="" custRef="" refUrl="" ts="" type="PAY">
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="NPCI" type="TXNRISK" value=""/>
+</RiskScores>
+</Txn>
+<Payer addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Info>
+<Identity type="PAN|AADHAAR|ACCOUNT" verifiedName="" />
+<Rating VerifiedAddress="TRUE|FALSE"/>
+</Info>
+<Device>
+<Tag name="MOBILE" value="+91.99999.99999"/>
+<Tag name="GEOCODE" value="12.9667,77.5667"/>
+<Tag name="LOCATION" value="Sarjapur Road, Bangalore, KA, IN" />
+<Tag name="IP" value="123.456.123.123"/>
+<Tag name="TYPE" value=""/>
+<Tag name="ID" value="123456789"/>
+<Tag name="OS" value="Android 4.4"/>
+<Tag name="APP" value="CC 1.0"/>
+<Tag name="CAPABILITY" value="011001">
+</Device>
+<Ac addrType ="AADHAAR">
+<Detail name="IIN" value=""/>
+<Detail name="UIDNUM" value=""/>
+</Ac>
+<Creds>
+<Cred type="AADHAAR" subType="IIR|FMR|FIR|OTP">
+<Data code="" type="" ki=""> base-64 encoded/encrypted authentication
+data</Data>
+<Skey Ki=""></Skey>
+<Hmac></Hmac>
+</Cred>
+</Creds>
+<Amount value="" curr="INR">
+<Split name="PURCHASE|CASHBACK" value=""/>
+</Amount>
+</Payer>
+<Payees>
+<Payee addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Info>
+<Identity type="PAN|AADHAAR|ACCOUNT" verifiedName="" />
+<Rating VerifiedAddress="TRUE|FALSE"/>
+</Info>
+<Ac addrType ="AADHAAR">
+<Detail name="IIN" value=""/>
+<Detail name="UIDNUM" value=""/>
+</Ac>
+<Amount value="" curr="INR">
+<Split name="PURCHASE|CASHBACK" value=""/>
+</Amount>
+</Payee>
+</Payees>
+</upi:RespAuthDetails>
+=== PAGE 13 of 74 ===
+Index Message Item <XML Tag> Occurrence
+<RespAuthDetails>
+xmlns
+<Head>
+ver
+ts
+orgId
+msgId
+<Meta>
+<Meta.Tag>
+Name
+value
+<Resp>
+reqMsgId
+result
+errCode
+<Txn>
+id
+note
+ref
+ts
+type
+<Txn.RiskScores>
+<Txn.RiskScores.Score>
+provider
+type
+value
+<Payer>
+addr
+name
+seqNum
+type
+code
+<Payer.Info>
+=== PAGE 14 of 74 ===
+Index Message Item <XML Tag> Occurrence
+<Payer.Info.Identity>
+type
+verifiedName
+<Payer.Info.Rating>
+whiteListed
+<Payer.Device>
+<Payer.Device.Tag>
+name
+value
+<Payer.Ac>
+addrType
+<Payer.Ac.Detail>
+name
+value
+<Payer.Creds>
+<Payer.Creds.Cred>
+type
+<Payer.Creds.Cred.Data>
+<Payer.Amount>
+value
+curr
+<Payer.Amount.Split>
+name
+value
+<Payer.PreApproved>
+respCode
+approvalRef
+<Payees>
+<Payee>
+addr
+name
+seqNum
+type
+code
+<Payee.Info>
+<Payee.Info.Identity>
+type
+verifiedName
+=== PAGE 15 of 74 ===
+Index Message Item <XML Tag> Occurrence
+<Payee.Info.Rating>
+whiteListed
+<Payee.Device>
+<Payee.Device.Tag>
+name
+value
+<Payee.Ac>
+addrType
+<Payee.Ac.Detail>
+name
+value
+<Payee.Amount>
+value
+curr
+<Payee.Amount.Split>
+name
+value
+5.6 Meta APIs
+In addition to transactional APIs described above, a set of Meta APIs are required to ensure
+the entire system can function in an automated fashion. These Meta APIs allow PSPs to
+validate accounts during customer on boarding, validate addresses for sending and
+collecting money, provide phishing protection using whitelisting APIs, etc. Following are
+the list of Meta APIs proposed as part of this unified interface.
+5.6.1 List PSP
+NPCI will maintain the list of all registered PSPs and their details. This API allows the PSPs
+to request for the list of all registered PSPs for local caching. This data should be used for
+validating payment address before initiating the transaction.
+ReqListPsp: Request PSP list
+<upi:ReqListPsp xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ListPsp"/>
+</upi:ReqListPsp>
+=== PAGE 16 of 74 ===
+RespListPsp: Response for PSP list
+<upi:RespListPsp xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ListPsp"/>
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode=""/>
+<PspList>
+<Psp name="HDFC" codes="hdfcgold,hdfcsliver" active="Y/N" url=""
+spocName="" spocEmail="" spocPhone="" lastModifedTs=""/>
+<Psp name="ICICI" codes="icici,iciciwallet" active="Y/N" url=""
+spocName="" spocEmail="" spocPhone="" lastModifedTs=""/>
+</PspList>
+</upi:RespListPsp>
+Index Message Item <XML Tag> Occurrence
+<PspList>
+<PspList.Psp>
+Name
+Codes
+Active
+url
+spocName
+spocEmail
+spocPhone
+lastModifiedTs
+5.6.2 List Account Providers
+NPCI will maintain the list of all account providers who are connected via unified interface.
+PSPs should maintain the list and check for registered account providers before registering
+a customer account within their application.
+ReqListAccPvd: Request for Account Providers list
+<upi:ReqListAccPvd xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ListAccPvd"/>
+</upi:ReqListAccPvd>
+RespListAccPvd: Response for Account providers list
+<upi:RespListAccPvd xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+=== PAGE 17 of 74 ===
+<Txn id="" note="" refId="" refUrl="" ts="" type="ListAccPvd"/>
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode=""/>
+<AccPvdList>
+<AccPvd name="HDFC" iin="901345" ifsc="" active="Y/N" url="" spocName=""
+spocEmail="" spocPhone="" prods="AEPS,IMPS,CARD,NFS" lastModifedTs=""/>
+<AccPvd name="ICICI" iin="901346" ifsc="" active="Y/N" url="" spocName=""
+spocEmail="" spocPhone="" prods="AEPS,IMPS,CARD,NFS" lastModifedTs=""/>
+</AccPvdList>
+</upi:RespListAccPvd>
+Index Message Item <XML Tag> Occurrence
+<AccPvdList>
+<AccPvdList.AccPvd>
+name
+iin
+active
+url
+spocName
+spocEmail
+spocPhone
+prods
+lastModifiedTs
+5.6.3 List Keys
+NPCI maintains the list of all public keys for encryption. This API allows the PSPs to request
+for and cache the list of public keys of NPCI and UIDAI. Trusted and certified libraries will
+be used by PSPs for credential capture and PKI public key encryption at capture time. These
+libraries will be provided by NPCI.
+<upi:ReqListKeys xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ListKeys/GetToken"/>
+<Creds>
+<C challenge subType /rotate
+</Cred>
+</Creds>
+</upi:ReqListKeys>
+=== PAGE 18 of 74 ===
+<upi:RespListKeys xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ListKeys/GetToken"/>
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode=""/>
+<keyList>
+<key code="NPCI" type="PKI" ki="yyyymmdd">
+<keyValue>base64 encoded certificate</keyValue>
+</key>
+<key code="NPCI" type="CLF" ki="yyyymmdd">
+<keyValue>Token|Encrypted/base64 encoded certificate</keyValue>
+</key>
+</keyList>
+</upi:RespListKeys>
+Index Message Item <XML Tag> Occurrence
+<KeyList>
+<KeyList.Key>
+code
+owner
+type
+ki
+< KeyList.Key.KeyValue>
+5.6.4 List Account
+PSPs to find the list of accounts linked to the mobile or Adhaar by a particular account
+provider. If the destination bank name is not known details of account provider will be
+fetched from central mapper.
+ReqListAccount: Request for Account List
+<upi:ReqListAccount xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ListAccount"/>
+<Link type="MOBILE|AADHAAR" value=""/>
+<Payer addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Ac addrType ="AADHAAR">
+<Detail name="IIN" value=""/>
+<Detail name="UIDNUM" value=""/>
+</Ac>
+<Ac addrType="ACCOUNT">
+<Detail name="IFSC" value=""/>
+=== PAGE 19 of 74 ===
+<Detail name="ACTYPE" value="SAVINGS|CURRENT|DEFAULT"/>
+<Detail name="ACNUM" value=""/>
+</Ac>
+<Ac addrType ="MOBILE">
+<Detail name="MMID" value=""/>
+<Detail name="MOBNUM" value=""/>
+</Ac>
+<Ac addrType ="CARD">
+<Detail name="ACTYPE" value="SAVINGS|CURRENT"/>
+<Detail name="CARDNUM" value=""/>
+</Ac>
+</Payer>
+</upi:ReqListAccount>
+Index Message Item <XML Tag> Occurrence
+<Link>
+type
+value
+RespListAccount: Response for Account List
+<upi:RespListAccount xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ListAccount"/>
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode=""/>
+<AccountList>
+<Account accType="SAVINGS|CURRENT" mbeba="" accRefNumber=""
+maskedAccnumber="" ifsc="HDFC0000101" mmid="9056014" name="" aeba="Y/N">
+<CredsAllowed type="AADHAAR" subType="IIR|FMR|FIR|OTP"
+</Account>
+<Account accType="SAVINGS|CURRENT" mbeba=""accRefNumber=""
+maskedAccnumber="" ifsc="HDFC0000103" mmid="9056114" name="" aeba="Y/N">
+<CredsAllowed type="PIN" subType="MPIN"
+</Account>
+</AccountList>
+</upi:RespListAccount>
+Index Message Item <XML Tag> Occurrence
+<AccountList>
+<AccountList.Account>
+maskedAccNumber
+ifsc
+mmid
+name
+aeba
+accRefNumber
+mbeba
+accType
+=== PAGE 20 of 74 ===
+Index Message Item <XML Tag> Occurrence
+<AccountList.Account.Cred
+sAllowed>
+dType
+dLength
+5.6.5 List Verified Address Entries
+NPCI offers a mechanism to protect customers from attempts to spoof well known
+merchants such as LIC, Indian Railways, e-commerce players, telecom players, bill
+payment entities, etc.
+ReqListVae:Request list of Verified Address Entries
+<upi:ReqListVae xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ListVae"/>
+</upi:ReqListVae>
+RespList:Response for List of Verified Address Entries
+<upi:RespListVae xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ListVae"/>
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode="">
+<VaeList>
+<Vae name="LIC" addr="lic@hdfc" logo="image" url=""/>
+<Vae name="IRCTC" addr="irctc@icici" logo="image" url=""/>
+</VaeList>
+</Resp>
+</upi:RespListVae>
+Index Message Item <XML Tag> Occurrence
+<VaeList>
+<VaeList.Vae>
+name
+addr
+logo
+url
+5.6.6 Manage Verified Address Entries
+NPCI offers a mechanism to protect customers from attempts to spoof well known
+merchants such as LIC, Indian Railways, e-commerce players, telecom players, bill
+=== PAGE 21 of 74 ===
+payment entities, etc. This mechanism is an API, where the PSPs can manage, and access
+the common collection of verified address entries. NPCI, with the help of PSPs, will define
+a process to manage these entries.
+ReqManageVae:Request Manage for Verified Address Entries
+<upi:ReqManageVae xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ManageVae"/>
+<VaeList>
+<Vae op="ADD|UPDATE|REMOVE" seqNum="1" name="LIC" addr="lic@hdfc"
+<Vae op="ADD|UPDATE|REMOVE" seqNum="2"
+lo
+</VaeList>
+</upi:ReqManageVae>
+RespManageVae: Response Manage for Verified Address Entries
+<upi:RespManageVae xmlns:upi="http://npci.org/upi/schema/">
+<Headver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ManageVae"/>
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode="">
+<Ref op="" seqNum="1" addr="" result="SUCCESS|FAILURE" respCode=""/>
+<Ref op="" seqNum="2" addr="" result="SUCCESS|FAILURE" respCode=""/>
+</Resp>
+</upi:RespManageVae>
+All the attributes available in this API is same as the above API. Please refer 4.6.4
+Index Message Item <XML Tag> Occurrence
+op
+5.6.7 Validate Address
+This API will be used by the PSPs when their customer wants to add a beneficiary within
+PSP application (for sending & collecting money).
+ReqValAdd: Validate Address Request
+<upi:ReqValAdd xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ValAdd"/>
+<Payer addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Info>
+<Identity type="PAN|AADHAAR|ACCOUNT" verifiedName="" />
+<Rating VerifiedAddress="TRUE|FALSE"/>
+</Info>
+=== PAGE 22 of 74 ===
+</Payer>
+<Payee seqNum="" addr="" name=""/>
+</upi:ReqValAdd>
+RespValAdd: Validate Address Response
+<upi:RespValAdd xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ValAdd"/>
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode="" maskName="">
+</upi:RespValAdd>
+Index Message Item <XML Tag> Occurrence
+maskName
+5.6.8 Set Credentials
+This API is required for providing a unified channel for setting and changing MPIN across
+various account providers. This is critical to ensure customers can easily change MPIN via
+their mobile or by going to a biometric terminal at a BC. Currently this API is restricted to
+NPCI and banks to be used via USSD or bank mobile/BC application.
+ReqSetCre: Set credential Request
+<upi:ReqSetCre xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="SetCre"/>
+<Payer addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Ac addrType="ACCOUNT">
+<Detail name="IFSC" value=""/>
+<Detail name="ACTYPE" value="SAVINGS|CURRENT|DEFAULT"/>
+<Detail name="ACNUM" value=""/>
+</Ac>
+<Ac addrType ="MOBILE">
+<Detail name="MMID" value=""/>
+<Detail name="MOBNUM" value=""/>
+</Ac>
+<Creds>
+<Cred type="AADHAAR" subType="IIR|FMR|FIR|OTP">
+<Data> base-64 encoded/encrypted authentication data</Data>
+</Cred>
+<Cred type="OTP" subType="SMS|EMAIL|HOTP|TOTP">
+<Data> base-64 encoded/encrypted authentication data</Data>
+</Cred>
+<Cred type="PIN" subType="MPIN">
+<Data> base-64 encoded/encrypted authentication data</Data>
+</Cred>
+</Creds>
+<NewCred type="PIN" subType="MPIN">
+<Data> base-64 encoded/encrypted authentication data</Data>
+</NewCred>
+=== PAGE 23 of 74 ===
+</Payer>
+</upi:ReqSetCre>
+Index Message Item <XML Tag> Occurrence
+<NewCred>
+type
+subType
+<Data>
+RespSetCre: Response for Set Credential
+<upi:RespSetCre xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="SetCre"/>
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode=""/>
+</upi:RespSetCre>
+5.6.9 Mobile Banking Registration
+This API allows the customer to set new mpin for the first time.
+RegMob: Request for Mobile registration
+<upi:ReqRegMob xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ReqRegMob"/>
+<Payer addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Device>
+<Tag name="MOBILE" value=""/>
+<Tag name="GEOCODE" value=""/>
+<Tag name="LOCATION" value="" />
+<Tag name="IP" value=""/>
+<Tag name="TYPE" value=""/>
+<Tag name="ID" value=""/>
+<Tag name="OS" value=""/>
+<Tag name="APP" value=""/>
+<Tag name="CAPABILITY" value=""/>
+</Device>
+<Ac addrType ="AADHAAR">
+<Detail name="IIN" value=""/>
+<Detail name="UIDNUM" value=""/>
+</Ac>
+<Ac addrType="ACCOUNT">
+<Detail name="IFSC" value=""/>
+<Detail name="ACTYPE" value="SAVINGS|CURRENT|DEFAULT"/>
+<Detail name="ACNUM" value=""/>
+</Ac>
+<Ac addrType ="MOBILE">
+<Detail name="MMID" value=""/>
+=== PAGE 24 of 74 ===
+<Detail name="MOBNUM" value=""/>
+</Ac>
+</Payer>
+<RegDetails type="FORMAT1">
+<Detail name="MOBILE" value=""/>
+<Detail name="CARDDIGITS" value=""/>
+<Detail name="EXPDATE" value=""/># MMYY format
+<Creds>
+<Cred type="OTP" subType="SMS|EMAIL|HOTP|TOTP">
+<Data code="" ki=""> base-64 encoded/encrypted authentication data
+</Data>
+</Cred>
+<Cred type="PIN" subType="MPIN">
+<Data code="" ki=""> base-64 encoded/encrypted authentication
+data</Data>
+</Cred>
+</Creds>
+</RegDetails>
+</upi:ReqRegMob>
+RespRegMob: Response for Mobile Registration
+<upi:RespRegMob xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ReqRegMob"/>
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode=""/>
+</upi:RespRegMob>
+5.6.10 Check Txn Status
+This API allows the PSPs to request for the status of the transaction. The PSPs must request
+for status only after the specified timeout period.
+ReqChkTxn: Request for check Txn Status
+<upi:ReqChkTxn xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ChkTxn" orgMsgId=""
+orgTxnId=""/>
+</upi:ReqChkTxn>
+RespChkTxn: Response for check Txn Status
+<upi:RespChkTxn xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts=""orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="ChkTxn" orgTxnId=""/>
+<Resp reqMsgId=""result="SUCCESS|FAILURE|PARTIAL|DEEMED|PENDING" errCode=""/>
+<Ref type="PAYER" seqNum="" addr="" regName="" settAmount="" settCurrency="" acNum
+="" approvalNum="" respCode="" reversalRespCode=""/>
+<Ref type="PAYEE" seqNum="" addr="" settAmount="" orgAmount="" settCurrency=""
+acNum ="" regName="" approvalNum="" respCode="" reversalRespCode=""/>
+=== PAGE 25 of 74 ===
+</upi:RespChkTxn>
+5.6.11 OTP-Request
+This API allows the PSPs to request for an OTP for a particular customer
+ReqOtp: Request for OTP
+<upi:ReqOtp xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="Otp" />
+<Payer addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Device>
+<Tag name="MOBILE" value=""/>
+<Tag name="GEOCODE" value=""/>
+<Tag name="LOCATION" value="" />
+<Tag name="IP" value=""/>
+<Tag name="TYPE" value=""/>
+<Tag name="ID" value=""/>
+<Tag name="OS" value=""/>
+<Tag name="APP" value=""/>
+<Tag name="CAPABILITY" value=""/>
+</Device>
+<Ac addrType ="AADHAAR">
+<Detail name="IIN" value=""/>
+<Detail name="UIDNUM" value=""/>
+</Ac>
+<Ac addrType="ACCOUNT">
+<Detail name="IFSC" value=""/>
+<Detail name="ACTYPE" value="SAVINGS|CURRENT|DEFAULT"/>
+<Detail name="ACNUM" value=""/>
+</Ac>
+<Ac addrType ="MOBILE">
+<Detail name="MMID" value=""/>
+<Detail name="MOBNUM" value=""/>
+</Ac>
+</Payer>
+</upi:ReqOtp>
+RespOtp: Response for OTP
+<upi:RespOtp xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="Otp" />
+<Resp reqMsgId="" result="SUCCESS|FAILURE" errCode=""/>
+</upi:RespOtp>
+5.6.12 Balance-Enquiry
+This API Allows PSP to Request for Balance enquiry for a user.
+=== PAGE 26 of 74 ===
+ReqBalEnq: Request for Balance Enquiry
+<upi:ReqBalEnq xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="BalEnq">
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="NPCI" type="TXNRISK" value=""/>
+</RiskScores>
+</Txn>
+<Payer addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Info>
+<Identity type="PAN|AADHAAR|ACCOUNT" verifiedName="" />
+<Rating VerifiedAddress="TRUE|FALSE"/>
+</Info>
+<Device>
+<Tag name="MOBILE" value=""/>
+<Tag name="GEOCODE" value=""/>
+<Tag name="LOCATION" value="" />
+<Tag name="IP" value=""/>
+<Tag name="TYPE" value=""/>
+<Tag name="ID" value=""/>
+<Tag name="OS" value=""/>
+<Tag name="APP" value=""/>
+<Tag name="CAPABILITY" value=""/>
+</Device>
+<Ac addrType ="AADHAAR">
+<Detail name="IIN" value=""/>
+<Detail name="UIDNUM" value=""/>
+</Ac>
+<Ac addrType="ACCOUNT">
+<Detail name="IFSC" value=""/>
+<Detail name="ACTYPE" value="SAVINGS|CURRENT|DEFAULT"/>
+<Detail name="ACNUM" value=""/>
+</Ac>
+<Ac addrType ="MOBILE">
+<Detail name="MMID" value=""/>
+<Detail name="MOBNUM" value=""/>
+</Ac>
+<Ac addrType ="CARD">
+<Detail name="ACTYPE" value="SAVINGS|CURRENT"/>
+<Detail name="CARDNUM" value=""/>
+</Ac>
+<Creds>
+<Cred type="AADHAAR" subType="IIR|FMR|FIR|OTP">
+<Data> base-64 encoded/encrypted authentication data</Data>
+</Cred>
+<Cred type="OTP" subType="SMS|EMAIL|HOTP|TOTP">
+<Data> base-64 encoded/encrypted authentication data</Data>
+</Cred>
+<Cred type="PIN" subType="MPIN">
+<Data> base-64 encoded/encrypted authentication data</Data>
+</Cred>
+<Cred type="CARD" subType="CVV1|CVV2|EMV">
+<Data> base-64 encoded/encrypted authentication data</Data>
+</Cred>
+</Creds>
+</Payer>
+=== PAGE 27 of 74 ===
+</upi:ReqBalEnq>
+RespBalEnq: Response for Balance Enquiry
+<upi:RespBalEnq xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="BalEnq">
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="NPCI" type="TXNRISK" value=""/>
+</RiskScores>
+</Txn>
+<Payer addr="" name="" seqNum="" type="PERSON|ENTITY" code="">
+<Bal>
+<Data> base-64 encoded/encrypted data</Data>
+</Bal>
+</Payer>
+</upi:RespBalEnq>
+Index Message Item <XML Tag> Occurrence
+<Bal>
+<Bal.Data>
+5.6.13 HeartBeat Messages
+This API is a mechanism for UPI system monitoring (monitoring connection with PSPs and
+sending EOD to PSPs).
+ReqHbt: Request for HeartBeat Request
+<upi:ReqHbt xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="Hbt" />
+EOD|ALIVE DATE|NA
+</upi:ReqHbt>
+RespHbt: Response for HeartBeat Request
+<upi:RespHbt xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts=""orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="Hbt" />
+<Resp reqMsgId=""result="SUCCESS|FAILURE" errCode=""/>
+</upi:RespHbt>
+=== PAGE 28 of 74 ===
+Index Message Item <XML Tag> Occurrence
+<HbtMsg>
+< HbtMsg.type>
+< HbtMsg.value>
+5.6.14 Request Pending Messages
+This API allows PSP to request pending messages against a given mobile number or
+Aadhaar number.
+ReqPendingMsg: Request for pending messages
+<upi:ReqPendingMsg xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="PendingMsg" />
+<ReqMsg type="MOBILE|AADHAAR" value="" addr="" />
+</upi: ReqPendingMsg>
+Index Message Item <XML Tag> Occurrence
+<ReqMsg>
+type
+addr
+RespPendingMsg: Response for pending messages
+<upi:RespPendingMsg xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=" "/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="PendingMsg" />
+<Resp reqMsgId=" " result="SUCCESS/FAILURE" errCode=""/>
+<RespMsg>
+<PenTxn id=" " note="" refId="" refUrl="" ts="" type="COLLECT"
+orgTxnId=""/>
+<PenTxn id=" " note="" refId="" refUrl="" ts="" type="COLLECT"
+orgTxnId=""/>
+</RespMsg>
+</upi:RespPendingMsg>
+5.6.15 Transaction confirmation
+This API will be used to
+ReqTxnConfirmation: Request
+=== PAGE 29 of 74 ===
+<upi:ReqTxnConfirmation xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="TxnConfirmation"/>
+<TxnConfirmation note="" orgStatus="SUCCESS/FAILURE/PENDING
+type="" orgTxnId="">
+<Ref type="PAYER" seqNum="" addr="" regName="" settAmount=""
+orgAmount="" settCurrency="" approvalNum="" respCode=""
+reversalRespCode=""/>
+</TxnConfirmation>
+</upi:ReqTxnConfirmation>
+Index Message Item <XML Tag> Occurrence
+<TxnConfirmation>
+<TxnConfirmation.
+orgErrCode>
+<TxnConfirmation.
+orgStatus>
+RespTxnConfirmationStatus: Response
+<upi:RespTxnConfirmation xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="" orgId="" msgId=""/>
+<Txn id="" note="" refId="" refUrl="" ts="" type="TxnConfirmation" orgTxnId=""/>
+<Resp reqMsgId="" result="SUCCESS/Failure" errCode=""/>
+</upi:RespTxnConfirmation>
+5.7 Elements and Attributes Definition
+1.1 Element: Root
+Definition: XML root element representing each API (ReqPay, RespPay, ReqAuthDetails,
+RespAuthDetails)
+Presence: [1..1]
+1.1.1 Attribute: xmlns
+Presence: [1..1]
+Definition: API Schema Namespace.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+2.1 Element: <Head>
+Presence: [1..1]
+=== PAGE 30 of 74 ===
+2.1.1 Attribute: ver
+Presence: [1..1]
+Definition: Version of the API
+This is the API version. NPCI may host multiple versions for supporting
+gradual migration. As of this specification, default production version is "1.0".
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 6
+2.1.2 Attribute: ts
+Presence: [1..1]
+Definition: Time of request from the creator of the message.
+API request time stamp. Since timestamp plays a critical role, it is highly
+recommended that devices are time synchronized with a time server.
+Data Type: ISODateTime
+Format: Max Length: 25
+YYYY-MM-DDThh:mm:ssZ+/-hh:mm
+(eg 1997-07-16T19:20:30+05:30)
+where;
+YYYY = four-digit year
+MM = two-digit month (01=January, etc.)
+DD = two-digit day of month (01 through 31)
+hh = two digits of hour (00 through 23) (am/pm NOT allowed)
+mm = two digits of minute (00 through 59)
+ss = two digits of second (00 through 59)
+Z +/- hh:mm = time zone designator (Z) followed by time zone
+difference from GMT in hours and minutes. THIS IS OPTIONAL. If not
+provided, it is assumed to be IST (+5.30).
+2.1.3 Attribute: orgId
+Presence: [1..1]
+Definition: Organization id that created the message
+Each organization will be identified with a unique ID. The member has to
+request NPCI with a required organisation ID. Based on availability NPCI will
+register and assign the same.
+Data Type: Alphanumeric
+Format: Min Length: 1
+=== PAGE 31 of 74 ===
+Max Length: 20
+2.1.4 Attribute: msgId
+Presence: [1..1]
+Definition: Message identifier-used to correlate between the request and response.
+The unique identifier created by the originator of the message and will be used
+to correlate the response with the original request.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 35
+3.1 Element: <Meta>
+Presence: [0..1]
+Definition: The data provided in the Meta element will be used for MIS and analysis
+purpose.
+3.2 Element: <Meta.Tag>
+Presence: [0..1]
+Definition: The tag is defined in name value pairs to accommodate the MIS related
+parameters. The tag itself is optional and if the tag is present it is mandatory
+to have the two attributes with two codes mentioned below
+3.2.1 Attribute: name
+Presence: [1..n]
+Definition: The name attribute will have the values as defined in the code table
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+PAYREQUESTSTART The time at which the transaction was initiated in the
+device/medium
+PAYREQUESTEND The time at which the transaction was send out from the
+device/medium
+3.2.2 Attribute: value
+=== PAGE 32 of 74 ===
+Presence: [1..n]
+Definition: The data provided will have the details of transaction initiated time and end
+time in the device/medium
+Data Type: ISODateTime
+Format: Min Length: 1
+Max Length: 255
+4.1 Element: <Txn>
+Presence: [1..1]
+Definition: This element contains the Transaction details and is visible to all parties
+involved in the transaction processing. This element is populated by the
+originator of the transaction and the same must be passed across all the
+entities.
+4.1.1 Attribute: id
+Presence: [1..1]
+Definition: Unique Identifier for the transaction across all entities.
+This will be created by the originator. This will be used to identify each
+transaction uniquely across all the entities. PSP should use UUID scheme to
+ensure globally unique identifiers are used.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 35
+4.1.2 Attribute: note
+Presence: [1..1]
+Definition: Description of the transaction which is in free text format (which will be
+printed on Pass book).
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 50
+4.1.3 Attribute: refId
+Presence: [1..1]
+Definition: External reference number to identify the payment like Loan number,
+invoice number, etc.
+=== PAGE 33 of 74 ===
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 35
+4.1.4 Attribute: refUrl
+Presence: [1..1]
+Definition: URL for the transaction
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 35
+4.1.5 Attribute: ts
+Presence: [1..1]
+Definition: Transaction origination time by the creator of the transaction.
+This same value to be passed across all the entities
+Data Type: ISODateTime
+Format: Min Length: 1
+Max Length: 25
+4.1.6 Attribute: type
+Presence: [1..1]
+Definition: This attribute describes the type of the transaction
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+PAY When a push transaction is initiated
+COLLECT When a pull transaction is initiated
+CREDIT When a credit transaction is initiated
+DEBIT When a debit transaction is initiated
+REFUND Refund transaction for original transaction
+REVERSAL Reversal transaction for original transaction
+=== PAGE 34 of 74 ===
+4.1.7 Attribute: orgTxnId
+Presence: [1..1]
+Definition: Original transaction ID when reversal/Refund has to be done
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 35
+4.1.7 Attribute: custRef
+Presence: [1..1]
+Definition: Customer Reference number
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 12
+4.1.8 Attribute: orgRespCode
+Presence: [1..1]
+Definition: This is the Orignal Response Code for the transaction for which reversal is
+being sent.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 3
+4.2 Element: <Txn.RiskScores>
+Presence: [0..1]
+Definition: This element defines the risk evaluation associated with the transaction and
+the interested parties in the transaction.
+4.3 Element: <Txn.RiskScores.Score>
+Presence: [0..n]
+4.3.1 Attribute: provider
+Presence: [1..n]
+Definition: Entity providing the risk score.
+This is the entity which evaluates the risk associated with the transaction.
+Data Type: Code
+=== PAGE 35 of 74 ===
+Format: Min Length: 1
+Max Length: 20
+4.3.2 Attribute: type
+Presence: [1..n]
+Definition: This attribute describes the type of risk
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+4.3.3 Attribute: value
+Presence: [1..n]
+Definition: Value of risk score ranging from 0 (No Risk) to 100 (Maximum Risk)
+Data Type: Integer
+Format: Min Length: 1
+Max Length: 5
+4.4 Element: <Txn.Rules>
+Presence: [0..1]
+Definition: This element defines the rules that govern the transaction
+4.5 Element: <Txn.Rules.Rule>
+Presence: [0..n]
+4.5.1 Attribute: name
+Presence: [1..n]
+Definition: The name attribute will have the values as defined in the code table.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+EXPIREAFTER The time at which the request should expire mainly in collect
+=== PAGE 36 of 74 ===
+Code Definition
+scenario. The value should be in minutes. It can be 1 minutes
+to max 64,800 minutes, if EXPIREAFTER is not provided
+default will be 30 minutes
+MINAMOUNT The minimum Amount that can be accepted mainly in collect
+scenario. In this case the requested amount and the paid
+amount would be different
+4.5.2 Attribute: value
+Presence: [1..n]
+Definition: The values will be as defined for respective codes
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+5.1 Element: <Payer>
+Presence: [1..1]
+Definition: This element contains the complete details of the Payer.
+5.1.1 Attribute: addr
+Presence: [1..1]
+Definition: Address of the Payer
+Alias name with which the payer can be identified by his registered entity
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+5.1.2 Attribute: name
+Presence: [1..1]
+Definition: Name of the Payer
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+=== PAGE 37 of 74 ===
+5.1.3 Attribute: seqNum
+Presence: [1..1]
+Definition: This attribute is the unique sub-identifier if there are multiple instructions in
+a single transaction.
+Data Type: Numeric
+Format: Min Length: 1
+Max Length: 3
+5.1.4 Attribute: type
+Presence: [1..1]
+Definition: This attribute defines the type of the Payer
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+PERSON When the payer is a Person
+ENTITY When the payer is a Merchant/Entity
+5.1.5 Attribute: code
+Presence: [1..1]
+Definition: Merchant Category Code MCC
+should be present as per the MCC code given in ISO 18245.
+Data Type: Numeric
+Format: Min Length: 4
+Max Length: 4
+5.2 Element: <Payer.Info>
+Presence: [1..1]
+Definition: This element contains Information related to the Payer
+5.3 Element: <Payer.Info.Identity>
+Presence: [1..1]
+Definition: This element contains identity details of the Payer.
+=== PAGE 38 of 74 ===
+5.3.1 Attribute: type
+Presence: [1..1]
+Definition: Type of the identifier, this element contains the details of the identity that is
+used during the verification of the Payer.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+PAN PAN card number
+UIDAI Aadhaar Number
+BANK Bank Account Number
+5.3.2 Attribute: verifiedName
+Presence: [1..1]
+Definition: This attribute provides the payer name as registered with the identifying
+authority as mentioned in 5.3.1
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+5.4 Element: <Payer.Info.Rating>
+Presence: [1..1]
+Definition: This element contains the rating of the payer
+5.4.1 Attribute: VerifiedAddress
+Presence: [1..1]
+Definition: This attribute describes if the payer is whitelisted or not as per NPCI
+Data Type: Code
+Format: Min Length: 1
+Max Length: 5
+Code Definition
+=== PAGE 39 of 74 ===
+TRUE If the Payer is Whitelisted
+FALSE If the payer is not Whitelisted
+5.5 Element: <Payer.Device>
+Presence: [1..1]
+Definition: This element contains the details of the device from which the transaction was
+initiated
+5.6 Element: <Payer.Device.Tag>
+Presence: [1..n]
+Definition: This tag captures the device details in name value pair
+5.6.1 Attribute: name
+Presence: [1..n]
+Definition: The name attribute will have the values as defined in the code table
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+MOBILE Mobile Number of the payer
+GEOCODE Latitude and Longitude of the device
+LOCATION Area with city, state and Country Code
+01-23- Terminal Address
+24-36- Terminal City
+37-38- Terminal State Code
+39-40- Terminal Country Code
+IP IP address of the device
+TYPE Type of the device
+ID Terminal ID of the device
+OS OS version of the device
+APP Application of the device
+=== PAGE 40 of 74 ===
+CAPABILITY Terminal Capability (DE 61 of RuPay spec)
+5.6.2 Attribute: value
+Presence: [1..n]
+Definition: The values will be as defined for respective codes
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+Code Format Example
+MOBILE 91nnnnnnnnnn 919999999999
+GEOCODE nn.nnnn,nn.nnnn 12.9667,77.5667
+LOCATION Location, City, State Code, India Sarjapur Road, Bangalore,
+Code KA, IN
+IP Valid IP address format(v4,v6) 123.456.123.123
+TYPE Min Length - 1 , Max Length - 20 MOB (for mobile banking
+application), SMS (for SMS),
+WAP, IVR, USDC( NPCI
+Common USSD),USDB(Banks
+own USSD) POS, INET, ATM,
+MATM.
+ID Min Length - 1 , Max Length - 35 123456789
+OS Min Length - 1 , Max Length - 20 Android 4.4
+APP Min Length - 1 , Max Length - 20 CC 1.0
+CAPABILITY Min Length - 1 , Max Length - 999 52000002000100040006
+39292929292
+5.7 Element: <Payer.Ac>
+Presence: [1..1]
+Definition: This element contains the financial address details of the Payer
+5.7.1 Attribute: addrType
+Presence: [1..1]
+=== PAGE 41 of 74 ===
+Definition: This attribute describes the type of the financial address
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+AADHAAR If the customer account will be identified using Aadhaar by the
+payer bank
+ACCOUNT If the customer account and IFSC is provided for identifying by
+the payer bank
+MOBILE If the customer account will be identified using Mobile by the
+payer bank
+CARD If the customer account will be identified using card by the payer
+bank
+5.8 Element: <Payer.Ac.Detail>
+Presence: [1..n]
+Definition: This element contains the details related to Payers financial address.
+5.8.1 Attribute: name
+Presence: [1..n]
+Definition: The name attribute will have the values as defined in the code table. Only one
+of the payment details corresponding to the code given in 5.7.1 should be
+provided.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code (addrType) Code (name) Definition
+AADHAAR IIN, UIDNUM Provide for Aadhaar based payments
+ACCOUNT IFSC, ACTYPE, Provide for Account based payments
+ACNUM
+MOBILE MMID, MOBNUM Provide for Mobile based payments
+=== PAGE 42 of 74 ===
+CARD ACTYPE, CARDNUM Provide for Cards based payments
+5.8.2 Attribute: value
+Presence: [1..n]
+Definition: The values will be as defined for respective codes.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+5.9 Element: <Payer.Creds>
+Presence: [1..1]
+Definition: This element contains the information related to Payer Credentials.
+5.10 Element: <Payer.Creds.Cred>
+Presence: [1..1]
+Definition: This element contains the Credential used to authenticate the request.
+5.10.1 Attribute: type
+Presence: [1..1]
+Definition: The values will be as defined for respective codes. Only one of the payment
+credentials corresponding to the code given in 5.7.1 should be provided.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+5.10.2 Attribute: subType
+Presence: [1..1]
+Definition: The values will be as defined for respective codes.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Type - Code SubType - Code
+AADHAAR IIR,FMR,FIR,OTP
+=== PAGE 43 of 74 ===
+OTP SMS,EMAIL,HOTP,TOTP
+PIN MPIN
+CARD CVV1,CVV2,EMV
+5.11 Element: <Payer.Creds.Cred.Data>
+Presence: [1..1]
+Definition: This element contains base-64 encoded/encrypted authentication data.
+5.12 Element: <Payer.Amount>
+Presence: [1..1]
+Definition: This element contains the information related to the amounts in the
+transaction.
+5.12.1 Attribute: value
+Presence: [1..1]
+Definition: The amount of transaction as per the currency given 5.12.2. Amount Rs
+Hundred INR will be represented as 100.00
+Data Type: Numeric
+Format: fractionDigits: 2
+minInclusive: 0
+totalDigits: 15
+5.12.2 Attribute: curr
+Presence: [1..1]
+Definition: This attribute describes the currency of the transaction.
+Data Type: Text
+Format: Min Length: 1
+Max Length: 3
+5.13 Element: <Payer.Amount.Split>
+Presence: [0..1]
+Definition: This element contains the detailed split of the amounts in the transaction.
+5.13.1 Attribute: name
+=== PAGE 44 of 74 ===
+Presence: [0..n]
+Definition: The name attribute will have the values as defined in the code table.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+PURCHASE Purchase amount
+CASHBACK Cash Back amount value if any
+PARAMOUNT If the transaction is done in partial
+5.13.2 Attribute: value
+Presence: [0..n]
+Definition: The amount split as mentioned in 5.12.1
+The currency of the amount mentioned here will be same as 5.12.2
+Data Type: Numeric
+Format: Min Length: 1
+Max Length: 18
+5.14 Element: <Payer.PreApproved>
+Presence: [0..1]
+Definition: This element contains information if the debit is already approved
+5.14.1 Attribute: respCode
+Presence: [1..1]
+Definition: The response code of the Approval
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 3
+5.14.2 Attribute: approvalRef
+Presence: [1..1]
+Definition: Approval Reference number of the debit done
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 12
+=== PAGE 45 of 74 ===
+6.1 Element: <Payees>
+Presence: [1..1]
+Definition: This element contains the complete details of the Payees.
+6.2 Element: <Payee>
+Presence: [1..n]
+Definition: This element contains the complete details of the each Payee if there are
+multiple payees.
+6.2.1 Attribute: addr
+Presence: [1..1]
+Definition: Address of the Payee
+Alias name with which the payee can be identified by his registered entity
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+6.2.2 Attribute: name
+Presence: [1..1]
+Definition: Name of the Payee.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+6.2.3 Attribute: seqNum
+Presence: [1..1]
+Definition: This attribute is the unique sub-identifier if there are multiple instructions in
+a single transaction.
+Data Type: Numeric
+Format: Min Length: 1
+Max Length: 3
+for payee
+6.2.4 Attribute: type
+Presence: [1..1]
+=== PAGE 46 of 74 ===
+Definition: This attribute defines the type of the Payee.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+PERSON When the payee is a Person
+ENTITY When the payee is a Merchant/Entity
+6.2.5 Attribute: code
+Presence: [1..1]
+Definition: Merchant Category Code MCC
+should be present as per the MCC code given in ISO 18245.
+Data Type: Numeric
+Format: Min Length: 1
+Max Length: 4
+6.3 Element: <Payee.Info>
+Presence: [1..1]
+Definition: This element contains Information related to the Payee
+6.4 Element: <Payee.Info.Identity>
+Presence: [1..1]
+Definition: This element contains identity details of the Payee.
+6.4.1 Attribute: type
+Presence: [1..1]
+Definition: Type of the identifier, this element contains the details of the identity that is
+used during the verification of the Payee.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+=== PAGE 47 of 74 ===
+PAN PAN card number
+UIDAI Aadhaar Number
+BANK Bank Account Number
+6.4.2 Attribute: verifiedName
+Presence: [1..1]
+Definition: This attribute provides the payee name as registered with the identifying
+authority as mentioned in 5.3.1
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+6.5 Element: <Payee.Info.Rating>
+Presence: [1..1]
+Definition: This element contains the rating of the payee.
+6.5.1 Attribute: whiteListed
+Presence: [1..1]
+Definition: This attribute describes if the payee is whitelisted or not as per NPCI.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 5
+Code Definition
+TRUE If the Payee is Whitelisted
+FALSE If the payee is not Whitelisted
+6.6 Element: <Payee.Device>
+Presence: [1..1]
+Definition: This element contains the details of the device from which the transaction
+was initiated.
+6.7 Element: <Payee.Device.Tag>
+Presence: [1..n]
+Definition: This tag captures the device details in name value pair.
+=== PAGE 48 of 74 ===
+6.7.1 Attribute: name
+Presence: [1..n]
+Definition: The name attribute will have the values as defined in the code table.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+MOBILE Mobile Number of the payee
+GEOCODE Latitude and Longitude of the device
+LOCATION Area with city, state and Country Code
+01-23- Terminal Address
+24-36- Terminal City
+37-38- Terminal State Code
+39-40- Terminal Country Code
+<---Location for merchant Transactions is mandatory --->
+IP IP address of the device
+TYPE Type of the device
+ID Terminal ID of the device
+OS OS version of the device
+APP Application of the device
+CAPABILITY Terminal Capability (DE 61 of Rupay spec)
+6.7.2 Attribute: value
+Presence: [1..n]
+Definition: The values will be as defined for respective codes.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+Code Format Example
+=== PAGE 49 of 74 ===
+MOBILE 91nnnnnnnnnn 919999999999
+GEOCODE nn.nnnn,nn.nnnn 12.9667,77.5667
+LOCATION Area with city, state and Country Sarjapur Road, Bangalore,
+Code KA, IN
+01-23- Terminal Address
+24-36- Terminal City
+37-38- Terminal State Code
+39-40- Terminal Country Code
+IP Valid IP address format(v4,v6) 123.456.123.123
+TYPE Min Length - 1 , Max Length - 20 MOB
+ID Min Length - 1 , Max Length - 35 123456789
+OS Min Length - 1 , Max Length - 20 Android 4.4
+APP Min Length - 1 , Max Length - 20 CC 1.0
+CAPABILITY Min Length - 1 , Max Length - 999 5200000200010004000639
+292929292
+6.8 Element: <Payee.Ac>
+Presence: [1..1]
+Definition: This element contains the financial address details of the Payee.
+6.8.1 Attribute: addrType
+Presence: [1..1]
+Definition: This attribute describes the type of the financial address.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+AADHAAR If the customer account will be identified using Aadhaar by the
+payee bank
+ACCOUNT If the customer account and IFSC is provided for identifying
+by the payee bank
+=== PAGE 50 of 74 ===
+MOBILE If the customer account will be identified using Mobile by the
+payee bank
+CARD If the customer account will be identified using card by the
+payee bank
+6.9 Element: <Payee.Ac.Detail>
+Presence: [1..n]
+Definition: This element contains the details related to Payees financial address.
+6.9.1 Attribute: name
+Presence: [1..n]
+Definition: The name attribute will have the values as defined in the code table. Only one
+of the payment details corresponding to the code given in 5.7.1 should be
+provided.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code (addrType) Code (name) Definition
+AADHAAR IIN, UIDNUM Provide for Aadhaar based payments
+ACCOUNT IFSC, ACTYPE, Provide for Account based payments
+ACNUM
+MOBILE MMID, MOBNUM Provide for Mobile based payments
+CARD ACTYPE, CARDNUM Provide for Cards based payments
+6.9.2 Attribute: value
+Presence: [1..n]
+Definition: The values will be as defined for respective codes.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+=== PAGE 51 of 74 ===
+6.10 Element: <Payee.Amount>
+Presence: [1..1]
+Definition: This element contains the information related to the amounts in the
+transaction.
+6.10.1 Attribute: value
+Presence: [1..1]
+Definition: The amount of transaction as per the currency given 5.12.2.
+Data Type: Numeric
+Format: fractionDigits: 5
+minInclusive: 0
+totalDigits: 18
+6.10.2 Attribute: curr
+Presence: [1..1]
+Definition: This attribute describes the currency of the transaction.
+Data Type: Text
+Format: Min Length: 1
+Max Length: 3
+6.11 Element: <Payee.Amount.Split>
+Presence: [0..1]
+Definition: This element contains the detailed split of the amounts in the transaction.
+6.11.1 Attribute: name
+Presence: [0..n]
+Definition: The name attribute will have the values as defined in the code table.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+PURCHASE Purchase amount
+CASHBACK Cash Back amount value if any
+PARAMOUNT If the transaction is done in partial
+=== PAGE 52 of 74 ===
+6.11.2 Attribute: value
+Presence: [0..n]
+Definition: The amount split as mentioned in 5.12.1.
+The currency of the amount mentioned here will be same as 5.12.2.
+Data Type: Numeric
+Format: Min Length: 1
+Max Length: 18
+11.1 Element: <Resp>
+Presence: [1..1]
+Definition: This element contains the response details of the transaction.
+11.1.1 Attribute: reqMsgID
+Presence: [1..1]
+Definition: This attribute contains the message identifier of the original request. This is
+used to match the request and the response.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 35
+11.1.2 Attribute: result
+Presence: [1..1]
+Definition: This attribute contains the final result of the transaction.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code: SUCCESS, FAILURE, PARTIAL, DEEMED
+11.1.3 Attribute: errCode
+Presence: [0..n]
+Definition: The error code for the result given above in 11.1.2, the error code defines the
+exact reason for the failure.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 3
+11.2 Element: <Ref>
+=== PAGE 53 of 74 ===
+Presence: [1..n]
+Definition:
+and Payees) within the transaction.
+11.2.1 Attribute: type
+Presence: [1..1]
+Definition: This attribute contains the type of the account holder about whom the details
+are provided. The name attribute will have the values as defined in the code
+table below.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+PAYER The account holder is PAYER
+PAYEE The account holder is PAYEE
+11.2.2 Attribute: seqNum
+Presence: [1..1]
+Definition: This attribute contains the sequence number for the payee/payer record.
+Data Type: Numeric
+Format: Min Length: 1
+Max Length: 3
+11.2.3 Attribute: addr
+Presence: [1..1]
+Definition: Address of the Payee.
+Alias name with which the payee can be identified by his registered entity.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+11.2.4 Attribute: settAmount
+=== PAGE 54 of 74 ===
+Presence: [1..1]
+Definition: This attribute contains the final settlement amount.
+Data Type: Numeric
+Format: fractionDigits: 2
+minInclusive: 0
+totalDigits: 15
+11.2.5 Attribute: settCurrency
+Presence: [1..1]
+Definition: This attribute contains the final settlement currency.
+Data Type: Text
+Format: Min Length: 1
+Max Length: 3
+11.2.6 Attribute: approvalNum
+Presence: [1..1]
+Definition: The attribute contains the approval reference number generated by the
+authorising system.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 6
+11.2.7 Attribute: respCode
+Presence: [1..1]
+Definition: The attribute contains the appropriate response code defining the result.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 3
+11.2.8 Attribute: regName
+Presence: [1..1]
+Definition: Actual Name of the customer according to Bank Records
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+11.2.9 Attribute: orgAmount
+=== PAGE 55 of 74 ===
+Presence: [1..1]
+Definition: This attribute contains original requested amount.
+Data Type: Numeric
+Format: fractionDigits: 2
+minInclusive: 0
+totalDigits: 15
+11.2.10 Attribute: reversalRespCode
+Presence: [0..1]
+Definition: The attribute contains the response code for reversal request.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 3
+21.1 Element: <PspList>
+Presence: [1..1]
+Definition: The Element contains the list of PSP details.
+21.2 Element: <PspList.Psp>
+Presence: [1..1]
+Definition: The Element contains the details of the Payment System Player.
+21.2.1 Attribute: name
+Presence: [1..1]
+Definition: The attribute contains the name of the PSP.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+21.2.2 Attribute: codes
+Presence: [1..n]
+Definition: The attribute contains the payment codes defined for the PSP.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 55
+=== PAGE 56 of 74 ===
+21.2.3 Attribute: active
+Presence: [1..1]
+Definition: The attribute contains the status of the PSP, either Active or Not. This can be
+defined by one character either Y or N
+Data Type: Alphanumeric
+Format: Max Length: 1
+Code Definition
+Y If the status of the PSP is Active
+N If the status of the PSP is Inactive
+21.2.4 Attribute: url
+Presence: [0..n]
+Definition: The attribute contains the URL link provided by the PSP.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+21.2.5 Attribute: spocName
+Presence: [0..n]
+Definition: The attribute contains the name of the SPOC for the PSPs.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+21.2.6 Attribute: spocEmail
+Presence: [0..n]
+Definition: The attribute contains the E-mail of the SPOC for the PSPs.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+21.2.7 Attribute: spocPhone
+=== PAGE 57 of 74 ===
+Presence: [0..n]
+Definition: The attribute contains the contact details i.e., phone number of the SPOC for
+the PSPs.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 13
+21.2.8 Attribute: lastModifiedTs
+Presence: [1..1]
+Definition: The attribute contains the last modified date of the PSP information in the
+system.
+Data Type: ISODateTime
+Format: Max Length: 25
+22.1 Element: <AccPvdList>
+Presence: [1..1]
+Definition: The Element contains the Account Providers List.
+22.2 Element: <AccPvdList.AccPvd>
+Presence: [1..1]
+Definition: The Element contains the details of the registered account providers list.
+22.2.1 Attribute: name
+Presence: [1..1]
+Definition: The attribute contains the name of the account provider.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+22.2.2 Attribute: iin
+Presence: [1..n]
+Definition: The attribute contains the IIN Number of the Account providers.
+Data Type: Numeric
+Format: Min Length: 1
+Max Length: 6
+=== PAGE 58 of 74 ===
+22.2.3 Attribute: active
+Presence: [1..1]
+Definition: The attribute contains the status of the Account Provider, either Active or
+Not. This can be defined by one character either Y or N
+Data Type: AlphaNumeric
+Format: Max Length : 1
+Code Definition
+Y If the status of the Account provider is Active
+N If the status of the Account Provider is Inactive
+22.2.4 Attribute: url
+Presence: [0..n]
+Definition: The attribute contains the URL Link provided by the Account provider.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+22.2.5 Attribute: spocName
+Presence: [0..n]
+Definition: The attribute contains the name of the SPOC for the Account provider.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+22.2.6 Attribute: spocEmail
+Presence: [0..n]
+Definition: The attribute contains the E-mail of the SPOC for the Account provider.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+=== PAGE 59 of 74 ===
+22.2.7 Attribute: spocPhone
+Presence: [0..n]
+Definition: The attribute contains the contact details i.e., phone number of the SPOC for
+the Account provider.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 13
+22.2.8 Attribute: prods
+Presence: [0..n]
+Definition: The attribute contains the list of NPCI products for which account provider
+is Live.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+21.2.9 Attribute: lastModifiedTs
+Presence: [1..1]
+Definition: The attribute contains the last modified date of the Account Provider
+information in the system.
+Data Type: ISODateTime
+Format: Max Length: 25
+23.1 Element: <KeyList>
+Presence: [1..1]
+Definition: The Element contains the list of the public keys of the Account providers list
+23.2 Element: <KeyList.Key>
+Presence: [1..1]
+Definition: The Element contains the details related to public keys.
+23.2.1 Attribute: code
+Presence: [1..1]
+Definition: The attribute contains the account provider code.
+=== PAGE 60 of 74 ===
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+23.2.2 Attribute: owner
+Presence: [1..1]
+Definition: The attribute contains the details of the Owner of the Key.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+23.2.3 Attribute: type
+Presence: [1..1]
+Definition: The attribute contains the type of key.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 10
+23.2.4 Attribute: ki
+Presence: [1..1]
+Definition: The attribute contains the key index Date.
+Data Type: Numeric
+Format: Min Length: 1
+Max Length: 8
+(yyyymmdd)
+23.3 Element: <KeyList.Key.KeyValue>
+Presence: [1..1]
+Definition: The element contains the Base64 encoded certificate.
+24.1 Element: <Link>
+Presence: [1..1]
+Definition: The element contains the Linked account list.
+24.1.2 Attribute: type
+=== PAGE 61 of 74 ===
+Presence: [1..1]
+Definition: The attribute contains the account linkage to Mobile or the Aadhaar Number
+Data Type: Code
+Format: Min Length: 1
+Max Length: 10
+Code Definition
+MOBILE If the list has to be looked up by Mobile number
+AADHAAR If the list has to be looked up by Aadhaar number
+24.1.3 Attribute: value
+Presence: [1..1]
+Definition: The attribute contains the Mobile or the Aadhaar Number
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 15
+25.1 Element: <AccountList>
+Presence: [1..1]
+Definition: The element contains the accounts list.
+25.2 Element: <AccountList.Account>
+Presence: [1..n]
+Definition: The element contains the details related to accounts.
+25.2.1 Attribute: aacRefNumber
+Presence: [1..1]
+Definition: The attribute contains the Account Number or Account Reference number
+provided by Banks.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 35
+25.2.2 Attribute: ifsc
+Presence: [1..1]
+=== PAGE 62 of 74 ===
+Definition: The attribute contains the IFSC code of the Account.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 11
+25.2.3 Attribute: mmid
+Presence: [1..1]
+Definition: The attribute contains the MMID linked to mobile.
+Data Type: Numeric
+Format: Min Length: 1
+Max Length: 7
+25.2.4 Attribute: name
+Presence: [1..1]
+Definition: The attribute contains the name of the account holder.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+25.2.5 Attribute: aeba
+Presence: [1..1]
+Definition: The attribute contains the information if the account is an Aadhaar Enabled
+Bank Account or Not
+Data Type: Alphanumeric
+Format: Max Length: 1
+Code Definition
+Y If the account is linked to Aadhaar
+N If the account is not linked to Aadhaar
+25.2.6 Attribute: maskedAacNumber
+Presence: [1..1]
+Definition: The attribute contains the last six digits of Account Number provided by
+Banks.
+Data Type: Alphanumeric
+=== PAGE 63 of 74 ===
+Format: Min Length: 1
+Max Length: 35
+25.3 Element: <AccountList.Account. CredsAllowed>
+Presence: [1..1]
+Definition: The element contains the details related to credentials for the account.
+25.3.1 Attribute: dType
+Presence: [1..1]
+Definition: The attribute contains the type of credential accepted by the bank for the
+Account Number provided by Banks.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 35
+Code Definition
+Numeric Numeric
+Alphanumeric Alphanumeric
+25.3.2 Attribute: dLenght
+Presence: [1..1]
+Definition: The attribute contains the type of credential accepted by the bank for the
+Account Number provided by Banks.
+Data Type: numeric
+Format: Min Length: 1
+Max Length: 1
+26.1 Element: <VaeList>
+Presence: [1..1]
+Definition: The element contains the list of Verified Address Entries.
+26.2 Element: <VaeList.Vae>
+Presence: [1..1]
+Definition: The element contains the details related to list of verified address entries.
+=== PAGE 64 of 74 ===
+26.2.1 Attribute: name
+Presence: [1..1]
+Definition: The attribute contains the name of the Merchant.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+26.2.2 Attribute: addr
+Presence: [1..1]
+Definition: The attribute contains the payment address of the Merchant.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+26.2.3 Attribute: logo
+Presence: [1..n]
+Definition: The attribute contains the logo Image of the Merchant.
+Data Type: Image
+Format: Min Length: 1
+Max Length: 255
+26.2.4 Attribute: url
+Presence: [1..n]
+Definition: The attribute contains the URL link provided by Merchant.
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+27.1 Attribute: op
+Presence: [1..1]
+Definition: The attribute contains the option to update or Remove.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 10
+=== PAGE 65 of 74 ===
+Code Definition
+UPDATE To create or update an address details
+REMOVE To remove an address details
+28.1 Attribute: maskName
+Presence: [1..1]
+Definition: The attribute contains the Mask name of the beneficiary .
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 99
+29.1 Element: <NewCred>
+Presence: [1..1]
+Definition: The element contains the new credentials for Authentication.
+29.1.1 Attribute: type
+Presence: [1..1]
+Definition: The attribute contains the credential used to Authenticate the request.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 10
+Code Definition
+PIN PIN is the type of the credential used
+29.1.2 Attribute: subType
+Presence: [1..1]
+Definition: The attribute contains the sub type of financial instrument used for
+Authentication.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 10
+=== PAGE 66 of 74 ===
+Code Definition
+MPIN MPIN is the subType of the credential used
+29.2 Element: <Data>
+Presence: [1..1]
+Definition: The element contains the base64 encoded authentication.
+30.1 Element: <Bal>
+Presence: [1..1]
+Definition: The element contains the data for balance Enquiry.
+30.2 Element: <Bal.Data>
+Presence: [1..1]
+Definition: The element contains the base64 encoded authentication. ISO 8583-1987
+specification De-54 to be followed.
+EXAMPLE Definition
+1001356C0000029282001 Ledger Balance and available balance
+002356C000002916191
+31.1 Element: <HbtMsg>
+Presence: [1..1]
+Definition: The element contains the details of the Heart Beat Message.
+31.1.1 Attribute: type
+Presence: [1..1]
+Definition: The attribute contains the type of the Heart beat Request.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 10
+Code Definition
+=== PAGE 67 of 74 ===
+EOD Type of message is EndOfDay
+ALIVE Type of message is Alive
+31.1.2 Attribute: value
+Presence: [1..1]
+Definition: The attribute contains the value related to Heartbeat request.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 10
+Code Definition
+Date(yyyymmdd) Date is mentioned when the message type is EOD.
+32.1 Element: <ReqMsg>
+Presence: [1..1]
+Definition: The element contains the details of the Heart Beat Message.
+32.1.1 Attribute: type
+Presence: [1..1]
+Definition: Type of the identifier for which pending message list is requested.
+Data Type: Code
+Format: Min Length: 1
+Max Length: 20
+Code Definition
+MOBILE Mobile number
+AADHAAR Aadhaar Number
+32.1.2 Attribute: addr
+Presence: [1..1]
+Definition: Details PSP address
+=== PAGE 68 of 74 ===
+Data Type: Alphanumeric
+Format: Min Length: 1
+Max Length: 255
+5.8 Annotated Examples
+Recollect example scenarios of usage of the proposed APIs in the earlier chapter. This
+section provides sample filled XMLs for the most common two scenarios.
+Scenario 1 - Direct Pay
+Ram wants to send money to his wife Laxmi. Ram has a mobile enabled account with SBI,
+and Laxmi has an Aadhaar enabled bank account with Bank of India. He uses an application
+on his mobile phone to initiate a transaction. He selects his wife as the recipient, and enters
+his MPIN to authenticate himself, and approve the transaction.
+SBI, his PSP, sends the following message to NPCI.
+<upi:ReqPay xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="2015-01-16T14:15:43+05:30" orgId="sbi" msgId="1"/>
+<Meta>
+<Tag name="PAYREQSTART" value="2015-01-16T14:15:35+05:30"/>
+<Tag name="PAYREQEND" value="2015-01-16T14:15:42+05:30"/>
+</Meta>
+<Txn id="8ENSVVR4QOS7X1UGPY7JGUV444PL9T2C3QM"
+note="Sending money for your use"
+ts="2015-01-16T14:15:42+05:30" type="PAY">
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="npci" type="TXNRISK" value=""/>
+</RiskScores>
+</Txn>
+<Payer addr="ram@sbi" name="Ram" seqNum="1" type="PERSON">
+<Info>
+<Identity type="UIDAI" verifiedName="Ram" />
+</Info>
+<Device>
+<Tag name="MOBILE" value="+91.12345.67890"/>
+<Tag name="GEOCODE" value="12.9667,77.5667"/>
+<Tag name="LOCATION" value="Sarjapur Road, Bangalore, KA, IN" />
+<Tag name="IP" value="123.456.123.123"/>
+<Tag name="ID" value="123456789"/>
+=== PAGE 69 of 74 ===
+<Tag name="OS" value="Android 4.4"/>
+<Tag name="APP" value="CC 1.0"/>
+<Tag name="CAPABILITY" value="011001"/>
+</Device>
+<Ac addrType="MOBILE">
+<Detail name="MMID" value="SBIN0012024"/>
+<Detail name="MOBNUM" value="+91.12345.67890"/>
+</Ac>
+<Creds>
+<Cred type="PIN" subType="MPIN">
+</Cred>
+</Creds>
+<Amount value="5000.00" curr="INR"/>
+</Payer>
+<Payees>
+<Payee addr="laxmi1987@boi" name="Laxmi" seqNum="2" type="PERSON">
+<Amount value="5000.00" curr="INR"/>
+</Payee>
+</Payees>
+</upi:ReqPay>
+NPCI notices that the payee account details are not available, and sends a translation
+<upi:ReqAuthDetails xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="2015-01-16T14:15:44+05:30" orgId="NPCI" msgId="1"/>
+<Txn id="8ENSVVR4QOS7X1UGPY7JGUV444PL9T2C3QM"
+note="Sending money for your use"
+ts="2015-01-16T14:15:42+05:30" type="PAY">
+<RiskScores>
+<Score provider="sbi" type="TXNRISK" value="0"/>
+<Score provider="NPCI" type="TXNRISK" value="0"/>
+</RiskScores>
+</Txn>
+<Payer addr="ram@sbi" name="Ram" seqNum="1" type="PERSON">
+<Info>
+<Identity type="UIDAI" verifiedName="Ram" />
+</Info>
+</Payer>
+<Payees>
+<Payee addr="laxmi1987@boi" name="Laxmi" seqNum="2" type="PERSON">
+<Amount value="5000.00" curr="INR"/>
+</Payee>
+</Payees>
+</upi:ReqAuthDetails>
+=== PAGE 70 of 74 ===
+The service provider translates the payee address, and sends it back to NPCI. In this case,
+Laxmi has an Aadhaar enabled bank account, which is identified by her Aadhaar number.
+<upi:RespAuthDetails xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="2015-01-16T14:15:45+05:30" orgId="boi" msgId="1"/>
+<Resp reqMsgId="1" result="SUCCESS" />
+<Payees>
+<Payee addr="laxmi1987@boi" name="Laxmi" seqNum="2" type="PERSON">
+<Info>
+<Identity type="UIDAI" verifiedName="Laxmi" />
+</Info>
+<Ac addrType="AADHAAR">
+<Detail name="IIN" value="508505"/>
+<Detail name="UIDNUM" value="123456789012"/>
+</Ac>
+<Amount value="5000.00" curr="INR"/>
+</Payee>
+</Payees>
+</upi:RespAuthDetails>
+NPCI can now complete the transaction, and sends a response to the 2 service providers,
+indicating that the transaction was successful. This is the response sent to SBI, who
+initiated the transaction.
+<upi:RespPay xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="2015-01-16T14:15:47+05:30" orgId="npci" msgId="2"/>
+<Txn id="8ENSVVR4QOS7X1UGPY7JGUV444PL9T2C3QM"
+note="Sending money for your use"
+ts="2015-01-16T14:15:42+05:30" type="PAY">
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="npci" type="TXNRISK" value=""/>
+</RiskScores>
+<!-- Txn is echoed back from the original transaction request -->
+<!-- For the requester, reqMsgId is the msgId of the message used to initiate
+the transaction, else it is blank (or not present) -->
+<!-- For the requester, all settlement information is available, so there
+will be 1 Ref per successful payer, and payee -->
+<Ref type="PAYER" seqNum="1" addr="ram@sbi"
+settAmount="5000.00" approvalNum="AWHWU9" />
+<Ref type="PAYEE" seqNum="2" addr="laxmi1987@boi"
+settAmount="5000.00" approvalNum="ESOP61" />
+</Resp>
+</upi:RespPay>
+=== PAGE 71 of 74 ===
+This is the confirmation sent to BOI.
+<upi:RespPay xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="2015-01-16T14:15:47+05:30" orgId="npci" msgId="3"/>
+<Txn id="8ENSVVR4QOS7X1UGPY7JGUV444PL9T2C3QM"
+note="Sending money for your use"
+ts="2015-01-16T14:15:42+05:30" type="PAY">
+<!-- Txn is echoed back from the original transaction request -->
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="npci" type="TXNRISK" value=""/>
+</RiskScores>
+<!-- For the requester, reqMsgId is the msgId of the message used to
+initiate the transaction, else it is blank (or not present) -->
+<Ref type="PAYEE" seqNum="2" addr="laxmi1987@boi"
+settAmount="5000.00" approvalNum="ESOP61" />
+</Resp>
+</upi:RespPay>
+Scenario 2 - Collect Pay
+Two friends Ram and Shyam go out for dinner and Ram pays the bill. They agree to split
+the bill in half. Ram is going to collect half of the bill from John and will use his android
+mobile phone to do so and requests Shyam to pay in a
+with Punjab National Bank, and Shyam with ICICI. Ram uses his mobile phone, and
+initiates a request to get money from Shyam.
+His service provider (PNB), sends the following message to NPCI.
+<upi:ReqPay xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="2015-01-17T20:23:03+05:30" orgId="pnb" msgId="1"/>
+<Meta>
+<Tag name="PAYREQSTART" value="2015-01-17T20:22:58+05:30"/>
+<Tag name="PAYREQEND" value="2015-01-17T20:23:02+05:30"/>
+</Meta>
+<Txn id="7KGEYCTNLBOECLO70F9ZGY5FOTQRKDKZ5RL"
+note="Your portion of the dinner bill"
+ts="2015-01-17T20:23:02+05:30" type="COLLECT">
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="npci" type="TXNRISK" value=""/>
+</RiskScores>
+<Rules>
+<Rule name="EXPIREAFTER" value="10080"/>
+<!-- Payment request will expire in 7 days (7*24*60 minutes) -->
+=== PAGE 72 of 74 ===
+<! If EXPIREAFTER is not provided default will be 30 minutes-->
+</Rules>
+</Txn>
+<Payees>
+<Payee addr="ram@pnb" name="Ram" seqNum="1" type="PERSON">
+<Info>
+<Identity type="UIDAI" verifiedName="Ram" />
+</Info>
+<Device>
+<Tag name="MOBILE" value="+91.12345.67890"/>
+<Tag name="GEOCODE" value="12.9667,77.5667"/>
+<Tag name="LOCATION" value="Sarjapur Road, Bangalore, KA, IN" />
+<Tag name="IP" value="123.456.123.123"/>
+<Tag name="ID" value="123456789"/>
+<Tag name="OS" value="Android 4.4"/>
+<Tag name="APP" value="CC 1.0"/>
+<Tag name="CAPABILITY" value="011001"/>
+</Device>
+<Ac addrType="MOBILE">
+<Detail name="MMID" value="PNBN0012024"/>
+<Detail name="MOBNUM" value="+91.12345.67890"/>
+</Ac>
+<Amount value="200.00" curr="INR"/>
+</Payee>
+</Payees>
+<Payer addr="shyam.444@icici" name="Shyam" seqNum="2" type="PERSON">
+<Amount value="200.00" curr="INR"/>
+</Payer>
+</upi:ReqPay>
+NPCI notices that the payee account details are not available, and sends a translation
+request to the payer's service provider (ICICI).
+<upi:ReqAuthDetails xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="2015-01-17T20:23:04+05:30" orgId="NPCI" msgId="1"/>
+<Txn id="7KGEYCTNLBOECLO70F9ZGY5FOTQRKDKZ5RL"
+note="Your portion of the dinner bill"
+ts="2015-01-17T20:23:02+05:30" type="COLLECT">
+<RiskScores>
+<Score provider="pnb" type="TXNRISK" value="0"/>
+<Score provider="NPCI" type="TXNRISK" value="5"/>
+</RiskScores>
+<Rules>
+<Rule name="EXPIREAFTER" value="10080"/>
+<!-- Payment request will expire in 7 days (7*24*60 minutes) -->
+</Rules>
+</Txn>
+=== PAGE 73 of 74 ===
+<Payees>
+<Payee addr="ram@pnb" name="Ram" seqNum="1" type="PERSON">
+<Info>
+<Identity type="UIDAI" verifiedName="Ram" />
+</Info>
+</Payee>
+</Payees>
+<Payer addr="shyam.444@icici" name="Shyam" seqNum="2" type="PERSON">
+<Amount value="200.00" curr="INR"/>
+</Payer>
+</upi:ReqAuthDetails>
+The service provider translates the payee address, and sends it back to NPCI. In this case,
+Shyam has an Aadhaar enabled bank account, which is identified by her Aadhaar number.
+Shyam also authenticates with biometrics.
+<upi:RespAuthDetails xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="2015-01-17T20:23:35+05:30" orgId="icici" msgId="1"/>
+<Resp reqMsgId="1" result="SUCCESS" />
+<Payer addr="shyam.444@icici" name="Shyam" seqNum="2" type="PERSON">
+<Info>
+<Identity type="UIDAI" verifiedName="Shyam" />
+</Info>
+<Ac addrType="AADHAAR">
+<Detail name="IIN" value="508534"/>
+<Detail name="UIDNUM" value="123456789012"/>
+</Ac>
+<Creds>
+<Cred type="AADHAAR" subType="IIR">
+</Cred>
+</Creds>
+<Amount value="200.00" curr="INR"/>
+<Device>
+<Tag name="MOBILE" value="+91.67890.12345"/>
+<Tag name="LOCATION" value="Sarjapur Road, Bangalore, KA, IN" />
+<Tag name="ID" value="123456789"/>
+<Tag name="OS" value="Android 4.4"/>
+<Tag name="APP" value="CC 1.0"/>
+<Tag name="CAPABILITY" value="011001"/>
+</Device>
+</Payer>
+</upi:RespAuthDetails>
+NPCI can now complete the transaction, and sends a RespPay to initiating PSP and
+ReqTxnConfirmation to other service providers, indicating that the transaction was
+=== PAGE 74 of 74 ===
+successful. This is the response sent to PNB, who initiated the transaction.
+<upi:RespPay xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts="2015-01-17T20:23:37+05:30" orgId="npci" msgId="2"/>
+<Txn id="7KGEYCTNLBOECLO70F9ZGY5FOTQRKDKZ5RL"
+note="Your portion of the dinner bill"
+ts="2015-01-17T20:23:02+05:30" type="COLLECT">
+<RiskScores>
+<Score provider="sp" type="TXNRISK" value=""/>
+<Score provider="npci" type="TXNRISK" value=""/>
+</RiskScores>
+<!-- Txn is echoed back from the original transaction request -->
+<Resp reqMsg
+<!-- For the requester, reqMsgId is the msgId of the message used to initiate
+the transaction, else it is blank (or not present) -->
+<!-- For the requester, all settlement information is available, so there
+will be 1 Ref per successful payer, and payee -->
+<Ref type="PAYEE" seqNum="1" addr="ram@pnb"
+settAmount="200.00" orgAmount="200.00" approvalNum="T0VKVN" />
+<Ref type="PAYER" seqNum="2" addr="shyam.444@icici"
+settAmount="200.00" orgAmount="200.00" approvalNum="LZEQ8L" />
+</Resp>
+</upi:RespPay>
+This is the confirmation sent to icici.
+<upi:ReqTxnConfirmation xmlns:upi="http://npci.org/upi/schema/">
+<Head ver="1.0" ts=" 2015-01-17T20:23:37+05:30" orgId="npci" msgId="3"/>
+<Txn id="7KGEYCTNLBOECLO70F9ZGY5FOTQCKDKZ5RL" note="Your portion of the dinner
+bill" ref="" ts="2015-01-17T20:23:02+05:30" type="TxnConfirmation"
+orgTxnId="7KGEYCTNLBOECLO70F9ZGY5FOTQRKDKZ5RL"/>
+<TxnConfirmation note=" Your portion of the dinner bill " orgStatus="SUCCESS"
+</upi:ReqTxnConfirmation>

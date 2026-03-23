@@ -1,0 +1,8 @@
+{
+  "ReqPay.Head": "Head",
+  "ReqPay.Txn": "Txn",
+  "ReqPay.Payer": "Payer",
+  "ReqPay.Payer.Device": "Device",
+  "UPIPayRequest.Payer": "Payer",
+  "ReqMandate.Head": "Head"
+}

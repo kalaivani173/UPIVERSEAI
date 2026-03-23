@@ -1,0 +1,37 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\kalai\\OneDrive\\Desktop\\UPIVerseAI\\Featuremodule\\backend-py']
+INFO:     Uvicorn running on http://0.0.0.0:3001 (Press CTRL+C to quit)
+INFO:     Started reloader process [8796] using WatchFiles
+INFO:     Started server process [7996]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+
+[*] Feature Builder Backend (FastAPI) starting on port 3001
+   AI Provider  : OpenAI (gpt-4o)
+
+   [+] Loading 1 context file(s):
+      [OK] NPCI_UPI_API_Spec_V1.2.3.txt (79343 chars)
+   Context files: 79493 chars loaded
+   Health check : http://localhost:3001/api/health
+
+INFO:     None:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     None:0 - "GET /api/features/list HTTP/1.1" 200 OK
+INFO:     None:0 - "GET /api/features/list HTTP/1.1" 200 OK
+INFO:     None:0 - "GET /api/features/list HTTP/1.1" 200 OK
+INFO:     None:0 - "GET /api/features/list HTTP/1.1" 200 OK
+INFO:     None:0 - "GET /api/features/list?status=Completed HTTP/1.1" 200 OK
+INFO:     None:0 - "GET /api/features/list HTTP/1.1" 200 OK
+INFO:     None:0 - "GET /api/features/list?status=Draft HTTP/1.1" 200 OK
+INFO:     None:0 - "GET /api/features/list?status=In+Progress HTTP/1.1" 200 OK
+INFO:     None:0 - "GET /api/features/list?status=Completed HTTP/1.1" 200 OK
+INFO:     None:0 - "GET /api/features/list?status=Exported HTTP/1.1" 200 OK
+INFO:     None:0 - "GET /api/features/list?status=Deployed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61229 - "GET /api/context/list HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61229 - "OPTIONS /api/feature/research/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57226 - "POST /api/feature/research/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61226 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  WatchFiles detected changes in 'main.py'. Reloading...
+INFO:     127.0.0.1:52681 - "OPTIONS /api/feature/research/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52681 - "POST /api/feature/research/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55652 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61884 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50698 - "GET /api/health HTTP/1.1" 200 OK

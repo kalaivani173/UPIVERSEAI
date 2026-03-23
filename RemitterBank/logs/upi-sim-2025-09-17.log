@@ -1,0 +1,1443 @@
+2025-09-17 15:34:14 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Starting UpiSimApplication using Java 21.0.6 with PID 30008 (C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\UPISim\target\classes started by kalai in C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\PayerPSP)
+2025-09-17 15:34:14 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-17 15:34:14 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-17 15:34:14 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-17 15:34:14 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 15:34:14 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-17 15:34:14 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 12 ms. Found 0 Redis repository interfaces.
+2025-09-17 15:34:15 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2025-09-17 15:34:15 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2025-09-17 15:34:15 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-09-17 15:34:15 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-17 15:34:15 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-09-17 15:34:15 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 956 ms
+2025-09-17 15:34:15 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-17 15:34:15 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2025-09-17 15:34:15 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2025-09-17 15:34:15 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Started UpiSimApplication in 2.263 seconds (process running for 2.961)
+2025-09-17 15:35:12 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-17 15:35:12 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-09-17 15:35:12 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-09-17 15:35:13 [http-nio-8081-exec-1] INFO  c.n.U.controller.ReqPayController - [ReqPayController] Ack sent for txnId=PYR35f7d876710f455bacd7e81584b37d1c, msgId=PYR73d014720cdf444da9ffcf7258559
+2025-09-17 15:35:13 [ForkJoinPool.commonPool-worker-1] INFO  c.npci.UPISim.service.ReqPayService - ReqAuthDetails triggered for txnId=PYR35f7d876710f455bacd7e81584b37d1c, Ack=<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ns2:Ack xmlns:ns2="http://npci.org/upi/schema/" api="ReqAuthDetails" reqMsgId="UPI95ef51cab38f4ced94506f03665c8" ts="2025-09-17T15:35:13.458793+05:30"/>
+2025-09-17 15:35:13 [http-nio-8081-exec-8] INFO  c.n.U.controller.RespAuthController - Ack sent for RespAuthDetails, txnId=urn:txnid:PYR35f7d876710f455bacd7e81584b37d1c, reqMsgId=UPI95ef51cab38f4ced94506f03665c8
+2025-09-17 15:35:14 [ForkJoinPool.commonPool-worker-1] INFO  c.n.U.service.ReqPayDebitService - ReqPayDebit triggered successfully for txnId=urn:txnid:PYR35f7d876710f455bacd7e81584b37d1c, response=<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-6d8d78f9-59e5-4caa-b30d-462b0b53b513" ts="2025-09-17T15:35:14.130680+05:30"/>
+2025-09-17 15:35:14 [http-nio-8081-exec-4] INFO  c.n.U.c.RespPayCommonController - RespPay DEBIT received, txnId=urn:txnid:PYR35f7d876710f455bacd7e81584b37d1c, result=SUCCESS
+2025-09-17 15:35:14 [http-nio-8081-exec-4] INFO  c.n.U.c.RespPayCommonController - Ack sent for RespPay, txnId=urn:txnid:PYR35f7d876710f455bacd7e81584b37d1c, reqMsgId=MSG-6d8d78f9-59e5-4caa-b30d-462b0b53b513
+2025-09-17 15:35:14 [ForkJoinPool.commonPool-worker-1] INFO  c.n.U.service.ReqPayCreditService - ReqPayCredit triggered successfully for txnId=urn:txnid:PYR35f7d876710f455bacd7e81584b37d1c, response=<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-69523e30-9a2d-4fec-85bc-7063623cb301" ts="2025-09-17T15:35:14.732863400+05:30"/>
+2025-09-17 15:35:14 [http-nio-8081-exec-2] INFO  c.n.U.c.RespPayCommonController - RespPay CREDIT received, txnId=urn:txnid:PYR35f7d876710f455bacd7e81584b37d1c, result=SUCCESS
+2025-09-17 15:35:14 [http-nio-8081-exec-2] INFO  c.n.U.c.RespPayCommonController - Ack sent for RespPay, txnId=urn:txnid:PYR35f7d876710f455bacd7e81584b37d1c, reqMsgId=MSG-69523e30-9a2d-4fec-85bc-7063623cb301
+2025-09-17 15:35:14 [ForkJoinPool.commonPool-worker-1] INFO  c.n.U.service.FinalRespPayService - Final RespPay sent successfully for txnId=urn:txnid:PYR35f7d876710f455bacd7e81584b37d1c, response=<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="RespPay" reqMsgId="MSG-6d8d78f9-59e5-4caa-b30d-462b0b53b513" ts="2025-09-17T15:35:14.9248278+05:30"/>
+2025-09-17 15:35:29 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-17 15:35:29 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-09-17 16:34:58 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Starting UpiSimApplication using Java 21.0.6 with PID 24124 (C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\UPISim\target\classes started by kalai in C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\PayerPSP)
+2025-09-17 16:34:58 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-17 16:34:58 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-17 16:34:58 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-17 16:34:59 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 16:34:59 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-17 16:34:59 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 137 ms. Found 1 JPA repository interface.
+2025-09-17 16:34:59 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 16:34:59 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-17 16:34:59 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.npci.UPISim.repo.TransactionLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-17 16:34:59 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 6 ms. Found 0 Redis repository interfaces.
+2025-09-17 16:35:00 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2025-09-17 16:35:00 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2025-09-17 16:35:00 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-09-17 16:35:00 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-17 16:35:00 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-09-17 16:35:00 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1978 ms
+2025-09-17 16:35:00 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/autoconfigure/sql/init/DataSourceInitializationConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/autoconfigure/jdbc/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: Failed to determine a suitable driver class
+2025-09-17 16:35:00 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-09-17 16:35:00 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-09-17 16:35:00 [restartedMain] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Failed to configure a DataSource: 'url' attribute is not specified and no embedded datasource could be configured.
+
+Reason: Failed to determine a suitable driver class
+
+
+Action:
+
+Consider the following:
+	If you want an embedded database (H2, HSQL or Derby), please put it on the classpath.
+	If you have database settings to be loaded from a particular profile you may need to activate it (no profiles are currently active).
+
+2025-09-17 17:38:08 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Starting UpiSimApplication using Java 21.0.6 with PID 7232 (C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\UPISim\target\classes started by kalai in C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\PayerPSP)
+2025-09-17 17:38:08 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-17 17:38:08 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-17 17:38:08 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-17 17:38:08 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 17:38:08 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-17 17:38:08 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 91 ms. Found 1 JPA repository interface.
+2025-09-17 17:38:08 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 17:38:08 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-17 17:38:08 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.npci.UPISim.repo.TransactionLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-17 17:38:08 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+2025-09-17 17:38:09 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2025-09-17 17:38:09 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2025-09-17 17:38:09 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-09-17 17:38:09 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-17 17:38:09 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-09-17 17:38:09 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1176 ms
+2025-09-17 17:38:09 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-09-17 17:38:09 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@294b41fd
+2025-09-17 17:38:09 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-09-17 17:38:09 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-17 17:38:09 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-17 17:38:09 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-09-17 17:38:10 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-17 17:38:10 [restartedMain] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.4
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-17 17:38:11 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-17 17:38:11 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-17 17:38:11 [restartedMain] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-09-17 17:38:11 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-17 17:38:12 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-17 17:38:12 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2025-09-17 17:38:12 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2025-09-17 17:38:12 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Started UpiSimApplication in 5.017 seconds (process running for 5.766)
+2025-09-17 17:39:07 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-17 17:39:07 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-09-17 17:39:07 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-09-17 17:39:07 [http-nio-8081-exec-1] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 0, SQLState: 42P01
+2025-09-17 17:39:08 [http-nio-8081-exec-1] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - ERROR: relation "transaction_logs" does not exist
+  Position: 13
+2025-09-17 17:39:08 [http-nio-8081-exec-1] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 0, SQLState: 42P01
+2025-09-17 17:39:08 [http-nio-8081-exec-1] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - ERROR: relation "transaction_logs" does not exist
+  Position: 13
+2025-09-17 17:39:08 [http-nio-8081-exec-1] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: could not execute statement [ERROR: relation "transaction_logs" does not exist
+  Position: 13] [insert into transaction_logs (api,created_at,direction,payload,txn_id,uri) values (?,?,?,?,?,?)]; SQL [insert into transaction_logs (api,created_at,direction,payload,txn_id,uri) values (?,?,?,?,?,?)]] with root cause
+org.postgresql.util.PSQLException: ERROR: relation "transaction_logs" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.hibernate.engine.jdbc.internal.ResultSetReturnImpl.executeUpdate(ResultSetReturnImpl.java:194)
+	at org.hibernate.id.insert.GetGeneratedKeysDelegate.performMutation(GetGeneratedKeysDelegate.java:116)
+	at org.hibernate.engine.jdbc.mutation.internal.MutationExecutorSingleNonBatched.performNonBatchedOperations(MutationExecutorSingleNonBatched.java:47)
+	at org.hibernate.engine.jdbc.mutation.internal.AbstractMutationExecutor.execute(AbstractMutationExecutor.java:55)
+	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.doStaticInserts(InsertCoordinatorStandard.java:194)
+	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.coordinateInsert(InsertCoordinatorStandard.java:132)
+	at org.hibernate.persister.entity.mutation.InsertCoordinatorStandard.insert(InsertCoordinatorStandard.java:95)
+	at org.hibernate.action.internal.EntityIdentityInsertAction.execute(EntityIdentityInsertAction.java:85)
+	at org.hibernate.engine.spi.ActionQueue.execute(ActionQueue.java:682)
+	at org.hibernate.engine.spi.ActionQueue.addResolvedEntityInsertAction(ActionQueue.java:293)
+	at org.hibernate.engine.spi.ActionQueue.addInsertAction(ActionQueue.java:274)
+	at org.hibernate.engine.spi.ActionQueue.addAction(ActionQueue.java:324)
+	at org.hibernate.event.internal.AbstractSaveEventListener.addInsertAction(AbstractSaveEventListener.java:394)
+	at org.hibernate.event.internal.AbstractSaveEventListener.performSaveOrReplicate(AbstractSaveEventListener.java:308)
+	at org.hibernate.event.internal.AbstractSaveEventListener.performSave(AbstractSaveEventListener.java:224)
+	at org.hibernate.event.internal.AbstractSaveEventListener.saveWithGeneratedId(AbstractSaveEventListener.java:136)
+	at org.hibernate.event.internal.DefaultPersistEventListener.entityIsTransient(DefaultPersistEventListener.java:177)
+	at org.hibernate.event.internal.DefaultPersistEventListener.persist(DefaultPersistEventListener.java:95)
+	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:79)
+	at org.hibernate.event.internal.DefaultPersistEventListener.onPersist(DefaultPersistEventListener.java:55)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:127)
+	at org.hibernate.internal.SessionImpl.firePersist(SessionImpl.java:761)
+	at org.hibernate.internal.SessionImpl.persist(SessionImpl.java:745)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.orm.jpa.ExtendedEntityManagerCreator$ExtendedEntityManagerInvocationHandler.invoke(ExtendedEntityManagerCreator.java:364)
+	at jdk.proxy4/jdk.proxy4.$Proxy124.persist(Unknown Source)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.orm.jpa.SharedEntityManagerCreator$SharedEntityManagerInvocationHandler.invoke(SharedEntityManagerCreator.java:320)
+	at jdk.proxy4/jdk.proxy4.$Proxy124.persist(Unknown Source)
+	at org.springframework.data.jpa.repository.support.SimpleJpaRepository.save(SimpleJpaRepository.java:654)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker$RepositoryFragmentMethodInvoker.lambda$new$0(RepositoryMethodInvoker.java:277)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:170)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+	at org.springframework.data.repository.core.support.RepositoryComposition$RepositoryFragments.invoke(RepositoryComposition.java:515)
+	at org.springframework.data.repository.core.support.RepositoryComposition.invoke(RepositoryComposition.java:284)
+	at org.springframework.data.repository.core.support.RepositoryFactorySupport$ImplementationMethodExecutionInterceptor.invoke(RepositoryFactorySupport.java:734)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:174)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:149)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:165)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223)
+	at jdk.proxy4/jdk.proxy4.$Proxy128.save(Unknown Source)
+	at com.npci.UPISim.util.UPILogUtil.saveToDb(UPILogUtil.java:46)
+	at com.npci.UPISim.util.UPILogUtil.logInbound(UPILogUtil.java:24)
+	at com.npci.UPISim.controller.ReqPayController.receiveReqPay(ReqPayController.java:55)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-17 17:40:52 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-17 17:40:52 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-09-17 17:40:52 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-17 17:40:52 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-09-17 17:40:52 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-09-17 17:40:55 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Starting UpiSimApplication using Java 21.0.6 with PID 6440 (C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\UPISim\target\classes started by kalai in C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\PayerPSP)
+2025-09-17 17:40:55 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-17 17:40:55 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-17 17:40:55 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-17 17:40:55 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 17:40:55 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-17 17:40:56 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 94 ms. Found 1 JPA repository interface.
+2025-09-17 17:40:56 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 17:40:56 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-17 17:40:56 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.npci.UPISim.repo.TransactionLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-17 17:40:56 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+2025-09-17 17:40:56 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2025-09-17 17:40:56 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2025-09-17 17:40:56 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-09-17 17:40:56 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-17 17:40:56 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-09-17 17:40:56 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1280 ms
+2025-09-17 17:40:56 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-17 17:40:56 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-17 17:40:56 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-09-17 17:40:57 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-17 17:40:57 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-09-17 17:40:57 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1562af61
+2025-09-17 17:40:57 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-09-17 17:40:57 [restartedMain] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-17 17:40:57 [restartedMain] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.4
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-17 17:40:58 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-17 17:40:58 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-17 17:40:58 [restartedMain] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-09-17 17:40:59 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-17 17:41:00 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-17 17:41:00 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2025-09-17 17:41:00 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2025-09-17 17:41:00 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Started UpiSimApplication in 5.424 seconds (process running for 6.145)
+2025-09-17 17:41:04 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-17 17:41:04 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-09-17 17:41:04 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-09-17 17:41:05 [ForkJoinPool.commonPool-worker-1] INFO  c.npci.UPISim.service.ReqPayService - ReqAuthDetails triggered for txnId=PYR3aaae44329f1409daa1437cea1028ec9, Ack=<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ns2:Ack xmlns:ns2="http://npci.org/upi/schema/" api="ReqAuthDetails" reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" ts="2025-09-17T17:41:05.628978500+05:30"/>
+2025-09-17 17:41:06 [http-nio-8081-exec-4] INFO  c.n.U.controller.RespAuthController - [RespAuthController] Ack sent for txnId=urn:txnid:PYR3aaae44329f1409daa1437cea1028ec9, reqMsgId=UPIbb666510d1d24df8ab5cadc3f6af9
+2025-09-17 17:41:06 [ForkJoinPool.commonPool-worker-1] INFO  c.n.U.service.ReqPayDebitService - ReqPayDebit triggered successfully for txnId=urn:txnid:PYR3aaae44329f1409daa1437cea1028ec9, response=<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-c5263b1f-14cf-4afa-8c8a-407926e25dd3" ts="2025-09-17T17:41:06.794450800+05:30"/>
+2025-09-17 17:41:07 [http-nio-8081-exec-3] INFO  c.n.U.c.RespPayCommonController - RespPay DEBIT received, txnId=urn:txnid:PYR3aaae44329f1409daa1437cea1028ec9, result=SUCCESS
+2025-09-17 17:41:07 [http-nio-8081-exec-3] INFO  c.n.U.c.RespPayCommonController - Ack sent for RespPay, txnId=urn:txnid:PYR3aaae44329f1409daa1437cea1028ec9, reqMsgId=MSG-c5263b1f-14cf-4afa-8c8a-407926e25dd3
+2025-09-17 17:41:08 [ForkJoinPool.commonPool-worker-1] INFO  c.n.U.service.ReqPayCreditService - ReqPayCredit triggered successfully for txnId=urn:txnid:PYR3aaae44329f1409daa1437cea1028ec9, response=<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-9d342c59-ff51-42be-a263-8e98516e2284" ts="2025-09-17T17:41:07.971523200+05:30"/>
+2025-09-17 17:41:08 [http-nio-8081-exec-2] INFO  c.n.U.c.RespPayCommonController - RespPay CREDIT received, txnId=urn:txnid:PYR3aaae44329f1409daa1437cea1028ec9, result=SUCCESS
+2025-09-17 17:41:08 [http-nio-8081-exec-2] INFO  c.n.U.c.RespPayCommonController - Ack sent for RespPay, txnId=urn:txnid:PYR3aaae44329f1409daa1437cea1028ec9, reqMsgId=MSG-9d342c59-ff51-42be-a263-8e98516e2284
+2025-09-17 17:41:08 [ForkJoinPool.commonPool-worker-1] INFO  c.n.U.service.FinalRespPayService - Final RespPay sent successfully for txnId=urn:txnid:PYR3aaae44329f1409daa1437cea1028ec9, response=<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="RespPay" reqMsgId="MSG-c5263b1f-14cf-4afa-8c8a-407926e25dd3" ts="2025-09-17T17:41:08.4176362+05:30"/>
+2025-09-17 17:43:44 [http-nio-8081-exec-9] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 0, SQLState: 42P10
+2025-09-17 17:43:44 [http-nio-8081-exec-9] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - ERROR: for SELECT DISTINCT, ORDER BY expressions must appear in select list
+  Position: 67
+2025-09-17 17:43:44 [http-nio-8081-exec-9] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.InvalidDataAccessResourceUsageException: JDBC exception executing SQL [select distinct tl1_0.txn_id from transaction_logs tl1_0 order by tl1_0.created_at desc] [ERROR: for SELECT DISTINCT, ORDER BY expressions must appear in select list
+  Position: 67] [n/a]; SQL [n/a]] with root cause
+org.postgresql.util.PSQLException: ERROR: for SELECT DISTINCT, ORDER BY expressions must appear in select list
+  Position: 67
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:139)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:251)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:172)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:74)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:355)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:137)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:102)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:91)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:165)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:149)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:439)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:359)
+	at org.hibernate.query.sqm.internal.QuerySqmImpl.doList(QuerySqmImpl.java:380)
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:143)
+	at org.hibernate.query.Query.getResultList(Query.java:120)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$CollectionExecution.doExecute(JpaQueryExecution.java:130)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:93)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:160)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:148)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:170)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:170)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:149)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:136)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223)
+	at jdk.proxy4/jdk.proxy4.$Proxy128.findDistinctTxnIds(Unknown Source)
+	at com.npci.UPISim.service.TransactionLogService.getAllTxnIds(TransactionLogService.java:36)
+	at com.npci.UPISim.controller.TransactionLogController.getAllTxnIds(TransactionLogController.java:26)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-17 17:56:30 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-17 17:56:30 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-09-17 17:56:30 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-17 17:56:30 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-09-17 17:56:30 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-09-17 17:56:35 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Starting UpiSimApplication using Java 21.0.6 with PID 22668 (C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\UPISim\target\classes started by kalai in C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\PayerPSP)
+2025-09-17 17:56:35 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-17 17:56:35 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-17 17:56:35 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-17 17:56:37 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 17:56:37 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-17 17:56:37 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 235 ms. Found 1 JPA repository interface.
+2025-09-17 17:56:37 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 17:56:37 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-17 17:56:37 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.npci.UPISim.repo.TransactionLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-17 17:56:37 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 16 ms. Found 0 Redis repository interfaces.
+2025-09-17 17:56:38 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2025-09-17 17:56:38 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2025-09-17 17:56:38 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-09-17 17:56:38 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-17 17:56:38 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-09-17 17:56:38 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2465 ms
+2025-09-17 17:56:38 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-17 17:56:38 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-17 17:56:38 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-09-17 17:56:39 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-17 17:56:39 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-09-17 17:56:39 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2d91546f
+2025-09-17 17:56:39 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-09-17 17:56:39 [restartedMain] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-17 17:56:39 [restartedMain] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.4
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-17 17:56:40 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-17 17:56:40 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-17 17:56:40 [restartedMain] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-09-17 17:56:41 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-17 17:56:42 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-17 17:56:42 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2025-09-17 17:56:42 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2025-09-17 17:56:42 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Started UpiSimApplication in 7.551 seconds (process running for 9.116)
+2025-09-17 17:56:52 [http-nio-8081-exec-5] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-17 17:56:52 [http-nio-8081-exec-5] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-09-17 17:56:52 [http-nio-8081-exec-5] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-09-17 17:56:52 [http-nio-8081-exec-5] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 0, SQLState: 22003
+2025-09-17 17:56:52 [http-nio-8081-exec-5] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+2025-09-17 17:56:52 [http-nio-8081-exec-5] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.DataIntegrityViolationException: Could not extract column [5] from JDBC ResultSet [Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>] [n/a]; SQL [n/a]] with root cause
+org.postgresql.util.PSQLException: Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+	at org.postgresql.jdbc.PgResultSet.toLong(PgResultSet.java:3397)
+	at org.postgresql.jdbc.PgResultSet.getLong(PgResultSet.java:2635)
+	at org.postgresql.jdbc.PgResultSet.getClob(PgResultSet.java:509)
+	at com.zaxxer.hikari.pool.HikariProxyResultSet.getClob(HikariProxyResultSet.java)
+	at org.hibernate.type.descriptor.jdbc.ClobJdbcType$1.doExtract(ClobJdbcType.java:57)
+	at org.hibernate.type.descriptor.jdbc.BasicExtractor.extract(BasicExtractor.java:44)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.getCurrentRowValue(JdbcValuesResultSetImpl.java:387)
+	at org.hibernate.sql.results.internal.RowProcessingStateStandardImpl.getJdbcValue(RowProcessingStateStandardImpl.java:152)
+	at org.hibernate.sql.results.graph.basic.BasicResultAssembler.extractRawValue(BasicResultAssembler.java:54)
+	at org.hibernate.sql.results.graph.basic.BasicResultAssembler.assemble(BasicResultAssembler.java:60)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.extractConcreteTypeStateValues(EntityInitializerImpl.java:1607)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeEntityInstance(EntityInitializerImpl.java:1333)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeInstance(EntityInitializerImpl.java:1312)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeInstance(EntityInitializerImpl.java:97)
+	at org.hibernate.sql.results.internal.StandardRowReader.coordinateInitializers(StandardRowReader.java:244)
+	at org.hibernate.sql.results.internal.StandardRowReader.readRow(StandardRowReader.java:141)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.read(ListResultsConsumer.java:249)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.consume(ListResultsConsumer.java:201)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.consume(ListResultsConsumer.java:35)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:224)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:102)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:91)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:165)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:149)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:439)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:359)
+	at org.hibernate.query.sqm.internal.QuerySqmImpl.doList(QuerySqmImpl.java:380)
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:143)
+	at org.hibernate.query.Query.getResultList(Query.java:120)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$CollectionExecution.doExecute(JpaQueryExecution.java:130)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:93)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:160)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:148)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:170)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:170)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:149)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:136)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223)
+	at jdk.proxy4/jdk.proxy4.$Proxy129.findByTxnIdOrderByCreatedAtAsc(Unknown Source)
+	at com.npci.UPISim.service.TransactionLogService.getLogsByTxnId(TransactionLogService.java:33)
+	at com.npci.UPISim.controller.TransactionLogController.getLogsByTxnId(TransactionLogController.java:21)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-17 17:57:13 [http-nio-8081-exec-4] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 0, SQLState: 22003
+2025-09-17 17:57:13 [http-nio-8081-exec-4] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+2025-09-17 17:57:13 [http-nio-8081-exec-4] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.DataIntegrityViolationException: Could not extract column [5] from JDBC ResultSet [Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>] [n/a]; SQL [n/a]] with root cause
+org.postgresql.util.PSQLException: Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+	at org.postgresql.jdbc.PgResultSet.toLong(PgResultSet.java:3397)
+	at org.postgresql.jdbc.PgResultSet.getLong(PgResultSet.java:2635)
+	at org.postgresql.jdbc.PgResultSet.getClob(PgResultSet.java:509)
+	at com.zaxxer.hikari.pool.HikariProxyResultSet.getClob(HikariProxyResultSet.java)
+	at org.hibernate.type.descriptor.jdbc.ClobJdbcType$1.doExtract(ClobJdbcType.java:57)
+	at org.hibernate.type.descriptor.jdbc.BasicExtractor.extract(BasicExtractor.java:44)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.getCurrentRowValue(JdbcValuesResultSetImpl.java:387)
+	at org.hibernate.sql.results.internal.RowProcessingStateStandardImpl.getJdbcValue(RowProcessingStateStandardImpl.java:152)
+	at org.hibernate.sql.results.graph.basic.BasicResultAssembler.extractRawValue(BasicResultAssembler.java:54)
+	at org.hibernate.sql.results.graph.basic.BasicResultAssembler.assemble(BasicResultAssembler.java:60)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.extractConcreteTypeStateValues(EntityInitializerImpl.java:1607)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeEntityInstance(EntityInitializerImpl.java:1333)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeInstance(EntityInitializerImpl.java:1312)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeInstance(EntityInitializerImpl.java:97)
+	at org.hibernate.sql.results.internal.StandardRowReader.coordinateInitializers(StandardRowReader.java:244)
+	at org.hibernate.sql.results.internal.StandardRowReader.readRow(StandardRowReader.java:141)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.read(ListResultsConsumer.java:249)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.consume(ListResultsConsumer.java:201)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.consume(ListResultsConsumer.java:35)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:224)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:102)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:91)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:165)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:149)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:439)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:359)
+	at org.hibernate.query.sqm.internal.QuerySqmImpl.doList(QuerySqmImpl.java:380)
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:143)
+	at org.hibernate.query.Query.getResultList(Query.java:120)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$CollectionExecution.doExecute(JpaQueryExecution.java:130)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:93)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:160)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:148)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:170)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:170)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:149)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:136)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223)
+	at jdk.proxy4/jdk.proxy4.$Proxy129.findByTxnId(Unknown Source)
+	at com.npci.UPISim.service.TransactionLogService.getLogsForTxn(TransactionLogService.java:42)
+	at com.npci.UPISim.controller.TransactionLogController.getLogs(TransactionLogController.java:31)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-17 18:05:02 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-17 18:05:02 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-09-17 18:05:02 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-17 18:05:02 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-09-17 18:05:02 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-09-17 18:05:45 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Starting UpiSimApplication using Java 21.0.6 with PID 25928 (C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\UPISim\target\classes started by kalai in C:\Users\kalai\OneDrive\Desktop\UPI Updated Hackathon\PayerPSP)
+2025-09-17 18:05:45 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-17 18:05:45 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-09-17 18:05:45 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-09-17 18:05:46 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 18:05:46 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-17 18:05:46 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 164 ms. Found 1 JPA repository interface.
+2025-09-17 18:05:46 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-17 18:05:46 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-17 18:05:46 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.npci.UPISim.repo.TransactionLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-17 18:05:46 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 7 ms. Found 0 Redis repository interfaces.
+2025-09-17 18:05:47 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2025-09-17 18:05:47 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2025-09-17 18:05:47 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-09-17 18:05:47 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-17 18:05:47 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-09-17 18:05:47 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2449 ms
+2025-09-17 18:05:48 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-17 18:05:48 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-17 18:05:48 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-09-17 18:05:48 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-17 18:05:48 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-09-17 18:05:48 [restartedMain] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3a9667c2
+2025-09-17 18:05:48 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-09-17 18:05:48 [restartedMain] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-17 18:05:48 [restartedMain] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.4
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-17 18:05:50 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-17 18:05:50 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-17 18:05:50 [restartedMain] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-09-17 18:05:51 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-17 18:05:52 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-09-17 18:05:52 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2025-09-17 18:05:52 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2025-09-17 18:05:52 [restartedMain] INFO  com.npci.UPISim.UpiSimApplication - Started UpiSimApplication in 7.904 seconds (process running for 8.956)
+2025-09-17 18:06:02 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-17 18:06:02 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-09-17 18:06:02 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-09-17 18:06:03 [http-nio-8081-exec-1] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 0, SQLState: 22003
+2025-09-17 18:06:03 [http-nio-8081-exec-1] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+2025-09-17 18:06:03 [http-nio-8081-exec-1] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.DataIntegrityViolationException: Could not extract column [5] from JDBC ResultSet [Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>] [n/a]; SQL [n/a]] with root cause
+org.postgresql.util.PSQLException: Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+	at org.postgresql.jdbc.PgResultSet.toLong(PgResultSet.java:3397)
+	at org.postgresql.jdbc.PgResultSet.getLong(PgResultSet.java:2635)
+	at org.postgresql.jdbc.PgResultSet.getClob(PgResultSet.java:509)
+	at com.zaxxer.hikari.pool.HikariProxyResultSet.getClob(HikariProxyResultSet.java)
+	at org.hibernate.type.descriptor.jdbc.ClobJdbcType$1.doExtract(ClobJdbcType.java:57)
+	at org.hibernate.type.descriptor.jdbc.BasicExtractor.extract(BasicExtractor.java:44)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.getCurrentRowValue(JdbcValuesResultSetImpl.java:387)
+	at org.hibernate.sql.results.internal.RowProcessingStateStandardImpl.getJdbcValue(RowProcessingStateStandardImpl.java:152)
+	at org.hibernate.sql.results.graph.basic.BasicResultAssembler.extractRawValue(BasicResultAssembler.java:54)
+	at org.hibernate.sql.results.graph.basic.BasicResultAssembler.assemble(BasicResultAssembler.java:60)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.extractConcreteTypeStateValues(EntityInitializerImpl.java:1607)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeEntityInstance(EntityInitializerImpl.java:1333)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeInstance(EntityInitializerImpl.java:1312)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeInstance(EntityInitializerImpl.java:97)
+	at org.hibernate.sql.results.internal.StandardRowReader.coordinateInitializers(StandardRowReader.java:244)
+	at org.hibernate.sql.results.internal.StandardRowReader.readRow(StandardRowReader.java:141)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.read(ListResultsConsumer.java:249)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.consume(ListResultsConsumer.java:201)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.consume(ListResultsConsumer.java:35)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:224)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:102)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:91)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:165)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:149)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:439)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:359)
+	at org.hibernate.query.sqm.internal.QuerySqmImpl.doList(QuerySqmImpl.java:380)
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:143)
+	at org.hibernate.query.Query.getResultList(Query.java:120)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$CollectionExecution.doExecute(JpaQueryExecution.java:130)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:93)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:160)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:148)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:170)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:170)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:149)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:136)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223)
+	at jdk.proxy4/jdk.proxy4.$Proxy129.findByTxnId(Unknown Source)
+	at com.npci.UPISim.service.TransactionLogService.getLogsForTxn(TransactionLogService.java:42)
+	at com.npci.UPISim.controller.TransactionLogController.getLogs(TransactionLogController.java:31)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-17 18:14:30 [http-nio-8081-exec-4] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 0, SQLState: 22003
+2025-09-17 18:14:30 [http-nio-8081-exec-4] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+2025-09-17 18:14:30 [http-nio-8081-exec-4] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.dao.DataIntegrityViolationException: Could not extract column [5] from JDBC ResultSet [Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>] [n/a]; SQL [n/a]] with root cause
+org.postgresql.util.PSQLException: Bad value for type long : <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-17T17:41:05.636920100+05:30" orgId="159057" msgId="PYE07a0765234a84f0189fa25be18ba3"/>
+    <Txn custRef="504518672843" id="PYR3aaae44329f1409daa1437cea1028ec9" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-09-17T17:41:05.640920500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="guru@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="900.0"/>
+    </Payer>
+    <Resp reqMsgId="UPIbb666510d1d24df8ab5cadc3f6af9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="kalai@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="900.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+	at org.postgresql.jdbc.PgResultSet.toLong(PgResultSet.java:3397)
+	at org.postgresql.jdbc.PgResultSet.getLong(PgResultSet.java:2635)
+	at org.postgresql.jdbc.PgResultSet.getClob(PgResultSet.java:509)
+	at com.zaxxer.hikari.pool.HikariProxyResultSet.getClob(HikariProxyResultSet.java)
+	at org.hibernate.type.descriptor.jdbc.ClobJdbcType$1.doExtract(ClobJdbcType.java:57)
+	at org.hibernate.type.descriptor.jdbc.BasicExtractor.extract(BasicExtractor.java:44)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.getCurrentRowValue(JdbcValuesResultSetImpl.java:387)
+	at org.hibernate.sql.results.internal.RowProcessingStateStandardImpl.getJdbcValue(RowProcessingStateStandardImpl.java:152)
+	at org.hibernate.sql.results.graph.basic.BasicResultAssembler.extractRawValue(BasicResultAssembler.java:54)
+	at org.hibernate.sql.results.graph.basic.BasicResultAssembler.assemble(BasicResultAssembler.java:60)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.extractConcreteTypeStateValues(EntityInitializerImpl.java:1607)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeEntityInstance(EntityInitializerImpl.java:1333)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeInstance(EntityInitializerImpl.java:1312)
+	at org.hibernate.sql.results.graph.entity.internal.EntityInitializerImpl.initializeInstance(EntityInitializerImpl.java:97)
+	at org.hibernate.sql.results.internal.StandardRowReader.coordinateInitializers(StandardRowReader.java:244)
+	at org.hibernate.sql.results.internal.StandardRowReader.readRow(StandardRowReader.java:141)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.read(ListResultsConsumer.java:249)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.consume(ListResultsConsumer.java:201)
+	at org.hibernate.sql.results.spi.ListResultsConsumer.consume(ListResultsConsumer.java:35)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:224)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:102)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:91)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:165)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:149)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:439)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:359)
+	at org.hibernate.query.sqm.internal.QuerySqmImpl.doList(QuerySqmImpl.java:380)
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:143)
+	at org.hibernate.query.Query.getResultList(Query.java:120)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution$CollectionExecution.doExecute(JpaQueryExecution.java:130)
+	at org.springframework.data.jpa.repository.query.JpaQueryExecution.execute(JpaQueryExecution.java:93)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.doExecute(AbstractJpaQuery.java:160)
+	at org.springframework.data.jpa.repository.query.AbstractJpaQuery.execute(AbstractJpaQuery.java:148)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.doInvoke(RepositoryMethodInvoker.java:170)
+	at org.springframework.data.repository.core.support.RepositoryMethodInvoker.invoke(RepositoryMethodInvoker.java:158)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.doInvoke(QueryExecutorMethodInterceptor.java:170)
+	at org.springframework.data.repository.core.support.QueryExecutorMethodInterceptor.invoke(QueryExecutorMethodInterceptor.java:149)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.projection.DefaultMethodInvokingMethodInterceptor.invoke(DefaultMethodInvokingMethodInterceptor.java:69)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.dao.support.PersistenceExceptionTranslationInterceptor.invoke(PersistenceExceptionTranslationInterceptor.java:138)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.data.jpa.repository.support.CrudMethodMetadataPostProcessor$CrudMethodMetadataPopulatingMethodInterceptor.invoke(CrudMethodMetadataPostProcessor.java:136)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223)
+	at jdk.proxy4/jdk.proxy4.$Proxy129.findByTxnId(Unknown Source)
+	at com.npci.UPISim.service.TransactionLogService.getLogsForTxn(TransactionLogService.java:42)
+	at com.npci.UPISim.controller.TransactionLogController.getLogs(TransactionLogController.java:31)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-17 18:19:46 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-17 18:19:46 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-09-17 18:19:46 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-17 18:19:46 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-09-17 18:19:46 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

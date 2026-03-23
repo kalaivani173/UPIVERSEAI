@@ -1,0 +1,439 @@
+import React, { useState } from 'react';
+import {
+  Server, Download, CheckSquare, RotateCcw, CheckCircle, Sparkles, Upload, ExternalLink, AlertCircle, Loader2
+} from 'lucide-react';
+import { useAppContext } from '../../context/AppContext';
+import { featureApi } from '../../services/api';
+import StreamingText from '../ui/StreamingText';
+import { AIThinkingBar } from '../ui/ProgressBar';
+import { SkeletonBlock } from '../ui/Skeleton';
+import { ConfettiOnMount } from '../ui/ConfettiCannon';
+
+/* ─── Phase colour map ─────────────────────────────────── */
+const PHASE_COLORS = {
+  'Phase 1': 'bg-blue-100 text-blue-700 border-blue-200',
+  'Phase 2': 'bg-purple-100 text-purple-700 border-purple-200',
+  'Phase 3': 'bg-amber-100 text-amber-700 border-amber-200',
+  'Phase 4': 'bg-green-100 text-green-700 border-green-200',
+};
+
+/* ─── Rich markdown viewer for deployment plan ─────────── */
+function DeploymentViewer({ content }) {
+  const [checkedItems, setCheckedItems] = useState({});
+  const toggleCheck = (key) => setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }));
+
+  if (!content) return null;
+  const lines = content.split('\n');
+  let checklistMode = false;
+
+  return (
+    <div className="space-y-1">
+      {lines.map((line, i) => {
+        if (line.startsWith('### ')) {
+          checklistMode = line.toLowerCase().includes('checklist');
+          return (
+            <h3 key={i} className="text-sm font-bold text-gray-900 mt-6 mb-2 flex items-center gap-2">
+              <span className="w-1 h-4 rounded-full flex-shrink-0" style={{ background: 'linear-gradient(180deg,#E8762C,#f59e0b)' }} />
+              {line.replace('### ', '')}
+            </h3>
+          );
+        }
+        if (line.startsWith('## ')) {
+          checklistMode = line.toLowerCase().includes('checklist');
+          const phaseKey = Object.keys(PHASE_COLORS).find(p => line.includes(p));
+          return (
+            <h2 key={i} className="text-base font-bold mt-8 mb-3 pb-2 border-b border-gray-200 flex items-center gap-2">
+              {phaseKey && (
+                <span className={`text-xs px-2 py-0.5 rounded-full font-semibold border ${PHASE_COLORS[phaseKey]}`}>{phaseKey}</span>
+              )}
+              <span className="text-gray-900">{line.replace('## ', '').replace(phaseKey || '', '').trim()}</span>
+            </h2>
+          );
+        }
+        if (line.startsWith('# '))
+          return <h1 key={i} className="text-xl font-bold text-gray-900 mb-5">{line.replace('# ', '')}</h1>;
+
+        if (checklistMode && (line.startsWith('- ') || line.startsWith('• ') || line.match(/^\d+\.\s/))) {
+          const text = line.replace(/^[-•\d.]\s*/, '').replace(/\*\*(.*?)\*\*/g, '$1');
+          const key  = `check-${i}`;
+          return (
+            <div
+              key={i}
+              onClick={() => toggleCheck(key)}
+              className={`flex items-start gap-3 p-2 rounded-lg cursor-pointer transition-all
+                ${checkedItems[key] ? 'bg-green-50 border border-green-100' : 'hover:bg-gray-50'}`}
+            >
+              <div className={`w-5 h-5 rounded border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition-all
+                ${checkedItems[key] ? 'bg-green-500 border-green-500' : 'border-gray-300 hover:border-brand-400'}`}>
+                {checkedItems[key] && <CheckCircle size={11} className="text-white" strokeWidth={3} />}
+              </div>
+              <span className={`text-sm transition-all ${checkedItems[key] ? 'text-gray-400 line-through' : 'text-gray-700'}`}>
+                {text}
+              </span>
+            </div>
+          );
+        }
+        if (line.startsWith('- ') || line.startsWith('• '))
+          return (
+            <div key={i} className="flex gap-2 ml-3 mb-1">
+              <span className="text-brand-400 flex-shrink-0 mt-0.5 text-xs">•</span>
+              <span className="text-sm text-gray-700">{line.replace(/^[-•]\s*/, '').replace(/\*\*(.*?)\*\*/g, '$1')}</span>
+            </div>
+          );
+        if (line.match(/^\d+\.\s/))
+          return (
+            <div key={i} className="flex gap-2 ml-3 mb-1">
+              <span className="text-brand-500 text-xs font-bold mt-0.5 flex-shrink-0 w-5">{line.match(/^\d+/)[0]}.</span>
+              <span className="text-sm text-gray-700">{line.replace(/^\d+\.\s*/, '').replace(/\*\*(.*?)\*\*/g, '$1')}</span>
+            </div>
+          );
+        if (line.includes('|') && line.trim().startsWith('|')) {
+          const cells = line.split('|').filter(c => c.trim()).filter(c => !c.match(/^[-\s]+$/));
+          if (!cells.length) return <div key={i} className="h-px bg-gray-100 my-1" />;
+          return (
+            <div key={i} className="flex gap-3 py-2 border-b border-gray-100 last:border-0">
+              {cells.map((c, j) => (
+                <span key={j} className={`text-xs flex-1 px-2 ${j === 0 ? 'font-medium text-gray-800' : 'text-gray-600'}`}>
+                  {c.trim().replace(/\*\*(.*?)\*\*/g, '$1')}
+                </span>
+              ))}
+            </div>
+          );
+        }
+        if (line.startsWith('**') && line.endsWith('**'))
+          return <p key={i} className="font-semibold text-gray-800 mt-4 mb-1">{line.replace(/\*\*/g, '')}</p>;
+        if (!line.trim() || line.startsWith('---')) return <div key={i} className="h-2" />;
+        return <p key={i} className="text-sm text-gray-700 leading-relaxed mb-1">{line.replace(/\*\*(.*?)\*\*/g, '$1')}</p>;
+      })}
+    </div>
+  );
+}
+
+/* ─── Thinking skeleton ─────────────────────────────────── */
+function DeploySkeleton({ featureName }) {
+  return (
+    <div className="max-w-5xl mx-auto px-4 py-10 fade-in-up">
+      <div className="text-center mb-8">
+        <div
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-4 border"
+          style={{ background: 'rgba(15,25,53,0.06)', borderColor: 'rgba(15,25,53,0.15)', color: '#0F1935' }}
+        >
+          <Server size={12} /> Generating Deployment Plan
+        </div>
+        <h2 className="text-2xl font-black text-gray-900 mb-2">Building Tech Deployment Plan</h2>
+        <p className="text-gray-500 text-sm max-w-md mx-auto">
+          Designing architecture, API specs, deployment phases, and go-live checklist for <strong>{featureName}</strong>.
+        </p>
+      </div>
+      <div className="glass-card mb-5">
+        <AIThinkingBar active />
+        <div className="mt-4 grid grid-cols-3 gap-3 text-xs text-gray-400">
+          {['Architecture Design', 'API Specifications', 'DB Schema', 'Deployment Phases', 'Go-Live Checklist', 'Rollback Plan'].map((t, i) => (
+            <div key={i} className="flex items-center gap-2 bg-gray-50 rounded-lg p-2.5 border border-gray-100">
+              <div className="w-1.5 h-1.5 rounded-full bg-gray-400 typing-dot" style={{ animationDelay: `${i * 0.2}s` }} />
+              <span>{t}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="glass-card">
+        <SkeletonBlock lines={8} />
+      </div>
+    </div>
+  );
+}
+
+/* ─── Main TechDeployment component ─────────────────────── */
+export default function TechDeployment({
+  featureName, deployment, isStreaming, loading, onGenerate, onProceed
+}) {
+  const FB = useAppContext();
+
+  const [exportStatus, setExportStatus]     = useState('idle'); // idle|loading|success|error
+  const [changeRequestId, setChangeRequestId] = useState(null);
+  const [exportError, setExportError]       = useState(null);
+
+  const handleDownload = () => {
+    const blob = new Blob([deployment], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${featureName.replace(/\s+/g, '-')}-deployment-plan.txt`;
+    a.click();
+  };
+
+  const handleExportToAgent = async () => {
+    setExportStatus('loading');
+    setExportError(null);
+    try {
+      const payload = {
+        featureName:        FB.featureName,
+        featureDescription: FB.featureDescription,
+        canvas:             FB.canvas         || {},
+        researchReport:     FB.researchReport || '',
+        comms:              FB.comms          || {},
+        guidelines:         FB.guidelines     || '',
+        deployment:         deployment        || '',
+        apiSpecs:           FB.apiSpecs       || '',
+        messageDumps:       FB.messageDumps   || '',
+        xsdSchema:          FB.xsdSchema      || '',
+        exportMode:         'manual',
+      };
+      const res = await featureApi.exportToAgent(payload);
+      if (res.data.success) {
+        setChangeRequestId(res.data.changeRequestId);
+        setExportStatus('success');
+      }
+    } catch (err) {
+      setExportStatus('error');
+      setExportError(err.response?.data?.detail || err.message || 'Unknown error');
+    }
+  };
+
+  const isComplete = deployment && !isStreaming;
+
+  /* Pure loading */
+  if (loading) return <DeploySkeleton featureName={featureName} />;
+
+  /* Not yet generated */
+  if (!deployment && !isStreaming) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-16 text-center fade-in-up">
+        <div
+          className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6"
+          style={{ background: 'linear-gradient(135deg,rgba(15,25,53,0.08),rgba(30,58,95,0.12))' }}
+        >
+          <Server size={36} className="text-gray-600" />
+        </div>
+        <div
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-4 border"
+          style={{ background: 'rgba(15,25,53,0.06)', borderColor: 'rgba(15,25,53,0.15)', color: '#0F1935' }}
+        >
+          <Sparkles size={11} /> Final Step
+        </div>
+        <h2 className="text-2xl font-black text-gray-900 mb-3">Tech Deployment Plan</h2>
+        <p className="text-gray-500 mb-8 max-w-md mx-auto">
+          Generate a complete technical deployment plan for <strong>{featureName}</strong>:
+          architecture, APIs, database changes, deployment phases, and go-live checklist.
+        </p>
+        <button
+          onClick={onGenerate}
+          className="inline-flex items-center gap-2 text-white font-semibold px-8 py-4 rounded-xl text-base transition-all hover:-translate-y-0.5"
+          style={{ background: 'linear-gradient(135deg,#0F1935,#1e3a5f)', boxShadow: '0 4px 20px rgba(15,25,53,0.4)' }}
+        >
+          <Server size={20} /> Generate Deployment Plan
+        </button>
+      </div>
+    );
+  }
+
+  /* Streaming */
+  if (isStreaming) {
+    return (
+      <div className="max-w-5xl mx-auto px-4 py-8 fade-in-up">
+        <div className="flex items-start justify-between mb-5">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <div className="w-2 h-2 rounded-full glow-pulse" style={{ background: '#E8762C' }} />
+              <span className="text-xs font-semibold text-gray-600 uppercase tracking-wider">Writing Deployment Plan</span>
+            </div>
+            <h2 className="text-2xl font-black text-gray-900">Tech Deployment Plan</h2>
+          </div>
+        </div>
+        <div className="glass-card mb-5">
+          <AIThinkingBar active />
+        </div>
+        <div className="glass-card">
+          <div className="flex items-center gap-3 pb-4 mb-4 border-b border-gray-100">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+              style={{ background: 'linear-gradient(135deg,#0F1935,#1e3a5f)' }}>
+              <Server size={14} className="text-white" />
+            </div>
+            <p className="font-bold text-gray-900 text-sm">Technical Deployment Document</p>
+          </div>
+          <div className="max-h-[55vh] overflow-y-auto">
+            <StreamingText text={deployment} isStreaming />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* Complete */
+  return (
+    <div className="max-w-5xl mx-auto px-4 py-8 fade-in-up">
+      {/* Confetti on first render of complete state */}
+      {isComplete && <ConfettiOnMount type="both" />}
+
+      {/* Header */}
+      <div className="flex items-start justify-between mb-6">
+        <div>
+          <div className="flex items-center gap-3 mb-1">
+            <Server size={22} className="text-gray-700" />
+            <h2 className="text-2xl font-black text-gray-900">Tech Deployment Plan</h2>
+            <span className="text-xs px-2.5 py-1 rounded-full bg-green-100 text-green-700 border border-green-200 font-semibold">Complete</span>
+          </div>
+          <p className="text-gray-500 text-sm">
+            <strong>{featureName}</strong> — Architecture, APIs, phases & go-live checklist.
+          </p>
+        </div>
+        <div className="flex gap-2 flex-wrap">
+          <button onClick={handleDownload} className="btn-secondary text-sm py-2">
+            <Download size={14} /> Download
+          </button>
+          <button onClick={onGenerate} className="btn-secondary text-sm py-2">
+            <RotateCcw size={14} /> Regenerate
+          </button>
+          {exportStatus === 'idle' && (
+            <button
+              onClick={handleExportToAgent}
+              className="flex items-center gap-2 text-sm font-bold text-white px-4 py-2 rounded-xl transition-opacity hover:opacity-90"
+              style={{ background: 'linear-gradient(135deg,#E8762C,#d4621a)' }}
+            >
+              <Upload size={14} /> Initiate Change Request
+            </button>
+          )}
+          {exportStatus === 'loading' && (
+            <div className="flex items-center gap-2 text-sm text-gray-500 font-medium px-4 py-2">
+              <Loader2 size={14} className="animate-spin" /> Creating CR…
+            </div>
+          )}
+          {exportStatus === 'success' && (
+            <div className="flex items-center gap-2 text-sm font-semibold px-3 py-2 rounded-xl bg-green-50 border border-green-200 text-green-700">
+              <CheckCircle size={14} className="text-green-600" />
+              {changeRequestId}
+            </div>
+          )}
+          {exportStatus === 'error' && (
+            <button
+              onClick={handleExportToAgent}
+              className="flex items-center gap-2 text-sm font-bold text-white px-4 py-2 rounded-xl"
+              style={{ background: '#ef4444' }}
+            >
+              <AlertCircle size={14} /> Retry CR
+            </button>
+          )}
+          <button onClick={onProceed} className="btn-primary text-sm py-2">
+            Next: Product Kit →
+          </button>
+        </div>
+      </div>
+
+      {/* Phase overview cards */}
+      <div className="grid grid-cols-4 gap-3 mb-5">
+        {[
+          { phase: 'Phase 1', label: 'Development', icon: '⚙️', color: 'bg-blue-50 border-blue-200' },
+          { phase: 'Phase 2', label: 'Testing',     icon: '🧪', color: 'bg-purple-50 border-purple-200' },
+          { phase: 'Phase 3', label: 'Pilot',        icon: '🚀', color: 'bg-amber-50 border-amber-200' },
+          { phase: 'Phase 4', label: 'Full Launch',  icon: '✅', color: 'bg-green-50 border-green-200' },
+        ].map(p => (
+          <div key={p.phase} className={`rounded-xl border p-4 text-center card-entrance ${p.color}`}>
+            <p className="text-2xl mb-1">{p.icon}</p>
+            <p className="text-xs font-bold text-gray-600">{p.phase}</p>
+            <p className="text-sm font-semibold text-gray-800">{p.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Checklist hint */}
+      <div className="flex items-center gap-2 mb-4 text-xs text-brand-700 bg-brand-50 border border-brand-100 rounded-xl px-3 py-2.5">
+        <CheckSquare size={14} className="text-brand-500 flex-shrink-0" />
+        <span>Checklist items are interactive — click to mark complete during deployment.</span>
+      </div>
+
+      {/* Main content */}
+      <div className="glass-card">
+        <div className="flex items-center gap-3 pb-4 mb-4 border-b border-gray-100">
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+            style={{ background: 'linear-gradient(135deg,#0F1935,#1e3a5f)' }}>
+            <Server size={14} className="text-white" />
+          </div>
+          <span className="font-bold text-gray-900 text-sm">Technical Deployment Document</span>
+          <span className="text-xs text-gray-400 ml-auto">{deployment.split(' ').length} words</span>
+        </div>
+        <div className="max-h-[65vh] overflow-y-auto">
+          <DeploymentViewer content={deployment} />
+        </div>
+      </div>
+
+      {/* Export to NPCI Agent Status */}
+      {exportStatus === 'success' && (
+        <div className="mt-6 rounded-2xl bg-green-50 border border-green-200 p-6 card-entrance">
+          <div className="flex items-start gap-4">
+            <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+              <CheckCircle size={20} className="text-green-600" />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-bold text-green-900 mb-1">✅ Exported to NPCI Agent</h3>
+              <p className="text-green-800 text-sm mb-3">
+                Change Request <strong>{changeRequestId}</strong> has been created and is awaiting Product Team approval.
+              </p>
+              <a
+                href={`http://localhost:8000/cr/${changeRequestId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-green-700 hover:text-green-900 font-semibold text-sm"
+              >
+                Open in NPCI Agent <ExternalLink size={14} />
+              </a>
+            </div>
+            <button
+              onClick={() => setExportStatus('idle')}
+              className="text-green-400 hover:text-green-600"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
+      {exportStatus === 'error' && (
+        <div className="mt-6 rounded-2xl bg-red-50 border border-red-200 p-6 card-entrance">
+          <div className="flex items-start gap-4">
+            <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+              <AlertCircle size={20} className="text-red-600" />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-bold text-red-900 mb-1">❌ Export Failed</h3>
+              <p className="text-red-800 text-sm mb-3">{exportError}</p>
+              <button
+                onClick={handleExportToAgent}
+                className="inline-flex items-center gap-2 text-red-700 hover:text-red-900 font-semibold text-sm bg-red-100 hover:bg-red-200 px-4 py-2 rounded-lg transition-all"
+              >
+                <Upload size={14} /> Retry Export
+              </button>
+            </div>
+            <button
+              onClick={() => setExportStatus('idle')}
+              className="text-red-400 hover:text-red-600"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* 🎉 Completion banner */}
+      <div
+        className="mt-6 rounded-2xl p-6 text-white text-center card-entrance"
+        style={{ background: 'linear-gradient(135deg,#0F1935,#1e3a5f,#E8762C)', backgroundSize: '200%', animation: 'gradientMove 6s ease infinite' }}
+      >
+        <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-3">
+          <Sparkles size={22} className="text-white" />
+        </div>
+        <h3 className="text-xl font-black mb-1">🎉 Product Build Framework Complete!</h3>
+        <p className="text-white/80 text-sm max-w-lg mx-auto">
+          <strong>{featureName}</strong> has been fully researched, canvassed, prototyped,
+          documented, compliance-checked, and deployment-planned. Ready to ship!
+        </p>
+        <div className="flex items-center justify-center flex-wrap gap-x-5 gap-y-1 mt-4 text-xs text-white/70">
+          <span>✅ Research</span>
+          <span>✅ Canvas</span>
+          <span>✅ Prototype</span>
+          <span>✅ Product Comms</span>
+          <span>✅ RBI Check</span>
+          <span>✅ Tech Plan</span>
+        </div>
+      </div>
+    </div>
+  );
+}

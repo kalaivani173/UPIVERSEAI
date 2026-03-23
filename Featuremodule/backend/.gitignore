@@ -1,0 +1,4 @@
+# Never commit these
+.env
+context-files/
+node_modules/

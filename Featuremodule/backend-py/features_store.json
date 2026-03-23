@@ -1,0 +1,246 @@
+{
+  "feat-20260321-ac2f5bb8": {
+    "id": "feat-20260321-ac2f5bb8",
+    "featureName": "UPI Tap & Pay",
+    "featureDescription": "NFC-based contactless UPI payments",
+    "currentStep": 3,
+    "completedSteps": [
+      1,
+      2
+    ],
+    "status": "In Progress",
+    "canvas": {
+      "feature": "Tap & Pay via NFC v2",
+      "need": "Faster checkout AND loyalty rewards"
+    },
+    "researchReport": "NFC payments growing 40% YoY",
+    "comms": null,
+    "guidelines": "",
+    "deployment": "",
+    "prototypeHtml": null,
+    "apiSpecs": "",
+    "messageDumps": "",
+    "xsdSchema": "",
+    "crId": null,
+    "crStatus": null,
+    "exportedAt": null,
+    "parentCrId": null,
+    "comments": [
+      {
+        "id": "7552f7ba",
+        "text": "Canvas looks good, needs pricing section review",
+        "createdAt": "2026-03-21T09:55:43.858470",
+        "author": "PM"
+      }
+    ],
+    "versionHistory": [
+      {
+        "version": 1,
+        "changedAt": "2026-03-21T09:55:35.408869",
+        "changedBy": "user",
+        "fields_changed": [
+          "feature",
+          "need"
+        ],
+        "snapshot": {
+          "feature": null,
+          "need": null
+        }
+      },
+      {
+        "version": 2,
+        "changedAt": "2026-03-21T09:55:44.354360",
+        "changedBy": "user",
+        "fields_changed": [
+          "feature",
+          "need"
+        ],
+        "snapshot": {
+          "feature": "Tap & Pay via NFC",
+          "need": "Merchants need faster checkout"
+        }
+      }
+    ],
+    "createdAt": "2026-03-21T09:55:34.905916",
+    "updatedAt": "2026-03-21T09:55:44.354360",
+    "tags": []
+  },
+  "feat-20260323-dfd4a581": {
+    "id": "feat-20260323-dfd4a581",
+    "featureName": "UPI Reserve PAy",
+    "featureDescription": "UPI Reserve Pay is a feature that allows users to reserve funds in their account for future payments, providing assurance of availability without needing to pay everything upfront.\nUsers can authorize a spending limit, and merchants can debit exact amounts automatically as services are delivered, eliminating payment timing mismatches. \n2\nThe funds are held securely until the service is completed, ensuring that customers do not face payment delays. \n1\nThis feature is particularly useful for e-commerce, prepaid services, and other scenarios where payment flexibility is critical. \n2\nUPI Reserve Pay also allows for extended fund holds, up to 90 days, and instant refunds for canceled transactions. \n2\n\nThis innovative payment method enhances customer experience and reduces payment failures, making it a valuable tool for both merchants and consumers.",
+    "currentStep": 2,
+    "completedSteps": [
+      1
+    ],
+    "status": "Draft",
+    "canvas": null,
+    "researchReport": "",
+    "comms": null,
+    "guidelines": "",
+    "deployment": "",
+    "prototypeHtml": null,
+    "apiSpecs": "",
+    "messageDumps": "",
+    "xsdSchema": "",
+    "crId": null,
+    "crStatus": null,
+    "exportedAt": null,
+    "parentCrId": null,
+    "comments": [],
+    "versionHistory": [],
+    "createdAt": "2026-03-23T10:46:14.839247",
+    "updatedAt": "2026-03-23T10:46:14.839247",
+    "tags": []
+  },
+  "feat-20260323-99d96b0c": {
+    "id": "feat-20260323-99d96b0c",
+    "featureName": "UPI reserve pay",
+    "featureDescription": "UPI Reserve Pay is a feature that allows users to reserve funds in their account for future payments, providing assurance of availability without needing to pay everything upfront.\nUsers can authorize a spending limit, and merchants can debit exact amounts automatically as services are delivered, eliminating payment timing mismatches. \n2\nThe funds are held securely until the service is completed, ensuring that customers do not face payment delays. \n1\nThis feature is particularly useful for e-commerce, prepaid services, and other scenarios where payment flexibility is critical.",
+    "currentStep": 4,
+    "completedSteps": [
+      1,
+      3,
+      6
+    ],
+    "status": "In Progress",
+    "canvas": {
+      "feature_summary": "UPI Reserve Pay allows users to set aside funds for future payments, ensuring that money is available when needed while enabling merchants to deduct amounts gradually as services are delivered. This flexibility helps customers avoid upfront payment challenges.",
+      "need_why": "The demand for payment flexibility and assurance is growing among users, especially in e-commerce and subscription services. Implementing this feature now positions UPI to meet customer needs and prevent them from switching to competitors.",
+      "need_differentiation": "This feature offers an exponential leap in user experience by introducing a system of authorized spending limits, distinguishing it from existing solutions like UPI Lite that do not address payment timing optimization.",
+      "need_delta_ux": "This feature can significantly improve user experience by relieving anxiety at checkout, which could potentially lead to increased transaction speeds and higher checkout completion rates — estimated to boost transactions by 20% in targeted segments.",
+      "need_cannibalize": "UPI Reserve Pay may compete with or complement features like UPI Lite and AutoPay, which provide simple transaction solutions but do not address the issue of timing and reserved funds for future payments.",
+      "need_if_not_built": "If UPI Reserve Pay is not built, there is a risk of losing users to competitors offering flexible payment solutions, leading to a decline in market share and significant missed revenue opportunities.",
+      "market_ecosystem_response": "PSPs and merchants are likely to respond positively to this feature, as it enhances the customer relationship. However, some late adopters may resist changes in their payment processing systems.",
+      "market_ecosystem_efforts": "Ecosystem participants would need to invest in integrating this feature into their existing platforms, including updates to payment processing systems and user education initiatives, which may require moderate development effort.",
+      "market_regulatory": "Expect the RBI and NPCI to adopt a supportive regulatory stance, provided UPI Reserve Pay aligns with existing guidelines, although some clarity may be sought through new circulars.",
+      "scalability_anchors": "To achieve mainstream adoption, demand among the large base of UPI users who frequently shop online or need subscription services will act as a demand-side anchor, while partnerships with major e-commerce platforms will ensure supply-side support.",
+      "scalability_impact": "In Year 1, it is projected that around 30 million users might adopt this feature, scaling to 75 million in Year 2 and 120 million by Year 3, with potential revenue uplift of ₹3,000 crores through additional transactions.",
+      "comms_tagline": "Reserve your funds, pay smoothly — anytime!",
+      "comms_value_prop": "UPI Reserve Pay ensures that customers can secure funds for future purchases while giving merchants the assurance of income as services are rendered.",
+      "comms_audience": "Primary target audience includes e-commerce customers and millennials, while the secondary audience encompasses merchants offering subscription and prepaid services.",
+      "validation_hypothesis": "Users will adopt UPI Reserve Pay if they can authorize a flexible spending limit and seamlessly complete transactions without upfront payments.",
+      "validation_metrics": "1) Adoption rate among target user segments; 2) Reduction in abandoned carts at checkout; 3) Average transaction value via UPI Reserve Pay.",
+      "validation_pilot": "Pilot with PhonePe and Google Pay in urban areas with high e-commerce transaction volume, targeting millennials and Gen Z users.",
+      "operations_risks": "Fraud risk from unauthorized debit requests; data privacy concerns regarding user financial details; operational legality ensuring compliance with RBI regulations.",
+      "operations_constraints": "Need for robust technology to ensure secure fund reservation; timeliness of regulatory approvals from RBI; cost of integration with existing systems.",
+      "operations_dependencies": "Integration with existing UPI APIs; collaboration with internal teams for development; potential need for RBI approvals; alignment with partner banks for debit authorization.",
+      "technical_apis": "New APIs for fund reservation and merchant debit; enhancement of existing UPI APIs to accommodate Reserve Pay functionality.",
+      "technical_architecture": "Extension of existing UPI flow to support fund reservation without causing disruptions to current transaction processes.",
+      "technical_effort": "M — estimated build timeline of 6 months.",
+      "timeline_phases": "Discovery (1 month) → Build (4 months) → Pilot (1 month) → Scale (1 month)",
+      "timeline_go_live": "Q2 2025",
+      "success_kpis": "1) User adoption rate of 30% within the first 6 months; 2) 15% increase in transaction volume in pilot geographies; 3) Reduction in payment-related complaints by 50%.",
+      "success_review_period": "First post-launch review to be conducted 3 months after go-live to assess adoption and operational stability."
+    },
+    "researchReport": "### RAG KNOWLEDGE BASE FINDINGS\n\n**NPCI Circulars:** None found in uploaded files.\n\n**RBI Guidelines:** None found in uploaded files.\n\n**Existing APIs:** None found in uploaded files.\n\n**Past Features:** None found in uploaded files.\n\n### MARKET ANALYSIS\n\nThe introduction of \"UPI Reserve Pay\" addresses a significant demand within several key user segments, including e-commerce customers, subscription-based service users, and millennials seeking payment flexibility. With over 350 million active UPI users, a substantial portion of which engage in regular online purchases (about 200 million), many would benefit from reserving funds for future payments, ensuring seamless transactions when services or products are delivered. \n\nIn the competitive landscape, while features such as UPI Lite and AutoPay provide certain payment ease, they do not address the timed payment optimization that \"Reserve Pay\" offers. The differentiation lies in the authorized spending limit, allowing merchants to debit funds progressively, thereby preventing user hesitance at checkout. Competitors such as PayPal’s “Pay Later” features and other fintech solutions signal a growing trend towards payment flexibility, indicating a ripe opportunity for UPI to establish a unique position.\n\nPartner interest in this feature will likely be high among major PSPs such as PhonePe, Google Pay, and Bharat Interface for Money (BHIM), as well as e-commerce platforms like Flipkart and Amazon, which could streamline their payment processes, increasing customer satisfaction and reducing cart abandonment rates.\n\n### NEED ASSESSMENT\n\nBuilding \"UPI Reserve Pay\" now capitalizes on the growing consumer demand for greater payment flexibility and immediate gratification associated with digital purchases. The opportunity cost of delaying this feature could lead to loss of relevance amid increasing competition.\n\nThis feature offers exponential improvements to user experience through a streamlined payment lifecycle, reducing user anxiety over payment timing mismatches. In contrast to existing offerings, which require upfront payment, “Reserve Pay” allows users to authorize budgets while improving merchant cash flow through timely payments.\n\nMoreover, while overlaps may arise with other UPI products, like AutoPay and UPI Lite, \"Reserve Pay\" distinctly contributes to user trust and satisfaction, reducing friction in user-to-merchant transactions.\n\nIf not implemented, UPI could face deteriorating customer retention rates, loss of market share to more versatile fintech offerings, and diminished ecosystem trust from participating banks and merchants that seek progressive solutions tailored to modern spending habits. The future of UPI adoption may hinge on leveraging such innovative features to maintain competitive relevance.\n\n---\n\n### REGULATORY & COMPLIANCE VIEW\n\n**Applicable RBI Regulations:**\nThe \"UPI Reserve Pay\" feature must adhere to the RBI’s Master Direction on Prepaid Payment Instruments (PPIs) (Reference: RBI/2017-18/149, DPSSC/115/10.27.00/2017-18). Specifically, compliance with the requirement for user onboarding, KYC norms (including ongoing due diligence), and limits on transactions (Internal guidelines to be followed as per the Master Directions).\n\n**Relevant NPCI Circulars:**\nWhile no specific NPCI circulars related to \"Reserve Pay\" were found, existing guidelines for UPI operations and features must be scrutinized. The guidelines for UPI transactions and amendments (circulated in 2017 and updated thereafter) encompass operational protocols all PSPs and member banks must adhere to during the implementation of new features.\n\n**New Regulatory Guidance Needed:**\nBefore launching \"UPI Reserve Pay,\" clear directives from both RBI and NPCI will be necessary to establish the nature of held funds, operational frameworks, and liability in cases of service delivery failures. Guidance on dispute resolution and customer engagement will also be essential.\n\n**Must-Have Compliances:**\n1. **PSPs**: Ensure robust KYC processes and monitor fund reserves to prevent misuse; implement real-time risk assessment tools.\n2. **Remitter Banks**: Adhere to guidelines for blocked funds and facilitate customer notifications regarding reserve amounts.\n3. **Beneficiary Banks**: Develop mechanisms for efficient fund debiting aligned with service completion timelines.\n4. **Merchants**: Maintain agreements and transparency regarding the reserving of funds and debit processes. \n\n### RISK ASSESSMENT\n\n**Fraud Risk:**\nThe Reserve Pay model can attract new attack vectors, such as fraudulent service authorizations or phishing attempts aiming to capture authorization credentials. Attackers may leverage service propositions to illicitly gain access to authorized debit limits.\n\n**Information Security Risk:**\nThis feature increases data exposure points, where sensitive user information and fund reserves could be targeted, necessitating advanced encryption measures and intrusion detection systems.\n\n**Legal Risk:**\nCurrent regulatory frameworks may not fully encapsulate liability scenarios stemming from disputes over reserved funds, delays in service delivery, or unauthorized debits. Legal clarifications on concurrent responsibilities must be established.\n\n**Data Privacy Risk:**\nUnder the Digital Personal Data Protection (DPDP) Act 2023, regulations concerning user consent for fund reservation and data sharing must be clearly defined to prevent unenforceable data practices.\n\n**2nd-Order Negative Effects:**\nThe feature could disrupt the traditional payment ecosystem, potentially leading to liquidity challenges for merchants due to delayed fund release. Additionally, the proliferation of non-compliance cases could strain regulatory bodies if not managed effectively.\n\n---\n\n## Analysis of Technical Feasibility: UPI Reserve Pay\n\n### SCALABILITY POTENTIAL\n**Demand-side and supply-side anchors:** The introduction of UPI Reserve Pay can significantly tap into the rapidly growing e-commerce sector, which alone is projected to surpass $200 billion by 2026 in India. This feature would appeal to consumers needing payment flexibility, while merchants (initially focusing on e-commerce platforms) can promote it to ensure customer commitment without immediate payment. Early adopter merchants like travel agencies, online subscription services, and food delivery platforms would be key supply-side partners.\n\n**Addressable user base estimates:**  \n**Year 1:** Targeting 10% of the 350 million active UPI users, estimating 35 million users.  \n**Year 2:** Growth to 20%, reaching 70 million users as awareness and adoption increase.  \n**Year 3:** Expanding to 30%, estimating 105 million users as more sectors implement this feature.  \n\n**Revenue opportunity:** Incremental transaction uplift occurs due to users transacting more frequently, resulting in an estimated 10% growth in UPI transactions. Additionally, fee revenue could arise from merchants paying a cost per reservation or transaction fees associated with debits, contributing to indirect monetization.\n\n**Existing UPI infrastructure capabilities:** The current UPI rails (NPCI switch, PSP apps, bank CBS) primarily support push transactions and can potentially accommodate Reserve Pay's requirements without extensive re-architecture. Adjustments would include new APIs for creating reservations, handling automatic debits, and adjusting PSP interfaces to reflect held funds.\n\n### VALIDATION STRATEGY\n**MVP approach:** The minimum viable version (MVP) should focus on a limited-use case, such as reserving funds for e-commerce transactions.\n\n**Key metrics:** \n1. User adoption rate exceeding 15% within the first quarter of the launch.\n2. Merchant satisfaction assessed by a Net Promoter Score (NPS) of 70+.\n3. Reduction in transaction failure rates to below 5% due to availability assurance.\n\n**Pilot design:** Select PSPs like PhonePe and Google Pay, launch in major urban geographies (e.g., Bangalore and Delhi) targeting tech-savvy and frequent online shoppers.\n\n### PRODUCT OPERATING MODEL\n**Success KPIs:**\n1. Achieve 1 million reserved payer accounts in the first six months.\n2. 90% of transactions must complete without complaints or delays.\n3. Ensure a minimum average transaction value retention of 15% over three years.\n\n**Grievance redressal:** Establish a dedicated helpline and support through PSP apps targeting friction points in transactions related to reservations and debits.\n\n**Day 0 automation requirements:** Automate hooks for fund reservations, notifications, and transaction completions all within the existing NPCI UPI switch framework.\n\n**SGF impact:** Initial assessments suggest a negligible increase in NPCI's Settlement Guarantee Fund exposure, as reserved funds would not impact transactional liquidity.\n\n**FRM impact:** New dynamics may introduce fraud vectors where users could exploit the reservation for “phantom purchases.” Enhancing the Fraud Risk Management system with behavioral analytics will be crucial.\n\n### PRICING & REVENUE MODEL\n**Fit within UPI zero-MDR framework:** UPI Reserve Pay could fit within the zero-MDR framework, implementing nominal transaction fees aimed at merchants rather than consumers.\n\n**3-year revenue projections:** \n- **Year 1:** $15 million (assuming moderate uptake in e-commerce).\n- **Year 2:** $25 million (increased adoption from more sectors).\n- **Year 3:** $40 million (widespread acceptance and additional transactions).\n\n**Market willingness to pay:** \n- **PSPs**: Open to subscriptions or per-reservation fees for integrating this feature.\n- **Merchants**: Willing to pay for guaranteed sales and customer assurances.\n- **End users**: Prefer free access but may accept small fees based on value proposition.\n\n**Revenue share model:** A feasible distribution may involve 50% of fees to NPCI, 30% to PSPs, and 20% to banks, encouraging collaboration while ensuring all parties benefit from the new service.\n\n---\n\n### API FEASIBILITY SNAPSHOT\n\n• **NPCI API fit:** Partial  \nThe UPI Reserve Pay feature can leverage existing APIs such as `ReqPay` for reserve creation and `ReqMandate` for authorization of spending limits. However, adjustments are required to accommodate fund allocation without immediate debit.\n\n• **UPISim fit:** EXTEND needed  \nWhile existing endpoints like `/upi/ReqPay` and `/upi/ReqMandate` serve basic payment functionalities, we need to extend these to manage reservations and authorize future debits automatically. A new endpoint for creating a fund reservation may be necessary.\n\n• **TransactionCoordinator:** New step needed  \nA new state, \"Reserve Funds,\" should be inserted after the `RespAuth` step to handle fund verification. This state will confirm that funds are set aside prior to service delivery.\n\n• **Key new Java classes needed:**  \n1) `ReserveController` - to manage reserve requests.  \n2) `ReserveService` - to implement business logic for handling fund reservations.  \n3) `ReserveDTO` - a Data Transfer Object to encapsulate reservation details (amount, expiry, etc.).\n\n• **Key new XML attributes needed:**  \n1) `<Reserve>` (parent)  \n   - `amount` (data type: numeric)\n   - `expiry` (data type: ISODateTime)\n   - `spendingLimit` (data type: numeric)\n\n• **Backward compatibility risk:** LOW  \nExisting transaction flows remain unchanged for regular payments and collections, thus minimizing disruptions to current UPI functionalities.### FEATURE SUMMARY\n\nUPI Reserve Pay allows users to lock in funds for future transactions, ensuring that when products or services are delivered, payments can be processed automatically and seamlessly. This feature targets frequent e-commerce shoppers, recurring subscription users, and millennials who value financial flexibility and assurance of fund availability for future purchases.\n\nThe business case for UPI Reserve Pay is robust. With over 350 million active UPI users, including approximately 200 million engaging in online shopping, this feature can significantly enhance user experience by guaranteeing smoother transactions. Additionally, the burgeoning e-commerce market in India, projected to exceed $200 billion by 2026, offers a prime opportunity to introduce this feature to both merchants and consumers, providing competitive differentiation and fostering user retention.\n\nRegulatory compliance is critical for UPI Reserve Pay, particularly in adhering to the RBI's Master Direction on Prepaid Payment Instruments (Reference: RBI/2017-18/149). It must ensure rigorous adherence to KYC norms and transaction limits per regulatory standards.\n\nTechnically, UPI Reserve Pay can partially utilize existing UPI APIs, such as `ReqPay` for creating reserves. However, modifications are necessary to enable fund allocation without immediate debits, signaling a need for careful integration into the current system.\n\n**CONDITIONAL GO:** Proceeding with UPI Reserve Pay is recommended, contingent upon refining technical aspects to align with regulatory requirements and ensuring seamless integration with existing APIs to unlock its full potential for users and merchants.",
+    "comms": null,
+    "guidelines": "**UPI Reserve Pay: Compliance Analysis**\n\n### 1. APPLICABLE RBI REGULATIONS\n\n1. **Master Direction on Digital Payment Security Controls (DPSS.CO.PD.No.1343/02.14.003/2018-19)**  \n   - **Applies**: Requires strong security controls for digital payments, including transaction monitoring and consumer data protection.  \n   - **Compliance Status**: AMBER. Actions needed for ensuring robust transaction monitoring specific to \"reserve\" functionality.\n\n2. **RBI's Master Direction on Prepaid Payment Instruments (PPIs) (DPSS.CO.PD.No.1164/02.14.006/2017-18)**  \n   - **Applies**: As this relates to reserving and holding funds, guidelines around PPIs could be applicable for ensuring funds are held securely.  \n   - **Compliance Status**: GREEN. Ensure mechanisms for fund blocking without immediate settlement comply with PPI guidelines.\n\n3. **RBI Circular on Know Your Customer (KYC) (RBI/DBR/2015-16/18 DBR.AML.BC.No.81/14.01.001/2015-16)**  \n   - **Applies**: Requires full KYC compliance for users, particularly in scenarios involving fund blocking.  \n   - **Compliance Status**: AMBER. Ensure all user accounts utilizing Reserve Pay are KYC compliant.\n\n### 2. APPLICABLE NPCI CIRCULARS & GUIDELINES\n\n1. **NPCI Circular on UPI Operational and Technical Guidelines**  \n   - **Key Requirement**: Ensure all changes to UPI processes meet operational performance metrics and technical guidelines.  \n   - **Actions Needed**: Obtain NPCI approval on API changes for Reserve Pay, ensure uptime and reliability metrics are met.\n\n2. **NPCI Circular on Data Sharing and Usage**  \n   - **Key Requirement**: Restrictions on data sharing and conditions required for data use within the UPI environment.  \n   - **Actions Needed**: Ensure Reserve Pay data is only used as per guidelines, and there are explicit protocols for data usage.\n\n### 3. DATA PROTECTION & PRIVACY\n\n- **DPDP Act 2023**: Ensure explicit user consent is obtained for any data usage related to \"reserve\" functionality.\n- **Data Localization**: All Reserve Pay data must be stored within India's borders.\n- **Consent Requirements**: Obtain clear consent for holding funds and authorizing spending limits.\n- **Retention Obligations**: Define retention period for transaction records, ensuring compliance with DPDP Act.\n\n### 4. SECURITY REQUIREMENTS\n\n- **PCI DSS**: Ensure compliance for data encryption and protection of cardholder data (if applicable).\n- **IS Audit**: Undergo regular information security audit specific to Reserve Pay system enhancements.\n- **2FA**: Implement mandatory two-factor authentication for Reserve Pay transactions.\n- **Device Binding**: Secure device binding to prevent unauthorized access.\n- **Transaction Monitoring**: Integrate real-time transaction monitoring to detect and prevent anomalies related to fund reservation and release.\n\n### 5. CONSUMER PROTECTION\n\n- **Disclosure Requirements**: Clear information on Reserve Pay terms and conditions should be presented before user opt-in.\n- **Grievance Redressal**: Establish a dedicated grievance redressal mechanism, ensuring prompt response and resolution.\n- **Reversal Rights**: Clearly define reversal rights and ensure users can cancel reservations per industry standards.\n\n### 6. COMPLIANCE TIMELINE & ACTIONS\n\n| Action Item                        | Responsible Party | Deadline       | Priority |\n|------------------------------------|-------------------|----------------|----------|\n| Align with RBI KYC direction       | Compliance Team   | 30 days        | High     |\n| Obtain NPCI API approval           | Tech Team         | 15 days        | High     |\n| Conduct IS Audit                   | Security Team     | 45 days        | Medium   |\n| User consent design and execution  | Legal/UX Teams    | 20 days        | High     |\n| Set up support for grievance redressal | Customer Service Team | 30 days | Medium   |\n\n### 7. REGULATORY RISK RATING\n\n- **Overall Risk Rating**: MEDIUM. Justification: While the concept holds potential, the implementation complexities and need for strong compliance in data protection and security measures present moderate risk.\n\n### 8. TOP 5 PRE-LAUNCH ACTIONS\n\n1. **Finalize NPCI API Compliance**: Ensure technical and operational compliance with NPCI guidelines, focusing on new Reserve Pay functionalities.\n2. **Strengthen Security Protocols**: Ensure robust mechanisms are in place for 2FA, encryption, and transaction monitoring through exhaustive testing.\n3. **KYC Compliance Review**: Conduct in-depth KYC checks for customer accounts using Reserve Pay to avoid regulatory lapses.\n4. **Draft and Display User Terms**: Clearly document and simplify disclosure of terms regarding fund reservation to users at enrollment.\n5. **Establish Customer Support Channels**: Set up a comprehensive support structure for user queries and issue resolution, aligned with consumer protection requirements.\n\nThis comprehensive compliance review sets a robust path for the successful and compliant launch of the UPI Reserve Pay feature.",
+    "deployment": "",
+    "prototypeHtml": null,
+    "apiSpecs": "",
+    "messageDumps": "",
+    "xsdSchema": "",
+    "crId": null,
+    "crStatus": null,
+    "exportedAt": null,
+    "parentCrId": null,
+    "comments": [],
+    "versionHistory": [
+      {
+        "version": 1,
+        "changedAt": "2026-03-23T10:49:04.125900",
+        "changedBy": "user",
+        "fields_changed": [
+          "feature_summary",
+          "need_why",
+          "need_differentiation",
+          "need_delta_ux",
+          "need_cannibalize",
+          "need_if_not_built",
+          "market_ecosystem_response",
+          "market_ecosystem_efforts",
+          "market_regulatory",
+          "scalability_anchors",
+          "scalability_impact",
+          "comms_tagline",
+          "comms_value_prop",
+          "comms_audience",
+          "validation_hypothesis",
+          "validation_metrics",
+          "validation_pilot",
+          "operations_risks",
+          "operations_constraints",
+          "operations_dependencies",
+          "technical_apis",
+          "technical_architecture",
+          "technical_effort",
+          "timeline_phases",
+          "timeline_go_live",
+          "success_kpis",
+          "success_review_period"
+        ],
+        "snapshot": {
+          "feature_summary": null,
+          "need_why": null,
+          "need_differentiation": null,
+          "need_delta_ux": null,
+          "need_cannibalize": null,
+          "need_if_not_built": null,
+          "market_ecosystem_response": null,
+          "market_ecosystem_efforts": null,
+          "market_regulatory": null,
+          "scalability_anchors": null,
+          "scalability_impact": null,
+          "comms_tagline": null,
+          "comms_value_prop": null,
+          "comms_audience": null,
+          "validation_hypothesis": null,
+          "validation_metrics": null,
+          "validation_pilot": null,
+          "operations_risks": null,
+          "operations_constraints": null,
+          "operations_dependencies": null,
+          "technical_apis": null,
+          "technical_architecture": null,
+          "technical_effort": null,
+          "timeline_phases": null,
+          "timeline_go_live": null,
+          "success_kpis": null,
+          "success_review_period": null
+        }
+      }
+    ],
+    "createdAt": "2026-03-23T10:47:56.428602",
+    "updatedAt": "2026-03-23T11:06:53.337801",
+    "tags": []
+  },
+  "feat-20260323-835518c3": {
+    "id": "feat-20260323-835518c3",
+    "featureName": "UPI Reserve PAy",
+    "featureDescription": "UPI Reserve Pay is a feature that allows users to reserve funds in their account for future payments, providing assurance of availability without needing to pay everything upfront.\nUsers can authorize a spending limit, and merchants can debit exact amounts automatically as services are delivered, eliminating payment timing mismatches. \n2\nThe funds are held securely until the service is completed, ensuring that customers do not face payment delays. \n1\nThis feature is particularly useful for e-commerce, prepaid services, and other scenarios where payment flexibility is critical. \n2\nUPI Reserve Pay also allows for extended fund holds, up to 90 days, and instant refunds for canceled transactions. \n2\n\nThis innovative payment method enhances customer experience and reduces payment failures, making it a valuable tool for both merchants and consumers.\n\n\n5 Sources",
+    "currentStep": 3,
+    "completedSteps": [
+      1
+    ],
+    "status": "Draft",
+    "canvas": null,
+    "researchReport": "",
+    "comms": null,
+    "guidelines": "",
+    "deployment": "",
+    "prototypeHtml": null,
+    "apiSpecs": "",
+    "messageDumps": "",
+    "xsdSchema": "",
+    "crId": null,
+    "crStatus": null,
+    "exportedAt": null,
+    "parentCrId": null,
+    "comments": [],
+    "versionHistory": [],
+    "createdAt": "2026-03-23T11:32:27.391527",
+    "updatedAt": "2026-03-23T11:32:27.391527",
+    "tags": []
+  }
+}

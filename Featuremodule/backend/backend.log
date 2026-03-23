@@ -1,0 +1,11 @@
+
+   📂 Loading 1 context file(s):
+(node:25736) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+      ✅ upi-mandate-deep-knowledge.txt (8000 chars)
+
+🚀 Product Build Framework Backend running on port 3001
+   AI Provider  : OpenAI (gpt-4o)
+   Context files: 8154 chars loaded
+   Health check : http://localhost:3001/api/health
+

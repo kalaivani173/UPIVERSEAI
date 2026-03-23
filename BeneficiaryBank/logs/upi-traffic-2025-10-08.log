@@ -1,0 +1,1878 @@
+2025-10-08 15:09:29.237 INBOUND [PYR98d877cef4f445e2b2f1a1a9bb943e3b] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:09:28.4709001+05:30" orgId="ACC101" msgId="PYR6bcd410031f44b979c99bdcfadc93"/>
+    <Txn custRef="504518672843" id="PYR98d877cef4f445e2b2f1a1a9bb943e3b" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T15:09:28.4728976+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="kalai@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="10.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="toshu@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="10.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:09:29.489 INBOUND [PYR98d877cef4f445e2b2f1a1a9bb943e3b] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:09:28.4709001+05:30" orgId="ACC101" msgId="PYR6bcd410031f44b979c99bdcfadc93"/>
+    <Txn custRef="504518672843" id="PYR98d877cef4f445e2b2f1a1a9bb943e3b" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T15:09:28.4728976+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="kalai@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="10.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="toshu@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="10.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:09:29.528 ACK [PYR98d877cef4f445e2b2f1a1a9bb943e3b] URI=/upi/ReqPay/2.0/urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="ReqPay" reqMsgId="PYR6bcd410031f44b979c99bdcfadc93" ts="2025-10-08T15:09:29.5257646+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:09:30.165 OUTBOUND [PYR98d877cef4f445e2b2f1a1a9bb943e3b] API=ReqAuthDetails, URL=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:09:29.5057775+05:30" orgId="NPCI" msgId="UPI39cb0a9f078e40eba62366eee4ded"/>
+    <Txn custRef="504518672843" id="PYR98d877cef4f445e2b2f1a1a9bb943e3b" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T15:09:28.4728976+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="kalai@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="10.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="toshu@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="10.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqAuthDetails>
+
+2025-10-08 15:09:30.171 ACK [PYR98d877cef4f445e2b2f1a1a9bb943e3b] URI=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ns2:Ack xmlns:ns2="http://npci.org/upi/schema/" api="ReqAuthDetails" reqMsgId="UPI39cb0a9f078e40eba62366eee4ded" ts="2025-10-08T15:09:30.124171+05:30"/>
+2025-10-08 15:09:30.381 INBOUND [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] API=RespAuthDetails, URI=/upi/RespAuthDetails/2.0/urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:09:30.126166800+05:30" orgId="157777" msgId="PYE1bd61c3d528a482abd99a7977bd04"/>
+    <Txn custRef="504518672843" id="PYR98d877cef4f445e2b2f1a1a9bb943e3b" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T15:09:30.128167300+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="kalai@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="10.0"/>
+    </Payer>
+    <Resp reqMsgId="UPI39cb0a9f078e40eba62366eee4ded" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="toshu@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="10.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+
+2025-10-08 15:09:30.393 ACK [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] URI=/upi/RespAuthDetails/2.0/urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespAuthDetails" reqMsgId="UPI39cb0a9f078e40eba62366eee4ded" ts="2025-10-08T15:09:30.3918044+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:09:30.412 OUTBOUND [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] API=ReqPayDebit, URL=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-1f0cd52e-4062-405a-834d-2b7a8aa8981f"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="CURRENT"/>
+            <Detail name="IFSC" value="AABF0000460"/>
+            <Detail name="ACNUM" value="0460102000009621"/>
+        </Ac>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:09:30.928 ACK [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] URI=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-1f0cd52e-4062-405a-834d-2b7a8aa8981f" ts="2025-10-08T15:09:30.863499900+05:30"/>
+2025-10-08 15:09:31.357 INBOUND [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:09:30.869077300+05:30" orgId="159999" msgId="REM85dbe9eb40334f47a02a13d0ae771"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-1f0cd52e-4062-405a-834d-2b7a8aa8981f" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="333247" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 15:09:31.365 ACK [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-1f0cd52e-4062-405a-834d-2b7a8aa8981f" ts="2025-10-08T15:09:31.3620869+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:09:31.388 OUTBOUND [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] API=ReqPayCredit, URL=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-f4a02c9f-d22a-49ca-8d9d-9a15d96bec0f"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="0460102000009621" type="ACCOUNT" verifiedName="95994863"/>
+            <Rating verifiedAddress="TRUE"/>
+        </Info>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Info>
+                <Identity id="0008104000461696" type="ACCOUNT" verifiedName="80180546"/>
+                <Rating verifiedAddress="TRUE"/>
+            </Info>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:09:31.997 ACK [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] URI=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-f4a02c9f-d22a-49ca-8d9d-9a15d96bec0f" ts="2025-10-08T15:09:31.941015+05:30"/>
+2025-10-08 15:09:32.198 INBOUND [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:09:31.943963+05:30" orgId="159057" msgId="REM603f41e9075547c7bcce044930100"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-f4a02c9f-d22a-49ca-8d9d-9a15d96bec0f" result="SUCCESS">
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 15:09:32.205 ACK [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-f4a02c9f-d22a-49ca-8d9d-9a15d96bec0f" ts="2025-10-08T15:09:32.2046992+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:09:32.212 OUTBOUND [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] API=FinalRespPay, URL=http://localhost:8080/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:09:30.869077300+05:30" orgId="159999" msgId="REM85dbe9eb40334f47a02a13d0ae771"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-1f0cd52e-4062-405a-834d-2b7a8aa8981f" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="333247" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 15:09:32.373 ACK [urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b] URI=http://localhost:8080/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR98d877cef4f445e2b2f1a1a9bb943e3b
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="RespPay" reqMsgId="MSG-1f0cd52e-4062-405a-834d-2b7a8aa8981f" ts="2025-10-08T15:09:32.3660517+05:30"/>
+2025-10-08 15:37:18.998 INBOUND [PYRedd46db2bd854bd48ac34ed5d4243d49] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:37:18.6846547+05:30" orgId="ACC101" msgId="PYR419d7a8ad0ef4b0e800b258080432"/>
+    <Txn custRef="504518672843" id="PYRedd46db2bd854bd48ac34ed5d4243d49" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T15:37:18.6856965+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="21.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="21.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:37:19.129 INBOUND [PYRedd46db2bd854bd48ac34ed5d4243d49] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:37:18.6846547+05:30" orgId="ACC101" msgId="PYR419d7a8ad0ef4b0e800b258080432"/>
+    <Txn custRef="504518672843" id="PYRedd46db2bd854bd48ac34ed5d4243d49" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T15:37:18.6856965+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="21.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="21.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:37:19.150 ACK [PYRedd46db2bd854bd48ac34ed5d4243d49] URI=/upi/ReqPay/2.0/urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="ReqPay" reqMsgId="PYR419d7a8ad0ef4b0e800b258080432" ts="2025-10-08T15:37:19.1489827+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:37:19.262 OUTBOUND [PYRedd46db2bd854bd48ac34ed5d4243d49] API=ReqAuthDetails, URL=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:37:19.1375198+05:30" orgId="NPCI" msgId="UPI1b0756b829bc487aa787de6d89249"/>
+    <Txn custRef="504518672843" id="PYRedd46db2bd854bd48ac34ed5d4243d49" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T15:37:18.6856965+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="21.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="21.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqAuthDetails>
+
+2025-10-08 15:37:19.270 ACK [PYRedd46db2bd854bd48ac34ed5d4243d49] URI=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ns2:Ack xmlns:ns2="http://npci.org/upi/schema/" api="ReqAuthDetails" reqMsgId="UPI1b0756b829bc487aa787de6d89249" ts="2025-10-08T15:37:19.252511500+05:30"/>
+2025-10-08 15:37:19.323 INBOUND [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] API=RespAuthDetails, URI=/upi/RespAuthDetails/2.0/urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:37:19.252511500+05:30" orgId="157777" msgId="PYE5b0cb4e60fc04c4abe50d34db1f68"/>
+    <Txn custRef="504518672843" id="PYRedd46db2bd854bd48ac34ed5d4243d49" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T15:37:19.253638800+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="21.0"/>
+    </Payer>
+    <Resp reqMsgId="UPI1b0756b829bc487aa787de6d89249" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="21.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+
+2025-10-08 15:37:19.334 ACK [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] URI=/upi/RespAuthDetails/2.0/urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespAuthDetails" reqMsgId="UPI1b0756b829bc487aa787de6d89249" ts="2025-10-08T15:37:19.3319126+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:37:19.371 OUTBOUND [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] API=ReqPayDebit, URL=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-17cff89d-3c37-4e93-8518-8fa66686b0d9"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="CURRENT"/>
+            <Detail name="IFSC" value="AABF0000460"/>
+            <Detail name="ACNUM" value="0460102000009621"/>
+        </Ac>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:37:19.384 ACK [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] URI=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-17cff89d-3c37-4e93-8518-8fa66686b0d9" ts="2025-10-08T15:37:19.382021200+05:30"/>
+2025-10-08 15:37:19.418 INBOUND [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:37:19.383020+05:30" orgId="159999" msgId="REMf7bbf219f5f84629a66878b218cce"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-17cff89d-3c37-4e93-8518-8fa66686b0d9" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="665411" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 15:37:19.423 ACK [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-17cff89d-3c37-4e93-8518-8fa66686b0d9" ts="2025-10-08T15:37:19.4216551+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:37:19.431 OUTBOUND [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] API=ReqPayCredit, URL=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-623b8a8f-3441-48c7-8874-04688dbef76c"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="0460102000009621" type="ACCOUNT" verifiedName="95994863"/>
+            <Rating verifiedAddress="TRUE"/>
+        </Info>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Info>
+                <Identity id="0008104000461696" type="ACCOUNT" verifiedName="80180546"/>
+                <Rating verifiedAddress="TRUE"/>
+            </Info>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:37:19.443 ACK [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] URI=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-623b8a8f-3441-48c7-8874-04688dbef76c" ts="2025-10-08T15:37:19.442933200+05:30"/>
+2025-10-08 15:37:19.464 INBOUND [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:37:19.442933200+05:30" orgId="159057" msgId="REM2eae8073e33d4f36b4ae58d6502d2"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-623b8a8f-3441-48c7-8874-04688dbef76c" result="SUCCESS">
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 15:37:19.469 ACK [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-623b8a8f-3441-48c7-8874-04688dbef76c" ts="2025-10-08T15:37:19.4674086+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:37:19.474 OUTBOUND [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] API=FinalRespPay, URL=http://localhost:8080/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:37:19.383020+05:30" orgId="159999" msgId="REMf7bbf219f5f84629a66878b218cce"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-17cff89d-3c37-4e93-8518-8fa66686b0d9" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="665411" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 15:37:19.485 ACK [urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49] URI=http://localhost:8080/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRedd46db2bd854bd48ac34ed5d4243d49
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="RespPay" reqMsgId="MSG-17cff89d-3c37-4e93-8518-8fa66686b0d9" ts="2025-10-08T15:37:19.4835891+05:30"/>
+2025-10-08 15:44:44.282 INBOUND [PYRc19e60f0ec9d4326a606a26044db5bae] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:44:44.0127054+05:30" orgId="ACC101" msgId="PYR62f5a9e1a56445c5add3ac9d46d82"/>
+    <Txn custRef="504518672843" id="PYRc19e60f0ec9d4326a606a26044db5bae" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T15:44:44.0127054+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="111.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="111.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:44:44.377 INBOUND [PYRc19e60f0ec9d4326a606a26044db5bae] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:44:44.0127054+05:30" orgId="ACC101" msgId="PYR62f5a9e1a56445c5add3ac9d46d82"/>
+    <Txn custRef="504518672843" id="PYRc19e60f0ec9d4326a606a26044db5bae" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T15:44:44.0127054+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="111.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="111.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:44:44.399 ACK [PYRc19e60f0ec9d4326a606a26044db5bae] URI=/upi/ReqPay/2.0/urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="ReqPay" reqMsgId="PYR62f5a9e1a56445c5add3ac9d46d82" ts="2025-10-08T15:44:44.3971656+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:44:44.489 OUTBOUND [PYRc19e60f0ec9d4326a606a26044db5bae] API=ReqAuthDetails, URL=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:44:44.3848217+05:30" orgId="NPCI" msgId="UPI841cb6f324e944d5b29431d1d70b4"/>
+    <Txn custRef="504518672843" id="PYRc19e60f0ec9d4326a606a26044db5bae" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T15:44:44.0127054+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="111.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="111.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqAuthDetails>
+
+2025-10-08 15:44:44.498 ACK [PYRc19e60f0ec9d4326a606a26044db5bae] URI=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ns2:Ack xmlns:ns2="http://npci.org/upi/schema/" api="ReqAuthDetails" reqMsgId="UPI841cb6f324e944d5b29431d1d70b4" ts="2025-10-08T15:44:44.483613800+05:30"/>
+2025-10-08 15:44:44.536 INBOUND [PYRc19e60f0ec9d4326a606a26044db5bae] API=RespAuthDetails, URI=/upi/RespAuthDetails/2.0/urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:44:44.484615700+05:30" orgId="157777" msgId="PYEd0025ee7ec024cf49ce973755b777"/>
+    <Txn custRef="504518672843" id="PYRc19e60f0ec9d4326a606a26044db5bae" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T15:44:44.484615700+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="111.0"/>
+    </Payer>
+    <Resp reqMsgId="UPI841cb6f324e944d5b29431d1d70b4" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="111.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+
+2025-10-08 15:44:44.550 ACK [PYRc19e60f0ec9d4326a606a26044db5bae] URI=/upi/RespAuthDetails/2.0/urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespAuthDetails" reqMsgId="UPI841cb6f324e944d5b29431d1d70b4" ts="2025-10-08T15:44:44.5472043+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:44:44.567 OUTBOUND [PYRc19e60f0ec9d4326a606a26044db5bae] API=ReqPayDebit, URL=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-3327e11d-cbc7-4d39-9317-1a00ffc4512b"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="CURRENT"/>
+            <Detail name="IFSC" value="AABF0000460"/>
+            <Detail name="ACNUM" value="0460102000009621"/>
+        </Ac>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:44:44.583 ACK [PYRc19e60f0ec9d4326a606a26044db5bae] URI=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-3327e11d-cbc7-4d39-9317-1a00ffc4512b" ts="2025-10-08T15:44:44.581584100+05:30"/>
+2025-10-08 15:44:44.619 INBOUND [PYRc19e60f0ec9d4326a606a26044db5bae] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:44:44.581584100+05:30" orgId="159999" msgId="REM25fa1cf4b99e47cb9dfcdae0bf79a"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-3327e11d-cbc7-4d39-9317-1a00ffc4512b" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="468625" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 15:44:44.628 ACK [PYRc19e60f0ec9d4326a606a26044db5bae] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-3327e11d-cbc7-4d39-9317-1a00ffc4512b" ts="2025-10-08T15:44:44.6272956+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:44:44.642 OUTBOUND [PYRc19e60f0ec9d4326a606a26044db5bae] API=ReqPayCredit, URL=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-b56f3820-d374-4989-99fa-8b2d855a5519"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="0460102000009621" type="ACCOUNT" verifiedName="95994863"/>
+            <Rating verifiedAddress="TRUE"/>
+        </Info>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Info>
+                <Identity id="0008104000461696" type="ACCOUNT" verifiedName="80180546"/>
+                <Rating verifiedAddress="TRUE"/>
+            </Info>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 15:44:44.663 ACK [PYRc19e60f0ec9d4326a606a26044db5bae] URI=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-b56f3820-d374-4989-99fa-8b2d855a5519" ts="2025-10-08T15:44:44.661087300+05:30"/>
+2025-10-08 15:44:44.688 INBOUND [PYRc19e60f0ec9d4326a606a26044db5bae] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:44:44.662262400+05:30" orgId="159057" msgId="REM917710be3de64261ae30c363534ef"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-b56f3820-d374-4989-99fa-8b2d855a5519" result="SUCCESS">
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 15:44:44.696 ACK [PYRc19e60f0ec9d4326a606a26044db5bae] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-b56f3820-d374-4989-99fa-8b2d855a5519" ts="2025-10-08T15:44:44.6950218+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 15:44:44.705 OUTBOUND [PYRc19e60f0ec9d4326a606a26044db5bae] API=FinalRespPay, URL=http://localhost:8080/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T15:44:44.581584100+05:30" orgId="159999" msgId="REM25fa1cf4b99e47cb9dfcdae0bf79a"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-3327e11d-cbc7-4d39-9317-1a00ffc4512b" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="468625" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 15:44:44.726 ACK [PYRc19e60f0ec9d4326a606a26044db5bae] URI=http://localhost:8080/upi/RespPay/2.0/urn:txnid:urn:txnid:PYRc19e60f0ec9d4326a606a26044db5bae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="RespPay" reqMsgId="MSG-3327e11d-cbc7-4d39-9317-1a00ffc4512b" ts="2025-10-08T15:44:44.7253444+05:30"/>
+2025-10-08 16:05:25.304 INBOUND [PYR54f76614f43a41a0bd799145d1bb2111] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:05:25.0748957+05:30" orgId="ACC101" msgId="PYR410ef79b606a4047aa92d1dcfa90e"/>
+    <Txn custRef="504518672843" id="PYR54f76614f43a41a0bd799145d1bb2111" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T16:05:25.0748957+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="10.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="10.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:05:25.397 INBOUND [PYR54f76614f43a41a0bd799145d1bb2111] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:05:25.0748957+05:30" orgId="ACC101" msgId="PYR410ef79b606a4047aa92d1dcfa90e"/>
+    <Txn custRef="504518672843" id="PYR54f76614f43a41a0bd799145d1bb2111" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T16:05:25.0748957+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="10.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="10.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:05:25.421 ACK [PYR54f76614f43a41a0bd799145d1bb2111] URI=/upi/ReqPay/2.0/urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="ReqPay" reqMsgId="PYR410ef79b606a4047aa92d1dcfa90e" ts="2025-10-08T16:05:25.4194687+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:05:25.519 OUTBOUND [PYR54f76614f43a41a0bd799145d1bb2111] API=ReqAuthDetails, URL=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:05:25.4065682+05:30" orgId="NPCI" msgId="UPI7955e79e78e14c9d8be1c99df28bb"/>
+    <Txn custRef="504518672843" id="PYR54f76614f43a41a0bd799145d1bb2111" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T16:05:25.0748957+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="10.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="10.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqAuthDetails>
+
+2025-10-08 16:05:25.528 ACK [PYR54f76614f43a41a0bd799145d1bb2111] URI=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ns2:Ack xmlns:ns2="http://npci.org/upi/schema/" api="ReqAuthDetails" reqMsgId="UPI7955e79e78e14c9d8be1c99df28bb" ts="2025-10-08T16:05:25.510151200+05:30"/>
+2025-10-08 16:05:25.588 INBOUND [PYR54f76614f43a41a0bd799145d1bb2111] API=RespAuthDetails, URI=/upi/RespAuthDetails/2.0/urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:05:25.511156800+05:30" orgId="157777" msgId="PYEa609cfd3dda94ed5845fe9cb4f38b"/>
+    <Txn custRef="504518672843" id="PYR54f76614f43a41a0bd799145d1bb2111" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T16:05:25.511156800+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="sasi@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="10.0"/>
+    </Payer>
+    <Resp reqMsgId="UPI7955e79e78e14c9d8be1c99df28bb" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="pran@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="10.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+
+2025-10-08 16:05:25.600 ACK [PYR54f76614f43a41a0bd799145d1bb2111] URI=/upi/RespAuthDetails/2.0/urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespAuthDetails" reqMsgId="UPI7955e79e78e14c9d8be1c99df28bb" ts="2025-10-08T16:05:25.5976273+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:05:25.618 OUTBOUND [PYR54f76614f43a41a0bd799145d1bb2111] API=ReqPayDebit, URL=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-3410abe5-8ae3-4c53-809e-b033ad2a8909"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="CURRENT"/>
+            <Detail name="IFSC" value="AABF0000460"/>
+            <Detail name="ACNUM" value="0460102000009621"/>
+        </Ac>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:05:25.635 ACK [PYR54f76614f43a41a0bd799145d1bb2111] URI=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-3410abe5-8ae3-4c53-809e-b033ad2a8909" ts="2025-10-08T16:05:25.633434400+05:30"/>
+2025-10-08 16:05:25.680 INBOUND [PYR54f76614f43a41a0bd799145d1bb2111] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:05:25.633434400+05:30" orgId="159999" msgId="REMb3dc4906fa4548ae9d3f5387e61ff"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-3410abe5-8ae3-4c53-809e-b033ad2a8909" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="866286" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 16:05:25.694 ACK [PYR54f76614f43a41a0bd799145d1bb2111] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-3410abe5-8ae3-4c53-809e-b033ad2a8909" ts="2025-10-08T16:05:25.6918909+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:05:25.714 OUTBOUND [PYR54f76614f43a41a0bd799145d1bb2111] API=ReqPayCredit, URL=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-2109a365-dff8-4c45-9075-966a6cf90a6a"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="0460102000009621" type="ACCOUNT" verifiedName="95994863"/>
+            <Rating verifiedAddress="TRUE"/>
+        </Info>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Info>
+                <Identity id="0008104000461696" type="ACCOUNT" verifiedName="80180546"/>
+                <Rating verifiedAddress="TRUE"/>
+            </Info>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:05:25.739 ACK [PYR54f76614f43a41a0bd799145d1bb2111] URI=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-2109a365-dff8-4c45-9075-966a6cf90a6a" ts="2025-10-08T16:05:25.736040400+05:30"/>
+2025-10-08 16:05:25.764 INBOUND [PYR54f76614f43a41a0bd799145d1bb2111] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:05:25.739037600+05:30" orgId="159057" msgId="REM1c1ed5efa05a4b81acc1269f36c0d"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-2109a365-dff8-4c45-9075-966a6cf90a6a" result="SUCCESS">
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 16:05:25.777 ACK [PYR54f76614f43a41a0bd799145d1bb2111] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-2109a365-dff8-4c45-9075-966a6cf90a6a" ts="2025-10-08T16:05:25.7744543+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:05:25.784 OUTBOUND [PYR54f76614f43a41a0bd799145d1bb2111] API=FinalRespPay, URL=http://localhost:8080/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:05:25.633434400+05:30" orgId="159999" msgId="REMb3dc4906fa4548ae9d3f5387e61ff"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-3410abe5-8ae3-4c53-809e-b033ad2a8909" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="866286" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 16:05:25.813 ACK [PYR54f76614f43a41a0bd799145d1bb2111] URI=http://localhost:8080/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR54f76614f43a41a0bd799145d1bb2111
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="RespPay" reqMsgId="MSG-3410abe5-8ae3-4c53-809e-b033ad2a8909" ts="2025-10-08T16:05:25.8104367+05:30"/>
+2025-10-08 16:12:16.284 INBOUND [PYR355bf15bfd404eaa9741cbb77d86ceae] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:12:15.8640531+05:30" orgId="ACC101" msgId="PYRdfcd88c927154e108f8815211e781"/>
+    <Txn custRef="504518672843" id="PYR355bf15bfd404eaa9741cbb77d86ceae" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T16:12:15.8640531+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="ss@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="aa@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:12:16.546 INBOUND [PYR355bf15bfd404eaa9741cbb77d86ceae] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:12:15.8640531+05:30" orgId="ACC101" msgId="PYRdfcd88c927154e108f8815211e781"/>
+    <Txn custRef="504518672843" id="PYR355bf15bfd404eaa9741cbb77d86ceae" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T16:12:15.8640531+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="ss@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="aa@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:12:16.566 ACK [PYR355bf15bfd404eaa9741cbb77d86ceae] URI=/upi/ReqPay/2.0/urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="ReqPay" reqMsgId="PYRdfcd88c927154e108f8815211e781" ts="2025-10-08T16:12:16.5640506+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:12:16.676 OUTBOUND [PYR355bf15bfd404eaa9741cbb77d86ceae] API=ReqAuthDetails, URL=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:12:16.553052+05:30" orgId="NPCI" msgId="UPI06187420fd33463d8d2352e0efff9"/>
+    <Txn custRef="504518672843" id="PYR355bf15bfd404eaa9741cbb77d86ceae" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T16:12:15.8640531+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="ss@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="aa@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqAuthDetails>
+
+2025-10-08 16:12:16.684 ACK [PYR355bf15bfd404eaa9741cbb77d86ceae] URI=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ns2:Ack xmlns:ns2="http://npci.org/upi/schema/" api="ReqAuthDetails" reqMsgId="UPI06187420fd33463d8d2352e0efff9" ts="2025-10-08T16:12:16.670414900+05:30"/>
+2025-10-08 16:12:16.713 INBOUND [PYR355bf15bfd404eaa9741cbb77d86ceae] API=RespAuthDetails, URI=/upi/RespAuthDetails/2.0/urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:12:16.671319500+05:30" orgId="157777" msgId="PYEbb8e1586af4c4ef8825e9ff186d96"/>
+    <Txn custRef="504518672843" id="PYR355bf15bfd404eaa9741cbb77d86ceae" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T16:12:16.671319500+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="ss@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Resp reqMsgId="UPI06187420fd33463d8d2352e0efff9" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="aa@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+
+2025-10-08 16:12:16.722 ACK [PYR355bf15bfd404eaa9741cbb77d86ceae] URI=/upi/RespAuthDetails/2.0/urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespAuthDetails" reqMsgId="UPI06187420fd33463d8d2352e0efff9" ts="2025-10-08T16:12:16.7201648+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:12:16.734 OUTBOUND [PYR355bf15bfd404eaa9741cbb77d86ceae] API=ReqPayDebit, URL=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-6840d49f-8bb5-4f63-979c-b4eedb07aedf"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="CURRENT"/>
+            <Detail name="IFSC" value="AABF0000460"/>
+            <Detail name="ACNUM" value="0460102000009621"/>
+        </Ac>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:12:16.747 ACK [PYR355bf15bfd404eaa9741cbb77d86ceae] URI=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-6840d49f-8bb5-4f63-979c-b4eedb07aedf" ts="2025-10-08T16:12:16.746064800+05:30"/>
+2025-10-08 16:12:16.778 INBOUND [PYR355bf15bfd404eaa9741cbb77d86ceae] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:12:16.746064800+05:30" orgId="159999" msgId="REM2b16d50be4704c419dde230b07918"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-6840d49f-8bb5-4f63-979c-b4eedb07aedf" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="476158" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 16:12:16.787 ACK [PYR355bf15bfd404eaa9741cbb77d86ceae] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-6840d49f-8bb5-4f63-979c-b4eedb07aedf" ts="2025-10-08T16:12:16.7857477+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:12:16.798 OUTBOUND [PYR355bf15bfd404eaa9741cbb77d86ceae] API=ReqPayCredit, URL=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-d86c5be7-7176-4d92-ab93-0d7423830380"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="0460102000009621" type="ACCOUNT" verifiedName="95994863"/>
+            <Rating verifiedAddress="TRUE"/>
+        </Info>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Info>
+                <Identity id="0008104000461696" type="ACCOUNT" verifiedName="80180546"/>
+                <Rating verifiedAddress="TRUE"/>
+            </Info>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:12:16.812 ACK [PYR355bf15bfd404eaa9741cbb77d86ceae] URI=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-d86c5be7-7176-4d92-ab93-0d7423830380" ts="2025-10-08T16:12:16.811649100+05:30"/>
+2025-10-08 16:12:16.830 INBOUND [PYR355bf15bfd404eaa9741cbb77d86ceae] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:12:16.811649100+05:30" orgId="159057" msgId="REM2dbd51844ab94d9ea32e8ea330fac"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-d86c5be7-7176-4d92-ab93-0d7423830380" result="SUCCESS">
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 16:12:16.838 ACK [PYR355bf15bfd404eaa9741cbb77d86ceae] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-d86c5be7-7176-4d92-ab93-0d7423830380" ts="2025-10-08T16:12:16.83665+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:12:16.841 OUTBOUND [PYR355bf15bfd404eaa9741cbb77d86ceae] API=FinalRespPay, URL=http://localhost:8080/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:12:16.746064800+05:30" orgId="159999" msgId="REM2b16d50be4704c419dde230b07918"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-6840d49f-8bb5-4f63-979c-b4eedb07aedf" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="476158" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 16:12:16.861 ACK [PYR355bf15bfd404eaa9741cbb77d86ceae] URI=http://localhost:8080/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR355bf15bfd404eaa9741cbb77d86ceae
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="RespPay" reqMsgId="MSG-6840d49f-8bb5-4f63-979c-b4eedb07aedf" ts="2025-10-08T16:12:16.8606496+05:30"/>
+2025-10-08 16:17:50.305 INBOUND [PYR3d56f1c6bdf64b89ab4af06a63e7590d] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:17:49.9670558+05:30" orgId="ACC101" msgId="PYR0949d669a335484997f0f14817f74"/>
+    <Txn custRef="504518672843" id="PYR3d56f1c6bdf64b89ab4af06a63e7590d" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T16:17:49.9670558+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="aa@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="11.33"/>
+    </Payer>
+    <Payees>
+        <Payee addr="ss@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="11.33"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:17:50.486 INBOUND [PYR3d56f1c6bdf64b89ab4af06a63e7590d] API=ReqPay, URI=/upi/ReqPay/2.0/urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:17:49.9670558+05:30" orgId="ACC101" msgId="PYR0949d669a335484997f0f14817f74"/>
+    <Txn custRef="504518672843" id="PYR3d56f1c6bdf64b89ab4af06a63e7590d" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" subType="PAY" ts="2025-10-08T16:17:49.9670558+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="aa@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="11.33"/>
+    </Payer>
+    <Payees>
+        <Payee addr="ss@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="11.33"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:17:50.509 ACK [PYR3d56f1c6bdf64b89ab4af06a63e7590d] URI=/upi/ReqPay/2.0/urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="ReqPay" reqMsgId="PYR0949d669a335484997f0f14817f74" ts="2025-10-08T16:17:50.5073903+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:17:50.605 OUTBOUND [PYR3d56f1c6bdf64b89ab4af06a63e7590d] API=ReqAuthDetails, URL=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:17:50.4935882+05:30" orgId="NPCI" msgId="UPI74351e90f7d34f02abf4a98b24924"/>
+    <Txn custRef="504518672843" id="PYR3d56f1c6bdf64b89ab4af06a63e7590d" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T16:17:49.9670558+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="aa@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Creds>
+            <Cred type="MPIN" subType="NPCI">
+                <Data code="NPCI" ki="202828">ravi123</Data>
+            </Cred>
+        </Creds>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="11.33"/>
+    </Payer>
+    <Payees>
+        <Payee addr="ss@pye" code="0000" name="Tester" seqNum="1" type="PERSON">
+            <Amount curr="INR" value="11.33"/>
+        </Payee>
+    </Payees>
+</ns2:ReqAuthDetails>
+
+2025-10-08 16:17:50.616 ACK [PYR3d56f1c6bdf64b89ab4af06a63e7590d] URI=http://localhost:8082/upi/ReqAuthDetails/2.0/urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><ns2:Ack xmlns:ns2="http://npci.org/upi/schema/" api="ReqAuthDetails" reqMsgId="UPI74351e90f7d34f02abf4a98b24924" ts="2025-10-08T16:17:50.599641300+05:30"/>
+2025-10-08 16:17:50.650 INBOUND [PYR3d56f1c6bdf64b89ab4af06a63e7590d] API=RespAuthDetails, URI=/upi/RespAuthDetails/2.0/urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespAuthDetails xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:17:50.600640300+05:30" orgId="157777" msgId="PYEf63f81bc55f3404f9f5c415759489"/>
+    <Txn custRef="504518672843" id="PYR3d56f1c6bdf64b89ab4af06a63e7590d" initiationMode="00" note="PR_4" purpose="00" refId="504518672843" refUrl="www.payer.com" ts="2025-10-08T16:17:50.600640300+05:30" type="PAY">
+        <RiskScores>
+            <Score provider="sp" type="TXNRISK" value="00030"/>
+            <Score provider="npci" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="aa@pyr" code="0000" name="ARUN PRAJAPATI" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="111111" type="ACCOUNT" verifiedName="Kamal"/>
+            <Rating verifiedAddress="True"/>
+        </Info>
+        <Device>
+            <Tag name="TYPE" value="MOB"/>
+            <Tag name="TELECOM" value="AIRTEL"/>
+            <Tag name="MOBILE" value="917208536035"/>
+            <Tag name="LOCATION" value="INDIA"/>
+            <Tag name="IP" value="10.25.205.68"/>
+            <Tag name="ID" value="977776efdc1718d7"/>
+            <Tag name="OS" value="Android9"/>
+            <Tag name="APP" value="com.upi.npci"/>
+            <Tag name="GEOCODE" value="91.9819,23.9404"/>
+            <Tag name="CAPABILITY" value="011001"/>
+        </Device>
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="SAVINGS"/>
+            <Detail name="ACNUM" value="1234566"/>
+            <Detail name="IFSC" value="AABF0000001"/>
+        </Ac>
+        <Amount curr="INR" value="11.33"/>
+    </Payer>
+    <Resp reqMsgId="UPI74351e90f7d34f02abf4a98b24924" result="SUCCESS"/>
+    <Payees>
+        <Payee addr="ss@pye" code="0000" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="223336"/>
+                <Detail name="IFSC" value="INDB0000001"/>
+            </Ac>
+            <Amount curr="INR" value="11.33"/>
+        </Payee>
+    </Payees>
+</ns2:RespAuthDetails>
+
+2025-10-08 16:17:50.660 ACK [PYR3d56f1c6bdf64b89ab4af06a63e7590d] URI=/upi/RespAuthDetails/2.0/urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespAuthDetails" reqMsgId="UPI74351e90f7d34f02abf4a98b24924" ts="2025-10-08T16:17:50.6586807+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:17:50.688 OUTBOUND [PYR3d56f1c6bdf64b89ab4af06a63e7590d] API=ReqPayDebit, URL=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-10e4a90a-fb59-4a88-9dbc-ad816c655714"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Ac addrType="ACCOUNT">
+            <Detail name="ACTYPE" value="CURRENT"/>
+            <Detail name="IFSC" value="AABF0000460"/>
+            <Detail name="ACNUM" value="0460102000009621"/>
+        </Ac>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:17:50.703 ACK [PYR3d56f1c6bdf64b89ab4af06a63e7590d] URI=http://localhost:8083/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-10e4a90a-fb59-4a88-9dbc-ad816c655714" ts="2025-10-08T16:17:50.701806100+05:30"/>
+2025-10-08 16:17:50.754 INBOUND [PYR3d56f1c6bdf64b89ab4af06a63e7590d] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:17:50.702804800+05:30" orgId="159999" msgId="REM7956eeac418f410dbada30746e4c8"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-10e4a90a-fb59-4a88-9dbc-ad816c655714" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="235714" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 16:17:50.767 ACK [PYR3d56f1c6bdf64b89ab4af06a63e7590d] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-10e4a90a-fb59-4a88-9dbc-ad816c655714" ts="2025-10-08T16:17:50.7648237+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:17:50.786 OUTBOUND [PYR3d56f1c6bdf64b89ab4af06a63e7590d] API=ReqPayCredit, URL=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:ReqPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-09-10T19:31:18+05:30" orgId="NPCI" msgId="MSG-0ac2da5c-09c6-4933-8d22-6c21262fcdc5"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Payer addr="rahoul555@idbibank" code="0000" name="95994863" seqNum="1" type="PERSON">
+        <Info>
+            <Identity id="0460102000009621" type="ACCOUNT" verifiedName="95994863"/>
+            <Rating verifiedAddress="TRUE"/>
+        </Info>
+        <Amount curr="INR" value="1.0"/>
+    </Payer>
+    <Payees>
+        <Payee addr="rahoul333@idbibank" code="0000" name="80180546" seqNum="1" type="PERSON">
+            <Ac addrType="ACCOUNT">
+                <Detail name="IFSC" value="IBKL0000694"/>
+                <Detail name="ACTYPE" value="SAVINGS"/>
+                <Detail name="ACNUM" value="0008104000461696"/>
+            </Ac>
+            <Info>
+                <Identity id="0008104000461696" type="ACCOUNT" verifiedName="80180546"/>
+                <Rating verifiedAddress="TRUE"/>
+            </Info>
+            <Amount curr="INR" value="1.0"/>
+        </Payee>
+    </Payees>
+</ns2:ReqPay>
+
+2025-10-08 16:17:50.803 ACK [PYR3d56f1c6bdf64b89ab4af06a63e7590d] URI=http://localhost:8084/upi/ReqPay/2.0/urn:txnid:urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="ReqPay" reqMsgId="MSG-0ac2da5c-09c6-4933-8d22-6c21262fcdc5" ts="2025-10-08T16:17:50.801453800+05:30"/>
+2025-10-08 16:17:50.823 INBOUND [PYR3d56f1c6bdf64b89ab4af06a63e7590d] API=RespPay, URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:17:50.802455400+05:30" orgId="159057" msgId="REM101013defcb54cd7a77d74f9fd196"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d" initiationMode="00" note="creditudir" purpose="00" refId="urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="CREDIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-0ac2da5c-09c6-4933-8d22-6c21262fcdc5" result="SUCCESS">
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 16:17:50.831 ACK [PYR3d56f1c6bdf64b89ab4af06a63e7590d] URI=/upi/RespPay/2.0/urn:txnid:urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:Ack api="RespPay" reqMsgId="MSG-0ac2da5c-09c6-4933-8d22-6c21262fcdc5" ts="2025-10-08T16:17:50.8308182+05:30" xmlns:ns2="http://npci.org/upi/schema/"/>
+
+2025-10-08 16:17:50.834 OUTBOUND [PYR3d56f1c6bdf64b89ab4af06a63e7590d] API=FinalRespPay, URL=http://localhost:8080/upi/RespPay/2.0/urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:RespPay xmlns:ns2="http://npci.org/upi/schema/">
+    <Head ver="2.0" ts="2025-10-08T16:17:50.702804800+05:30" orgId="159999" msgId="REM7956eeac418f410dbada30746e4c8"/>
+    <Txn custRef="525300299401" id="urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d" initiationMode="00" note="debit leg" purpose="00" refId="urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d" refUrl="http://idbi.in" subType="PAY" ts="2025-09-10T19:31:18+05:30" type="DEBIT">
+        <RiskScores>
+            <Score provider="psp1" type="TXNRISK" value="00030"/>
+        </RiskScores>
+    </Txn>
+    <Resp reqMsgId="MSG-10e4a90a-fb59-4a88-9dbc-ad816c655714" result="SUCCESS">
+        <Ref type="PAYER" seqNum="1" addr="rahoul555@idbibank" settAmount="1.0" settCurrency="INR" approvalNum="235714" respCode="00" regName="95994863" orgAmount="1.0" acNum="0460102000009621" code="0000" accType="CURRENT"/>
+        <Ref type="PAYEE" seqNum="1" addr="rahoul333@idbibank" settAmount="1.0" settCurrency="INR" respCode="BT" regName="80180546" orgAmount="1.0" acNum="0008104000461696" code="0000" accType="SAVINGS"/>
+    </Resp>
+</ns2:RespPay>
+
+2025-10-08 16:17:50.859 ACK [PYR3d56f1c6bdf64b89ab4af06a63e7590d] URI=http://localhost:8080/upi/RespPay/2.0/urn:txnid:PYR3d56f1c6bdf64b89ab4af06a63e7590d
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Ack xmlns="http://npci.org/upi/schema/" api="RespPay" reqMsgId="MSG-10e4a90a-fb59-4a88-9dbc-ad816c655714" ts="2025-10-08T16:17:50.8577382+05:30"/>
