@@ -114,20 +114,32 @@ UPLOADABLE_SECTIONS = {
 # ─────────────────────────────────────────────────────────────
 try:
     from langchain_openai import ChatOpenAI
+    from llm_cache import make_key as _cache_key, get as _cache_get, put as _cache_put
     _llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.4, max_tokens=4000)
     _LLM_OK = True
 except Exception:
     _llm = None
     _LLM_OK = False
+    _cache_key = _cache_get = _cache_put = None
 
 
 def _llm_call(prompt: str, fallback_fn, *args) -> str:
-    """Call LLM; on any failure invoke fallback_fn(*args)."""
+    """Call LLM with cache; on any failure invoke fallback_fn(*args)."""
     if _LLM_OK and _llm:
         try:
             from langchain_core.messages import HumanMessage
+            model_name  = getattr(_llm, "model_name", "gpt-4o-mini")
+            temperature = getattr(_llm, "temperature", 0.4)
+            key = _cache_key(model_name, prompt, temperature) if _cache_key else None
+            if key:
+                cached = _cache_get(key)
+                if cached is not None:
+                    return cached
             result = _llm.invoke([HumanMessage(content=prompt)])
-            return result.content.strip()
+            content = result.content.strip()
+            if key and _cache_put:
+                _cache_put(key, content, model_name)
+            return content
         except Exception:
             pass
     return fallback_fn(*args)

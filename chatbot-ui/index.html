@@ -1534,13 +1534,18 @@ html[data-theme="light"] .topbar,.input-bar,.pkg-output-back { background:rgba(2
             <div class="fb-step-info"><div class="fb-step-name">Product Kit</div><div class="fb-step-sub">Cert cases, Msgs, XSD</div></div>
             <div class="fb-step-dot" id="fbDot8"></div>
           </div>
+          <div class="fb-step-item fb-locked" id="fbNav9" onclick="fbGoToStep(9)" style="border-top:1px solid rgba(63,185,80,.15);margin-top:4px;padding-top:12px">
+            <div class="fb-step-icon" style="background:rgba(63,185,80,.12);border:1px solid rgba(63,185,80,.2)">⚙️</div>
+            <div class="fb-step-info"><div class="fb-step-name" style="color:#3fb950">Dev Execution</div><div class="fb-step-sub">Apply &amp; test in UPISim</div></div>
+            <div class="fb-step-dot" id="fbDot9"></div>
+          </div>
         </nav>
 
         <div class="div"></div>
         <div style="margin-top:auto">
           <div class="fb-progress">
             <div class="fb-progress-track"><div class="fb-progress-fill" id="fbProgressFill" style="width:0%"></div></div>
-            <div class="fb-progress-label" id="fbProgressLabel">Step 1 of 8</div>
+            <div class="fb-progress-label" id="fbProgressLabel">Step 1 of 9</div>
           </div>
           <div style="font-size:10px;color:var(--text-3);text-align:center;padding:0 4px">
             Backend: <span id="fbBackendStatus" style="color:var(--text-3)">Checking port 3001…</span>
@@ -3731,6 +3736,7 @@ const FB_STEPS = [
   {id:6,icon:'⚖️',name:'RBI Guidelines',sub:'Regulatory check'},
   {id:7,icon:'🚀',name:'Tech & Deployment',sub:'Launch planning'},
   {id:8,icon:'📦',name:'Product Kit',sub:'Cert cases, Msgs, XSD'},
+  {id:9,icon:'⚙️',name:'Dev Execution',sub:'Apply & test in UPISim'},
 ];
 
 function fbOnTabOpen() {
@@ -3764,11 +3770,11 @@ function fbUpdateNav() {
     document.getElementById('fbBuildingCard').style.display = 'block';
     document.getElementById('fbBuildingName').textContent = FB.featureName;
   }
-  const pct = Math.round(((FB.step - 1) / 7) * 100);
+  const pct = Math.round(((FB.step - 1) / 8) * 100);
   const pb = document.getElementById('fbProgressFill');
   const pl = document.getElementById('fbProgressLabel');
   if(pb) pb.style.width = pct + '%';
-  if(pl) pl.textContent = `Step ${FB.step} of 8`;
+  if(pl) pl.textContent = `Step ${FB.step} of 9`;
 }
 
 function fbGoToStep(n) {
@@ -3779,7 +3785,7 @@ function fbGoToStep(n) {
 }
 
 function fbNextStep() {
-  if(FB.step >= 8) return;
+  if(FB.step >= 9) return;
   FB.step++;
   if(FB.step > FB.maxStep) FB.maxStep = FB.step;
   fbUpdateNav();
@@ -3798,6 +3804,7 @@ function fbRenderStep(n) {
     case 6: main.innerHTML = fbStep6HTML(); fbStep6Init(); break;
     case 7: main.innerHTML = fbStep7HTML(); fbStep7Init(); break;
     case 8: main.innerHTML = fbStep8HTML(); fbStep8Init(); break;
+    case 9: main.innerHTML = fbStep9HTML(); fbStep9Init(); break;
   }
 }
 
@@ -4204,21 +4211,92 @@ function fbSaveCanvas() {
 }
 
 // ── STEP 4 — Prototype ────────────────────────────────────
+function fbBuildLovablePrompt() {
+  const parts = [];
+  parts.push(`Create a modern, production-quality mobile UPI payment app UI for the feature: "${FB.featureName}".`);
+  if(FB.featureDescription) parts.push(`Feature: ${FB.featureDescription.slice(0,300)}`);
+  if(FB.canvas && typeof FB.canvas === 'object') {
+    const c = FB.canvas;
+    const bits = [
+      c.feature_summary && `Summary: ${c.feature_summary}`,
+      c.target_users    && `Users: ${c.target_users}`,
+      c.key_screens     && `Screens: ${c.key_screens}`,
+    ].filter(Boolean).slice(0,3);
+    if(bits.length) parts.push(bits.join('. '));
+  }
+  if(FB.researchText) parts.push(`Context: ${FB.researchText.slice(0,200)}`);
+  parts.push(
+    'Design: clean mobile-first React app. Colors: deep navy (#0F1935) primary, orange accent (#E8762C). ' +
+    'Include UPI entry form, transaction confirmation, success screen, bottom navigation. ' +
+    'Show realistic UPI IDs, amounts, merchant names. Modern card-based layout.'
+  );
+  const full = parts.filter(Boolean).join(' ');
+  return full.length > 4000 ? full.slice(0,3997)+'...' : full;
+}
+
+function fbGetLovableUrl() {
+  return 'https://lovable.dev/?autosubmit=true#prompt=' + encodeURIComponent(fbBuildLovablePrompt());
+}
+
+function fbCopyLovableUrl() {
+  const url = fbGetLovableUrl();
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById('fbLovableCopyBtn');
+    if(btn) { btn.textContent='✓ Copied!'; btn.style.background='rgba(52,211,153,.15)'; btn.style.color='#34d399'; }
+    setTimeout(() => {
+      if(btn) { btn.textContent='⧉ Copy URL'; btn.style.background=''; btn.style.color=''; }
+    }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    toast('BuildFrame','Lovable URL copied!');
+  });
+}
+
 function fbStep4HTML() {
-  return `<div class="fb-content-area"><div style="max-width:720px">
+  const lovableUrl = fbGetLovableUrl();
+  const shortUrl = lovableUrl.length > 80 ? lovableUrl.slice(0,77)+'…' : lovableUrl;
+  return `<div class="fb-content-area"><div style="max-width:760px">
     <div class="fb-step-label">STEP 04</div>
     <h1 class="fb-step-title">Interactive <span>Prototype</span></h1>
     <p class="fb-step-desc">AI-generated UPI app prototype for <strong style="color:var(--text-1)">${escHtml(FB.featureName)}</strong> — review screens, user flow, and React component code.</p>
 
+    <!-- ── Lovable URL Banner ── -->
+    <div style="background:linear-gradient(135deg,rgba(232,118,44,.07),rgba(232,118,44,.03));border:1px solid rgba(232,118,44,.25);border-radius:14px;padding:14px 16px;margin-bottom:18px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <span style="font-size:16px">🌐</span>
+        <span style="font-size:12px;font-weight:700;color:var(--text-1)">Lovable Prototype URL</span>
+        <span style="font-size:10px;font-weight:600;padding:2px 8px;background:rgba(232,118,44,.15);color:#E8762C;border-radius:20px">autosubmit=true</span>
+      </div>
+      <!-- URL display -->
+      <div style="display:flex;align-items:center;gap:8px;background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:10px;overflow:hidden">
+        <span style="font-size:11px;color:var(--text-3);flex-shrink:0">🔗</span>
+        <span style="font-size:11px;font-family:monospace;color:#E8762C;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis" title="${escHtml(lovableUrl)}">${escHtml(shortUrl)}</span>
+        <button id="fbLovableCopyBtn" onclick="fbCopyLovableUrl()" style="font-size:11px;font-weight:700;padding:4px 10px;background:rgba(232,118,44,.1);color:#E8762C;border:1px solid rgba(232,118,44,.25);border-radius:6px;cursor:pointer;white-space:nowrap;transition:all .2s">⧉ Copy URL</button>
+      </div>
+      <!-- Action buttons -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="${escHtml(lovableUrl)}" target="_blank" rel="noreferrer"
+          style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:8px 18px;background:linear-gradient(135deg,#E8762C,#f59e0b);color:#fff;border-radius:10px;text-decoration:none;box-shadow:0 3px 12px rgba(232,118,44,.35);transition:transform .15s"
+          onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform=''">
+          ⚡ Build in Lovable
+        </a>
+        <button onclick="fbSwitchProtoTab('lovable')" style="font-size:12px;font-weight:600;padding:8px 14px;background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;color:var(--text-2);cursor:pointer">
+          🖼️ Preview in Tab
+        </button>
+      </div>
+    </div>
+
     <!-- Prototype tab bar -->
     <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:8px">
       <button class="fb-proto-toggle active" id="fbProtoTabPrototype" onclick="fbSwitchProtoTab('prototype')">📱 Prototype</button>
+      <button class="fb-proto-toggle" id="fbProtoTabLovable"   onclick="fbSwitchProtoTab('lovable')">🌐 Lovable</button>
       <button class="fb-proto-toggle" id="fbProtoTabScreenplan" onclick="fbSwitchProtoTab('screenplan')">📐 Screen Plan</button>
       <button class="fb-proto-toggle" id="fbProtoTabReact" onclick="fbSwitchProtoTab('react')">⚛️ React Code</button>
       <button class="fb-btn-secondary" style="margin-left:auto;padding:7px 15px;font-size:12px" id="fbProtoGenBtn" onclick="fbGeneratePrototype()">✦ Generate Prototype</button>
     </div>
 
-    <!-- Tab: Interactive Prototype -->
+    <!-- Tab: Interactive Prototype (existing) -->
     <div id="fbProtoTabContentPrototype">
       <div class="fb-proto-bar" style="margin-bottom:10px">
         <button class="fb-proto-toggle active" id="fbProtoMob" onclick="fbSetProtoView('mobile')">📱 Mobile</button>
@@ -4231,6 +4309,44 @@ function fbStep4HTML() {
           <div style="font-size:12px;margin-top:4px">Click "✦ Generate Prototype" above</div>
         </div>
         <iframe id="fbProtoIframe" style="display:none;width:390px;height:520px;border:none" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
+      </div>
+    </div>
+
+    <!-- Tab: Lovable Live Preview -->
+    <div id="fbProtoTabContentLovable" style="display:none">
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+        <!-- Browser chrome -->
+        <div style="background:#0f172a;padding:10px 14px;display:flex;align-items:center;gap:10px">
+          <div style="display:flex;gap:5px"><div style="width:10px;height:10px;border-radius:50%;background:#ef4444"></div><div style="width:10px;height:10px;border-radius:50%;background:#f59e0b"></div><div style="width:10px;height:10px;border-radius:50%;background:#22c55e"></div></div>
+          <div style="flex:1;background:#1e293b;border-radius:6px;padding:5px 10px;font-size:11px;color:#94a3b8;font-family:monospace;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">lovable.dev · ${escHtml(FB.featureName)} Prototype</div>
+          <a href="${escHtml(lovableUrl)}" target="_blank" rel="noreferrer" style="font-size:11px;color:#94a3b8;text-decoration:none;opacity:.7">↗</a>
+        </div>
+        <!-- iframe attempt -->
+        <div style="position:relative">
+          <iframe id="fbLovableIframe"
+            src="${escHtml(lovableUrl)}"
+            style="width:100%;height:600px;border:none;display:block"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals"
+            onload="document.getElementById('fbLovableBlocked').style.display='none'"
+            onerror="document.getElementById('fbLovableBlocked').style.display='flex'">
+          </iframe>
+          <!-- Fallback overlay (shown after 4s if iframe is empty) -->
+          <div id="fbLovableBlocked" style="display:none;position:absolute;inset:0;background:#0f172a;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px">
+            <div style="font-size:36px">🔒</div>
+            <div style="text-align:center;max-width:380px">
+              <div style="font-size:14px;font-weight:700;color:#e2e8f0;margin-bottom:6px">Embedded preview blocked</div>
+              <div style="font-size:12px;color:#94a3b8;margin-bottom:16px">Lovable sets X-Frame-Options which prevents embedding. Open directly — your prompt is ready and will auto-submit.</div>
+              <a href="${escHtml(lovableUrl)}" target="_blank" rel="noreferrer"
+                style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:10px 24px;background:linear-gradient(135deg,#E8762C,#f59e0b);color:#fff;border-radius:12px;text-decoration:none;box-shadow:0 4px 18px rgba(232,118,44,.4)">
+                ⚡ Open Prototype in Lovable
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:10px;padding:10px 14px;background:var(--bg-panel);border:1px solid var(--border);border-radius:10px">
+        <div style="font-size:10px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Prompt sent to Lovable</div>
+        <div id="fbLovablePromptText" style="font-size:11.5px;color:var(--text-2);line-height:1.6;max-height:80px;overflow-y:auto;font-family:monospace">${escHtml(fbBuildLovablePrompt())}</div>
       </div>
     </div>
 
@@ -4886,6 +5002,9 @@ function fbStep8HTML() {
 
       <div style="display:flex;gap:10px;margin-top:8px">
         <button class="fb-btn-secondary" onclick="fbStartNew()">🔄 Build New Feature</button>
+        <button class="fb-btn-primary" id="fbProceedDevBtn" onclick="fbProceedToDev()" style="background:linear-gradient(135deg,#0d2e1a,#1a4731);border:1px solid #3fb950;color:#3fb950">
+          ⚡ Proceed for Development
+        </button>
       </div>
     </div>
   </div>`;
@@ -5152,6 +5271,296 @@ function fbStartNew() {
   if(bc) bc.style.display = 'none';
   fbUpdateNav();
   fbRenderStep(1);
+}
+
+// ══════════════════════════════════════════════════════════════
+// STEP 9 — Change Execution Engine
+// ══════════════════════════════════════════════════════════════
+const ENGINE_API = 'http://localhost:7000';
+const ENGINE_WS  = 'ws://localhost:7000/ws';
+let _engWs = null;
+let _engState = { steps:[], diffs:[], logs:[], testSummary:null, retryCount:0, status:'idle' };
+
+async function fbProceedToDev() {
+  // Export CR first
+  const btn = document.getElementById('fbProceedDevBtn');
+  if(btn) { btn.disabled=true; btn.textContent='⏳ Creating CR…'; }
+  try {
+    const payload = {
+      featureName:        FB.featureName || '',
+      featureDescription: FB.featureDescription || '',
+      canvas:             FB.canvas || {},
+      researchReport:     FB.researchText || '',
+      guidelines:         FB.rbiText || '',
+      deployment:         FB.deployText || '',
+      apiSpecs:           FB.apiSpecs || '',
+      messageDumps:       FB.messageDumps || '',
+      xsdSchema:          FB.xsdSchema || '',
+      exportMode:         'automatic',
+    };
+    const res = await fetch('http://localhost:3001/api/feature/export', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if(data.success) {
+      FB.crId = data.changeRequestId;
+      FB.crPayload = { changeRequestId:data.changeRequestId, featureName:payload.featureName,
+        featureDescription:payload.featureDescription, xsdSchema:payload.xsdSchema,
+        canvas:payload.canvas, apiSpecs:payload.apiSpecs, messageDumps:payload.messageDumps };
+      FB.maxStep = 9;
+      toast('BuildFrame', `CR ${data.changeRequestId} created — launching execution engine`);
+      FB.step = 9;
+      fbUpdateNav();
+      fbRenderStep(9);
+    } else {
+      toast('BuildFrame', 'CR creation failed');
+    }
+  } catch(e) {
+    toast('BuildFrame', `Error: ${e.message}`);
+    if(btn) { btn.disabled=false; btn.textContent='⚡ Proceed for Development'; }
+  }
+}
+
+function fbStep9HTML() {
+  return `
+  <div style="display:flex;flex-direction:column;height:100%;overflow:hidden;background:#010409;color:#e6edf3;font-family:'Consolas','Cascadia Code',monospace">
+    <!-- Top Bar -->
+    <div style="display:flex;align-items:center;gap:12px;padding:0 20px;height:44px;background:#161b22;border-bottom:1px solid #21262d;flex-shrink:0">
+      <span style="font-size:15px">⚙️</span>
+      <span style="font-size:12px;font-weight:700;color:#e6edf3">Change Execution Engine</span>
+      <span id="eng-cr-badge" style="font-size:10px;font-family:monospace;padding:2px 8px;background:#0c2d6b;color:#58a6ff;border-radius:4px">${FB.crId || '—'}</span>
+      <div style="display:flex;align-items:center;gap:6px;margin-left:8px">
+        <div id="eng-ws-dot" style="width:8px;height:8px;border-radius:50%;background:#f85149"></div>
+        <span id="eng-ws-label" style="font-size:10px;color:#7d8590">Connecting…</span>
+      </div>
+      <span id="eng-status-badge" style="margin-left:auto;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:#21262d;color:#7d8590">IDLE</span>
+    </div>
+    <!-- Body -->
+    <div style="display:flex;flex:1;min-height:0">
+      <!-- Left: Pipeline steps -->
+      <div style="width:190px;flex-shrink:0;background:#0d1117;border-right:1px solid #21262d;display:flex;flex-direction:column">
+        <div style="padding:10px 14px 8px;border-bottom:1px solid #21262d">
+          <div style="font-size:9px;font-weight:700;color:#7d8590;letter-spacing:.1em;text-transform:uppercase">Pipeline</div>
+        </div>
+        <div id="eng-steps" style="flex:1;overflow-y:auto;padding:8px 6px">
+          <div style="color:#484f58;font-size:11px;text-align:center;padding:20px 0">Waiting…</div>
+        </div>
+      </div>
+      <!-- Center: Tabs -->
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+        <!-- Tab bar -->
+        <div style="display:flex;background:#161b22;border-bottom:1px solid #21262d;flex-shrink:0">
+          <button onclick="engSetTab('terminal')" id="engTab-terminal" style="padding:8px 16px;font-size:11px;font-weight:600;background:#0d1117;color:#e6edf3;border:none;border-bottom:2px solid #58a6ff;cursor:pointer">📟 Terminal</button>
+          <button onclick="engSetTab('diff')"     id="engTab-diff"     style="padding:8px 16px;font-size:11px;font-weight:600;background:transparent;color:#7d8590;border:none;border-bottom:2px solid transparent;cursor:pointer">📝 Code Changes</button>
+          <button onclick="engSetTab('test')"     id="engTab-test"     style="padding:8px 16px;font-size:11px;font-weight:600;background:transparent;color:#7d8590;border:none;border-bottom:2px solid transparent;cursor:pointer">🧪 Tests</button>
+          <span id="eng-diff-count" style="margin-left:auto;margin-right:14px;font-size:10px;font-family:monospace;color:#484f58;align-self:center"></span>
+        </div>
+        <!-- Tab contents -->
+        <div id="engPanel-terminal" style="flex:1;overflow-y:auto;padding:12px 16px;background:#010409;font-family:monospace;font-size:11.5px;line-height:1.7">
+          <span style="color:#484f58">$ waiting for execution…</span>
+        </div>
+        <div id="engPanel-diff"     style="flex:1;overflow-y:auto;padding:12px 16px;background:#0d1117;display:none">
+          <div style="color:#484f58;font-size:12px;text-align:center;padding:40px 0">Code changes will appear here after generation</div>
+        </div>
+        <div id="engPanel-test"     style="flex:1;overflow-y:auto;padding:16px;background:#0d1117;display:none">
+          <div style="color:#484f58;font-size:12px;text-align:center;padding:40px 0">Test results will appear here after Maven run</div>
+        </div>
+        <!-- Test summary strip -->
+        <div id="eng-test-strip" style="flex-shrink:0;background:#161b22;border-top:1px solid #21262d;padding:6px 16px;display:flex;align-items:center;gap:16px;font-size:11px">
+          <span style="color:#7d8590">🧪 Tests: </span>
+          <span id="eng-ts-passed" style="color:#3fb950">— passed</span>
+          <span id="eng-ts-failed" style="color:#f85149">— failed</span>
+          <span id="eng-ts-time"   style="color:#7d8590;margin-left:auto">—</span>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom bar -->
+    <div id="eng-bottom-bar" style="display:none;flex-shrink:0;background:#0d2e1a;border-top:1px solid #1a4731;padding:10px 20px;display:none;align-items:center;gap:12px">
+      <span style="font-size:14px">✅</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#3fb950">Deployment Successful — UPISim updated</div>
+        <div style="font-size:10px;color:#56d364">Feature is now active. Ready for transaction demo.</div>
+      </div>
+      <a href="http://localhost:8080" target="_blank" style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:8px 18px;background:#1a4731;color:#3fb950;border:1px solid #3fb950;border-radius:10px;text-decoration:none">⚡ Run Transaction Demo</a>
+    </div>
+  </div>`;
+}
+
+function engSetTab(tab) {
+  ['terminal','diff','test'].forEach(t => {
+    const btn = document.getElementById('engTab-'+t);
+    const pnl = document.getElementById('engPanel-'+t);
+    if(!btn||!pnl) return;
+    const active = t===tab;
+    btn.style.background   = active ? '#0d1117' : 'transparent';
+    btn.style.color        = active ? '#e6edf3' : '#7d8590';
+    btn.style.borderBottom = active ? '2px solid #58a6ff' : '2px solid transparent';
+    pnl.style.display      = active ? 'flex' : 'none';
+    if(active) pnl.style.flexDirection = 'column';
+  });
+}
+
+function engLogLine(text, level) {
+  const panel = document.getElementById('engPanel-terminal');
+  if(!panel) return;
+  // Remove placeholder
+  const placeholder = panel.querySelector('span[style*="484f58"]');
+  if(placeholder && placeholder.textContent.includes('waiting')) placeholder.remove();
+
+  const lineColors = {
+    error:'#f85149', warn:'#f0883e'
+  };
+  const textColors = [
+    ['✅','#3fb950'],['❌','#f85149'],['[generate]','#d2a8ff'],['[apply]','#79c0ff'],
+    ['[test]','#56d364'],['[fix]','#f0883e'],['[parse]','#e3b341'],['BUILD','#ffa657'],
+    ['Tests run','#56d364'],['═','#30363d'],
+  ];
+  let color = level==='error' ? lineColors.error : '#adbac7';
+  for(const [kw,c] of textColors) { if(text.includes(kw)){color=c;break;} }
+
+  const div = document.createElement('div');
+  div.style.cssText = `color:${color};white-space:pre-wrap;word-break:break-all`;
+  div.textContent = text;
+  panel.appendChild(div);
+  panel.scrollTop = panel.scrollHeight;
+}
+
+function engRenderSteps(steps) {
+  const container = document.getElementById('eng-steps');
+  if(!container) return;
+  if(!steps.length) { container.innerHTML = '<div style="color:#484f58;font-size:11px;text-align:center;padding:20px 0">Waiting…</div>'; return; }
+  container.innerHTML = steps.map(s => {
+    const icons = {done:'✓',failed:'✗',active:'⟳',pending:'○'};
+    const colors = {done:'#3fb950',failed:'#f85149',active:'#58a6ff',pending:'#484f58'};
+    const ic = icons[s.status]||'○';
+    const co = colors[s.status]||'#484f58';
+    return `<div style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;${s.status==='active'?'background:#0c2d6b22':''}">
+      <span style="color:${co};font-size:11px;flex-shrink:0">${ic}</span>
+      <span style="font-size:10.5px;color:${s.status==='active'?'#e6edf3':s.status==='done'?'#adbac7':co};truncate:ellipsis;overflow:hidden;white-space:nowrap;max-width:120px" title="${escHtml(s.label)}">${escHtml(s.label)}</span>
+    </div>`;
+  }).join('');
+}
+
+function engRenderDiff(diff) {
+  const panel = document.getElementById('engPanel-diff');
+  if(!panel) return;
+  const existingPlaceholder = panel.querySelector('div[style*="40px 0"]');
+  if(existingPlaceholder) existingPlaceholder.remove();
+
+  const isNew = diff.isNew;
+  const lines = isNew
+    ? (diff.newCode||'').split('\n').map(l => `<div style="color:#3db350;display:flex"><span style="color:#3fb950;width:16px;flex-shrink:0">+</span><span style="padding-left:8px;white-space:pre">${escHtml(l)||' '}</span></div>`)
+    : (diff.diff||'').split('\n').map(l => {
+        const c = l.startsWith('+') ? '#3db350' : l.startsWith('-') ? '#f85149' : l.startsWith('@@') ? '#58a6ff' : '#7d8590';
+        const td = l.startsWith('-') ? 'text-decoration:line-through;opacity:.6' : '';
+        return `<div style="color:${c};${td};display:flex"><span style="width:14px;flex-shrink:0">${escHtml(l[0]||' ')}</span><span style="padding-left:6px;white-space:pre">${escHtml(l.slice(1)||' ')}</span></div>`;
+      });
+
+  const card = document.createElement('div');
+  card.style.cssText = 'border:1px solid #21262d;border-radius:8px;margin-bottom:8px;overflow:hidden';
+  card.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#161b22;cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+      <span>${isNew?'📄':'✏️'}</span>
+      <span style="font-size:11px;font-weight:700;font-family:monospace;color:#e6edf3;flex:1">${escHtml(diff.subpkg)}/${escHtml(diff.fileName)}</span>
+      <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;${isNew?'background:#0d2e1a;color:#3fb950':'background:#2d1b00;color:#f0883e'}">${isNew?'+ NEW':'~ MOD'}</span>
+    </div>
+    <div style="max-height:260px;overflow:auto;background:#010409;font-family:monospace;font-size:11px;padding:8px 12px">
+      ${lines.join('')}
+    </div>`;
+  panel.appendChild(card);
+  const cnt = document.getElementById('eng-diff-count');
+  const n = panel.querySelectorAll('div[style*="border:1px"]').length;
+  if(cnt) cnt.textContent = `${n} file${n!==1?'s':''} changed`;
+}
+
+function engUpdateStatus(status) {
+  const badge = document.getElementById('eng-status-badge');
+  if(!badge) return;
+  const cfg = {
+    running: {bg:'#0c2d6b',color:'#58a6ff',text:'▶ RUNNING'},
+    success: {bg:'#0d2e1a',color:'#3fb950',text:'✓ SUCCESS'},
+    failed:  {bg:'#2d1216',color:'#f85149',text:'✗ FAILED'},
+    idle:    {bg:'#21262d',color:'#7d8590',text:'○ IDLE'},
+  };
+  const c = cfg[status]||cfg.idle;
+  badge.style.background=c.bg; badge.style.color=c.color; badge.textContent=c.text;
+  if(status==='success') {
+    const bar = document.getElementById('eng-bottom-bar');
+    if(bar) { bar.style.display='flex'; }
+    engSetTab('test');
+  }
+}
+
+function engUpdateTestStrip(summary) {
+  if(!summary) return;
+  const p = document.getElementById('eng-ts-passed');
+  const f = document.getElementById('eng-ts-failed');
+  const t = document.getElementById('eng-ts-time');
+  if(p) p.textContent=`${summary.passed||0} passed`;
+  if(f) f.textContent=`${summary.failed||0} failed`;
+  if(t) t.textContent=summary.time||'—';
+  // Render full test panel
+  const panel = document.getElementById('engPanel-test');
+  if(!panel) return;
+  const ok = summary.failed===0 && summary.total>0;
+  panel.innerHTML = `
+    <div style="padding:12px;border-radius:10px;border:1px solid ${ok?'#1a4731':'#3d1a1e'};background:${ok?'#0d2e1a':'#2d1216'}">
+      <div style="font-size:13px;font-weight:700;color:${ok?'#3fb950':'#f85149'}">${ok?'✅ All Tests Passed':'❌ Tests Failed'}</div>
+      <div style="font-size:11px;margin-top:4px;color:#7d8590">${summary.passed||0} passed · ${summary.failed||0} failed · ${summary.skipped||0} skipped · ${summary.time||'—'}</div>
+    </div>
+    ${(summary.failures||[]).slice(0,5).map(f=>`
+    <div style="margin-top:8px;padding:10px;background:#161b22;border:1px solid #21262d;border-radius:8px">
+      <div style="font-size:11px;font-weight:700;font-family:monospace;color:#f85149">${escHtml(f.test)}</div>
+      <div style="font-size:10.5px;color:#adbac7;margin-top:3px">${escHtml(f.message)}</div>
+    </div>`).join('')}`;
+}
+
+function fbStep9Init() {
+  // Connect WebSocket
+  _engState = { steps:[], diffs:[], logs:[], testSummary:null, retryCount:0, status:'idle' };
+  try {
+    _engWs = new WebSocket(ENGINE_WS);
+    _engWs.onopen = () => {
+      const dot = document.getElementById('eng-ws-dot');
+      const lbl = document.getElementById('eng-ws-label');
+      if(dot) dot.style.background='#3fb950';
+      if(lbl) lbl.textContent='Engine connected';
+      // Trigger execution
+      if(FB.crPayload) {
+        fetch(ENGINE_API+'/apply-change', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify(FB.crPayload)
+        }).catch(e => engLogLine(`[error] Failed to start: ${e.message}`, 'error'));
+      }
+    };
+    _engWs.onmessage = (evt) => {
+      try {
+        const msg = JSON.parse(evt.data);
+        if(msg.type==='log')    { engLogLine(msg.text, msg.level); }
+        if(msg.type==='step')   { _engState.steps = _engState.steps.filter(s=>s.id!==msg.step).concat({id:msg.step,label:msg.label||msg.step,status:msg.status}); engRenderSteps(_engState.steps); }
+        if(msg.type==='diff')   { engRenderDiff(msg); engSetTab('diff'); }
+        if(msg.type==='test')   { engUpdateTestStrip(msg); engSetTab('test'); }
+        if(msg.type==='status') { engUpdateStatus(msg.status); }
+        if(msg.type==='state')  {
+          const d = msg.data||{};
+          (d.logs||[]).forEach(t=>engLogLine(t,'info'));
+          (d.diffs||[]).forEach(df=>engRenderDiff(df));
+          engRenderSteps(d.steps||[]);
+          if(d.testSummary) engUpdateTestStrip(d.testSummary);
+          if(d.status) engUpdateStatus(d.status);
+        }
+      } catch(_) {}
+    };
+    _engWs.onerror = () => {
+      const dot = document.getElementById('eng-ws-dot');
+      const lbl = document.getElementById('eng-ws-label');
+      if(dot) dot.style.background='#f85149';
+      if(lbl) lbl.textContent='Engine offline — start port 7000';
+      engLogLine('[error] Cannot connect to Execution Engine on ws://localhost:7000. Run: python -m uvicorn main:app --port 7000', 'error');
+    };
+  } catch(e) {
+    engLogLine(`[error] WebSocket error: ${e.message}`, 'error');
+  }
 }
 
 </script>

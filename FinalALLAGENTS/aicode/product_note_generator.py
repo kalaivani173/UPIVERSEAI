@@ -7,6 +7,7 @@ XSD content, and sample dumps.
 """
 import json
 from langchain_openai import ChatOpenAI
+from llm_cache import cached_invoke
 
 llm = ChatOpenAI(
     model="gpt-4o-mini",
@@ -72,8 +73,7 @@ RULES:
 - Start with a title line: # Product Note: {api_name} ({change_id})
 """
 
-    response = llm.invoke(prompt)
-    content = response.content.strip()
+    content = cached_invoke(llm, prompt).strip()
     # Remove any accidental markdown code fences around the whole output
     if content.startswith("```") and content.endswith("```"):
         content = content.strip("`").strip()

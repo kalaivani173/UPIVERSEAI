@@ -6,13 +6,10 @@ from langchain_community.document_loaders import (
     TextLoader,
     UnstructuredPDFLoader
 )
+from llm_cache import cached_invoke
 
 load_dotenv()  # Loads .env into os.environ (e.g. OPENAI_API_KEY=sk-...)
 
-# ChatOpenAI does NOT take api_key in code. It reads OPENAI_API_KEY from the
-# process environment (os.environ). So the key must be set by: .env (via
-# load_dotenv above), or system env vars, or the shell. Without it, llm.invoke()
-# would fail with an auth error from OpenAI.
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 
 def load_attachments(change_id: str):
@@ -66,5 +63,5 @@ ONLY return JSON:
 }}
 """
 
-    response = llm.invoke(prompt)
-    return json.loads(response.content)
+    content = cached_invoke(llm, prompt)
+    return json.loads(content)

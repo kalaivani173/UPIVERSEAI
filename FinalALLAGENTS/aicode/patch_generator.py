@@ -1,6 +1,7 @@
 import json
 import re
 from langchain_openai import ChatOpenAI
+from llm_cache import cached_invoke
 
 # ------------------------------------------------
 # LLM Configuration
@@ -153,8 +154,7 @@ If not applicable, return the file UNCHANGED.
 """
 
     try:
-        response = llm.invoke(prompt)
-        return _sanitize(response.content)
+        return _sanitize(cached_invoke(llm, prompt))
     except Exception:
         # LLM unavailable (e.g. no OPENAI_API_KEY) — fall back to deterministic patch
         return _deterministic_dto_patch(java_code, payload)
@@ -342,8 +342,7 @@ TASK:
 Update BOTH files correctly. Do not duplicate existing ValidationRules constants.
 """
 
-    response = llm.invoke(prompt)
-    output = _sanitize(response.content)
+    output = _sanitize(cached_invoke(llm, prompt))
 
     if "========FILE_BREAK========" not in output:
         raise ValueError("Validator output missing FILE_BREAK")

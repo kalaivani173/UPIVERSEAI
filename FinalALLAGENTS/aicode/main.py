@@ -17,6 +17,7 @@ from enum import Enum
 from typing import Optional
 from pydantic import BaseModel, Field, ConfigDict, AliasChoices
 
+import llm_cache
 from models import ChangeRequest
 from agent import generate_spec, approve_spec, generate_patch_after_approval, developer_approve_spec
 from agent import CHANGE_STORE as AGENT_CHANGE_STORE
@@ -1440,6 +1441,24 @@ def verify_manifest(signed_manifest: dict):
         manifest.get("changeId") and manifest.get("issuer") and manifest.get("timestamp")
     )
     return {"verified": verified, "contentValid": content_valid}
+
+
+# ---- LLM Cache Management ----
+@app.get("/cache/stats")
+def get_cache_stats():
+    return llm_cache.stats()
+
+
+@app.post("/cache/clear")
+def clear_cache():
+    n = llm_cache.clear_all()
+    return {"cleared": n, "message": f"Deleted {n} cached LLM response(s)"}
+
+
+@app.post("/cache/toggle")
+def toggle_cache(enabled: bool):
+    llm_cache.CACHE_ENABLED = enabled
+    return {"enabled": llm_cache.CACHE_ENABLED}
 
 
 # ---- Serve frontend from same service (port 8000) when frontend/dist exists ----

@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+           targetNamespace="http://npci.org/upi/schema/" 
+           xmlns:upi="http://npci.org/upi/schema/" 
+           xmlns:upiLiteAutoTopUp="http://npci.org/upi/upi-lite-auto-top-up/schema/" 
+           elementFormDefault="qualified">
+
+  <!-- SECTION 1 — Common Base Types -->
+  <xs:complexType name="HeadType">
+    <xs:annotation>
+      <xs:documentation>Common header type for all requests and responses.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="ver" type="xs:string" />
+      <xs:element name="ts" type="xs:string" />
+      <xs:element name="orgId" type="xs:string" />
+      <xs:element name="msgId" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TxnType">
+    <xs:annotation>
+      <xs:documentation>Transaction details shared across UPI messages.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="id" type="xs:string" />
+      <xs:element name="note" type="xs:string" minOccurs="0" />
+      <xs:element name="custRef" type="xs:string" minOccurs="0" />
+      <xs:element name="refId" type="xs:string" minOccurs="0" />
+      <xs:element name="refUrl" type="xs:string" minOccurs="0" />
+      <xs:element name="ts" type="xs:string" />
+      <xs:element name="type" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RiskScoreType">
+    <xs:annotation>
+      <xs:documentation>Contains risk scoring information.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="provider" type="xs:string" />
+      <xs:element name="type" type="xs:string" />
+      <xs:element name="value" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RuleType">
+    <xs:annotation>
+      <xs:documentation>Defines the rules applied to the transaction.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="xs:string" />
+      <xs:element name="value" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DeviceTagType">
+    <xs:annotation>
+      <xs:documentation>Device details captured during transaction initiation.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="xs:string" />
+      <xs:element name="value" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AcDetailType">
+    <xs:annotation>
+      <xs:documentation>Detail information related to payer/payee accounts.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="xs:string" />
+      <xs:element name="value" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AcType">
+    <xs:annotation>
+      <xs:documentation>Defines the account details associated with a user.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="addrType" type="xs:string" />
+      <xs:element name="Detail" type="upi:AcDetailType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CredDataType">
+    <xs:annotation>
+      <xs:documentation>Holds credential data for authentication.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="code" type="xs:string" />
+      <xs:element name="ki" type="xs:string" />
+      <xs:element name="content" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CredType">
+    <xs:annotation>
+      <xs:documentation>Credential element used for various authentication types.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="type" type="xs:string" />
+      <xs:element name="subType" type="xs:string" />
+      <xs:element name="Data" type="upi:CredDataType" minOccurs="0"/>
+      <xs:element name="Skey" type="xs:string" minOccurs="0"/>
+      <xs:element name="Hmac" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AmountSplitType">
+    <xs:annotation>
+      <xs:documentation>Split amounts for transactions.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="xs:string" />
+      <xs:element name="value" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AmountType">
+    <xs:annotation>
+      <xs:documentation>Transaction amount definition.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="value" type="xs:decimal" />
+      <xs:element name="curr" type="xs:string" />
+      <xs:element name="Split" type="upi:AmountSplitType" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="IdentityType">
+    <xs:annotation>
+      <xs:documentation>Identity information for people/entities in transactions.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="type" type="xs:string" />
+      <xs:element name="verifiedName" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RatingType">
+    <xs:annotation>
+      <xs:documentation>Rating information, such as verified address.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="VerifiedAddress" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="InfoType">
+    <xs:annotation>
+      <xs:documentation>Contain identity and rating info.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Identity" type="upi:IdentityType" />
+      <xs:element name="Rating" type="upi:RatingType" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RefType">
+    <xs:annotation>
+      <xs:documentation>Reference information for transaction responses.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="type" type="xs:string" />
+      <xs:element name="seqNum" type="xs:int" />
+      <xs:element name="addr" type="xs:string" />
+      <xs:element name="settAmount" type="xs:decimal" />
+      <xs:element name="orgAmount" type="xs:decimal" minOccurs="0"/>
+      <xs:element name="settCurrency" type="xs:string" minOccurs="0"/>
+      <xs:element name="acNum" type="xs:string" minOccurs="0"/>
+      <xs:element name="approvalNum" type="xs:string" minOccurs="0"/>
+      <xs:element name="respCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="regName" type="xs:string" minOccurs="0"/>
+      <xs:element name="reversalRespCode" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RespType">
+    <xs:annotation>
+      <xs:documentation>Response structure for transaction processing.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="reqMsgId" type="xs:string" />
+      <xs:element name="result" type="xs:string" />
+      <xs:element name="errCode" type="xs:string" minOccurs="0" />
+      <xs:element name="Ref" type="upi:RefType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- SECTION 2 — Core UPI Message Types -->
+  <xs:complexType name="ReqPayType">
+    <xs:annotation>
+      <xs:documentation>Request structure for initiating a payment.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Head" type="upi:HeadType" />
+      <xs:element name="Meta" minOccurs="0">
+        <!-- Meta Elements can go here -->
+      </xs:element>
+      <xs:element name="Txn" type="upi:TxnType" />
+      <xs:element name="RiskScores" type="upi:RiskScoreType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Rules" type="upi:RuleType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Payer" type="upi:InfoType" />
+      <xs:element name="Device" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Tag" type="upi:DeviceTagType" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Ac" type="upi:AcType" />
+      <xs:element name="Creds" type="upi:CredType" minOccurs="0"/>
+      <xs:element name="Amount" type="upi:AmountType" />
+      <xs:element name="Payees">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Payee" type="upi:InfoType" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RespPayType">
+    <xs:annotation>
+      <xs:documentation>Response structure for payment initiation.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Head" type="upi:HeadType" />
+      <xs:element name="Txn" type="upi:TxnType" />
+      <xs:element name="Resp" type="upi:RespType" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ReqAuthDetailsType">
+    <xs:annotation>
+      <xs:documentation>Request structure for authorization details.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Head" type="upi:HeadType" />
+      <xs:element name="Txn" type="upi:TxnType" />
+      <xs:element name="RiskScores" type="upi:RiskScoreType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="Payer" type="upi:InfoType" />
+      <xs:element name="Amount" type="upi:AmountType" />
+      <xs:element name="Payees">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Payee" type="upi:InfoType" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RespAuthDetailsType">
+    <xs:annotation>
+      <xs:documentation>Response structure for authorization details request.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Head" type="upi:HeadType" />
+      <xs:element name="Resp" type="upi:RespType" />
+      <xs:element name="Txn" type="upi:TxnType" />
+      <xs:element name="Payer" type="upi:InfoType" />
+      <xs:element name="Amount" type="upi:AmountType" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ReqChkTxnType">
+    <xs:annotation>
+      <xs:documentation>Request structure to check transaction status.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Head" type="upi:HeadType" />
+      <xs:element name="Txn" type="upi:TxnType" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RespChkTxnType">
+    <xs:annotation>
+      <xs:documentation>Response structure for transaction status check.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Head" type="upi:HeadType" />
+      <xs:element name="Txn" type="upi:TxnType" />
+      <xs:element name="Resp" type="upi:RespType" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ReqTxnConfirmationType">
+    <xs:annotation>
+      <xs:documentation>Request structure for transaction confirmation.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Head" type="upi:HeadType" />
+      <xs:element name="Txn" type="upi:TxnType" />
+      <xs:element name="TxnConfirmation">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="note" type="xs:string"/>
+            <xs:element name="orgStatus" type="xs:string"/>
+            <xs:element name="Ref" type="upi:RefType" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AckType">
+    <xs:annotation>
+      <xs:documentation>Acknowledgment structure for any request response.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="api" type="xs:string" />
+      <xs:element name="reqMsgId" type="xs:string" />
+      <xs:element name="err" type="xs:string" minOccurs="0" />
+      <xs:element name="ts" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- SECTION 3 — Feature Extension Types -->
+  <!-- No new elements required — feature uses existing UPI API ReqPay/RespPay -->
+
+  <!-- SECTION 4 — Root Element Declarations -->
+  <xs:element name="ReqPay" type="upi:ReqPayType"/>
+  <xs:element name="RespPay" type="upi:RespPayType"/>
+  <xs:element name="ReqAuthDetails" type="upi:ReqAuthDetailsType"/>
+  <xs:element name="RespAuthDetails" type="upi:RespAuthDetailsType"/>
+  <xs:element name="ReqChkTxn" type="upi:ReqChkTxnType"/>
+  <xs:element name="RespChkTxn" type="upi:RespChkTxnType"/>
+  <xs:element name="Ack" type="upi:AckType"/>
+  <!-- Plus any feature-specific new root elements -->
+</xs:schema>

@@ -42,6 +42,7 @@ from pydantic import BaseModel, model_validator
 
 from context_loader import load_context_files
 import feature_store
+import llm_cache
 
 # ─────────────────────────────────────────────────────────────
 # BASE MODEL — coerces null → "" for all Optional[str] fields
@@ -502,10 +503,21 @@ def build_system_prompt(extra: str = "") -> str:
 
 
 async def call_openai(user_prompt: str, system_extra: str = "", model: str = None, max_tokens: int = None) -> str:
-    """Non-streaming LLM call with automatic retry on 429 rate-limit errors."""
-    import asyncio
+    """Non-streaming LLM call with automatic retry on 429 rate-limit errors. Responses are cached."""
     model = model or LLM_MODEL
     max_tokens = max_tokens or LLM_MAX_TOKENS
+    system_content = build_system_prompt(system_extra)
+    messages = [
+        {"role": "system", "content": system_content},
+        {"role": "user",   "content": user_prompt},
+    ]
+
+    # Check cache first
+    cache_key = llm_cache.make_key(model, messages, 0, {"max_tokens": max_tokens})
+    cached = llm_cache.get(cache_key)
+    if cached is not None:
+        return cached
+
     delays = [15, 30, 60]  # seconds to wait before retry 1, 2, 3
     for attempt, delay in enumerate(delays + [None], start=1):
         try:
@@ -513,12 +525,11 @@ async def call_openai(user_prompt: str, system_extra: str = "", model: str = Non
                 model=model,
                 max_tokens=max_tokens,
                 user="internal-tool",
-                messages=[
-                    {"role": "system", "content": build_system_prompt(system_extra)},
-                    {"role": "user",   "content": user_prompt},
-                ],
+                messages=messages,
             )
-            return response.choices[0].message.content or ""
+            content = response.choices[0].message.content or ""
+            llm_cache.put(cache_key, content, model)
+            return content
         except Exception as e:
             is_rate_limit = "429" in str(e) or "rate_limit" in str(e).lower() or "rate limit" in str(e).lower()
             if is_rate_limit and delay is not None:
@@ -2841,6 +2852,27 @@ def restore_feature_version(feature_id: str, version: int):
     if not record:
         raise HTTPException(404, f"Feature {feature_id} or version {version} not found")
     return {"success": True, "feature": record}
+
+
+# ─────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────
+# LLM CACHE MANAGEMENT
+# ─────────────────────────────────────────────────────────────
+@app.get("/api/cache/stats")
+async def get_cache_stats():
+    return llm_cache.stats()
+
+
+@app.post("/api/cache/clear")
+async def clear_cache():
+    n = llm_cache.clear_all()
+    return {"cleared": n, "message": f"Deleted {n} cached LLM response(s)"}
+
+
+@app.post("/api/cache/toggle")
+async def toggle_cache(enabled: bool):
+    llm_cache.CACHE_ENABLED = enabled
+    return {"enabled": llm_cache.CACHE_ENABLED}
 
 
 # ─────────────────────────────────────────────────────────────

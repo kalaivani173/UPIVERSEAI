@@ -1,6 +1,7 @@
 import os
 from langchain_openai import ChatOpenAI
 from langchain_community.document_loaders import TextLoader
+from llm_cache import cached_invoke
 
 # ---------------------------
 # LLM Configuration
@@ -97,6 +98,4 @@ SAMPLES:
 {samples}
 """
 
-    response = llm.invoke(prompt)
-
-    return response.content.strip()
+    return cached_invoke(llm, prompt).strip()

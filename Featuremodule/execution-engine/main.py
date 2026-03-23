@@ -8,8 +8,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
 import executor
+import llm_cache
 
-load_dotenv()
+load_dotenv(override=True)
 
 app = FastAPI(title="NPCI Change Execution Engine", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True,
@@ -90,6 +91,23 @@ async def websocket_endpoint(ws: WebSocket):
         manager.disconnect(ws)
     except Exception:
         manager.disconnect(ws)
+
+
+@app.get("/cache/stats")
+async def get_cache_stats():
+    return llm_cache.stats()
+
+
+@app.post("/cache/clear")
+async def clear_cache():
+    n = llm_cache.clear_all()
+    return {"cleared": n, "message": f"Deleted {n} cached LLM response(s)"}
+
+
+@app.post("/cache/toggle")
+async def toggle_cache(enabled: bool):
+    llm_cache.CACHE_ENABLED = enabled
+    return {"enabled": llm_cache.CACHE_ENABLED}
 
 
 if __name__ == "__main__":

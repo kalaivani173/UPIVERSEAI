@@ -7,8 +7,9 @@ import re
 from pathlib import Path
 from openai import AsyncOpenAI
 from dotenv import load_dotenv
+from llm_cache import cached_chat_complete, stats as cache_stats, clear_all as cache_clear
 
-load_dotenv()
+load_dotenv(override=True)
 
 client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 MODEL  = os.getenv("LLM_MODEL", "gpt-4o-mini")
@@ -96,7 +97,8 @@ Return ONLY a valid JSON array. Example format:
   ...
 ]"""
 
-    response = await client.chat.completions.create(
+    raw = await cached_chat_complete(
+        client,
         model=MODEL,
         messages=[
             {"role": "system", "content": system},
@@ -105,8 +107,6 @@ Return ONLY a valid JSON array. Example format:
         max_tokens=4000,
         temperature=0.2,
     )
-
-    raw = response.choices[0].message.content.strip()
     # Strip markdown if present
     raw = re.sub(r'^```json\s*', '', raw)
     raw = re.sub(r'^```\s*', '', raw)
@@ -133,7 +133,8 @@ GENERATED FILES:
 Fix ALL compilation errors. Return the SAME JSON array format with corrected content.
 Return ONLY valid JSON — no markdown, no explanation."""
 
-    response = await client.chat.completions.create(
+    raw = await cached_chat_complete(
+        client,
         model=MODEL,
         messages=[
             {"role": "system", "content": "You are a Java expert. Fix compilation errors in Spring Boot code. Return only JSON."},
@@ -142,8 +143,6 @@ Return ONLY valid JSON — no markdown, no explanation."""
         max_tokens=4000,
         temperature=0.1,
     )
-
-    raw = response.choices[0].message.content.strip()
     raw = re.sub(r'^```json\s*', '', raw)
     raw = re.sub(r'^```\s*', '', raw)
     raw = re.sub(r'```\s*$', '', raw)

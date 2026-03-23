@@ -19,11 +19,13 @@ from pydantic import BaseModel
 try:
     from langchain_openai import ChatOpenAI
     from langchain_core.messages import SystemMessage, HumanMessage
+    from llm_cache import make_key as _cache_key, get as _cache_get, put as _cache_put
     _llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.3, max_tokens=6000)
     _LLM_OK = True
 except Exception as _e:
     _llm = None
     _LLM_OK = False
+    _cache_key = _cache_get = _cache_put = None
     print(f"[Canvas] LLM unavailable: {_e}")
 
 # ── DB ──────────────────────────────────────────────────────────────────────
@@ -169,11 +171,26 @@ Now fill the complete NPCI Product Build Canvas with deep research insights for 
 
     if _LLM_OK and _llm:
         try:
-            result = _llm.invoke([
-                SystemMessage(content=_SYSTEM_PROMPT),
-                HumanMessage(content=user_msg),
-            ])
-            raw = result.content.strip()
+            model_name  = getattr(_llm, "model_name", "gpt-4o-mini")
+            temperature = getattr(_llm, "temperature", 0.3)
+            cache_key = _cache_key(model_name, _SYSTEM_PROMPT, user_msg, temperature) if _cache_key else None
+            if cache_key:
+                _cached = _cache_get(cache_key)
+                if _cached is not None:
+                    raw = _cached
+                else:
+                    result = _llm.invoke([
+                        SystemMessage(content=_SYSTEM_PROMPT),
+                        HumanMessage(content=user_msg),
+                    ])
+                    raw = result.content.strip()
+                    _cache_put(cache_key, raw, model_name)
+            else:
+                result = _llm.invoke([
+                    SystemMessage(content=_SYSTEM_PROMPT),
+                    HumanMessage(content=user_msg),
+                ])
+                raw = result.content.strip()
             raw = re.sub(r"^```[a-z]*\s*", "", raw, flags=re.IGNORECASE)
             raw = re.sub(r"\s*```$", "", raw)
             data = json.loads(raw)
